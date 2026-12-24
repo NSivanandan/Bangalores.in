@@ -1,0 +1,78 @@
+#!/usr/bin/env node
+/* Structural + link + JS-syntax validator for the generated static site. */
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const OUT = path.join(ROOT, process.argv.includes('--publish') ? 'public' : 'dist');
+const files = [];
+(function walk(d) {
+  for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+    const f = path.join(d, e.name);
+    if (e.isDirectory()) walk(f); else if (e.name.endsWith('.html')) files.push(f);
+  }
+})(OUT);
+
+const resolveLocal = (fromRel, raw) => {
+  const u = raw.trim();
+  if (!u || /^(?:https?:|mailto:|tel:|data:|javascript:|#)/i.test(u)) return null;
+  const clean = u.split(/[?#]/)[0];
+  if (!clean) return null;
+  if (clean.startsWith('/')) return path.join(OUT, clean);
+  return path.resolve(path.dirname(fromRel), clean);
+};
+
+let errors = 0;
+const err = (msg) => { errors++; console.log('FAIL', msg); };
+let linkCount = 0, scriptCount = 0;
+
+for (const f of files) {
+  const rel = path.relative(OUT, f);
+  const html = fs.readFileSync(f, 'utf8');
+  // Duplicate IDs
+  const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
+  const seen = new Set();
+  for (const id of ids) {
+    if (seen.has(id)) err(`${rel}: duplicate id="${id}"`);
+    seen.add(id);
+  }
+  // Internal href / src / poster in markup only (ignore JS/JSON-LD/CSS text)
+  const markup = html.replace(/<script(?:\s[^>]*)?>[\s\S]*?<\/script>/g, '')
+                     .replace(/<style(?:\s[^>]*)?>[\s\S]*?<\/style>/g, '');
+  for (const m of markup.matchAll(/\b(?:href|src|poster)="([^"]*)"/g)) {
+    const target = resolveLocal(f, m[1]);
+    if (!target) continue;
+    linkCount++;
+    if (!fs.existsSync(target) && !(target.endsWith('/') && fs.existsSync(path.join(target, 'index.html'))))
+      err(`${rel}: missing ref "${m[1]}" -> ${path.relative(OUT, target)}`);
+  }
+  // Anchor targets on same page
+  for (const m of markup.matchAll(/href="#([^"]+)"/g)) {
+    if (m[1] && !seen.has(m[1])) err(`${rel}: broken in-page anchor #${m[1]}`);
+  }
+  // Inline JS syntax
+  for (const m of html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)) {
+    if (/application\/ld\+json|application\/json|importmap/.test(m[0].slice(0, 120))) {
+      try { JSON.parse(m[1]); } catch (e) { err(`${rel}: invalid JSON-LD: ${e.message}`); }
+      continue;
+    }
+    if (!m[1].trim()) continue;
+    scriptCount++;
+    try { new vm.Script(m[1], { filename: rel }); }
+    catch (e) { err(`${rel}: script syntax: ${e.message.split('\n')[0]}`); }
+  }
+  // Canonical + basic SEO
+  if (!/<link rel="canonical"/.test(html)) err(`${rel}: missing canonical`);
+  if (!/<meta name="description"/.test(html)) err(`${rel}: missing description`);
+  if (/<main\b[\s\S]*?<main\b/.test(html)) err(`${rel}: nested <main>`);
+}
+// Shared assets syntax
+for (const js of fs.readdirSync(path.join(OUT, 'assets/js')).filter(f => f.endsWith('.js'))) {
+  try { new vm.Script(fs.readFileSync(path.join(OUT, 'assets/js', js), 'utf8'), { filename: js }); }
+  catch (e) { err(`assets/js/${js}: ${e.message.split('\n')[0]}`); }
+}
+console.log(`Checked ${files.length} HTML files, ${linkCount} local refs, ${scriptCount} inline scripts.`);
+console.log(errors === 0 ? 'ALL CHECKS PASSED' : `${errors} FAILURES`);
+process.exit(errors ? 1 : 0);

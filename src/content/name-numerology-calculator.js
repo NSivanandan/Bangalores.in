@@ -1,0 +1,51 @@
+document.getElementById('calculate-btn').addEventListener('click',calculateNumerology);const letterValues={'a':1,'j':1,'s':1,'b':2,'k':2,'t':2,'c':3,'l':3,'u':3,'d':4,'m':4,'v':4,'e':5,'n':5,'w':5,'f':6,'o':6,'x':6,'g':7,'p':7,'y':7,'h':8,'q':8,'z':8,'i':9,'r':9};const numberMeanings={1:"Number 1 represents leadership, independence, and individuality. You have strong drive and determination, with a pioneering spirit. You're a natural leader with original ideas and the courage to take initiative. You may sometimes appear dominant or stubborn, but your independence is a key strength.",2:"Number 2 represents cooperation, diplomacy, and sensitivity. You have exceptional social skills and are a natural mediator who excels at creating harmony. You're intuitive, empathetic, and patient, though you may sometimes struggle with indecision or oversensitivity. Your ability to see all sides of a situation is your greatest strength.",3:"Number 3 represents creativity, self-expression, and joy. You have a vibrant imagination and exceptional communication skills. You're optimistic, inspire others with your enthusiasm, and have a gift for bringing joy to those around you. While sometimes scattered or unfocused, your creativity and expressiveness are your defining traits.",4:"Number 4 represents stability, practicality, and hard work. You're dependable, methodical, and have a strong sense of responsibility. You value order and discipline, creating solid foundations in all areas of life. Though sometimes rigid or overly cautious, your reliability and determination drive consistent progress toward goals.",5:"Number 5 represents freedom, change, and adventure. You're adaptable, versatile, and thrive on new experiences. You have progressive thinking and persuasive communication skills. While sometimes restless or inconsistent, your flexibility and love of freedom allow you to navigate life's changes with enthusiasm.",6:"Number 6 represents responsibility, nurturing, and harmony. You have a deep sense of duty to family and community, with natural caregiving abilities. You're compassionate, supportive, and seek balance in all things. Though sometimes self-sacrificing or perfectionistic, your loving nature and reliability make you a cornerstone for others.",7:"Number 7 represents analysis, wisdom, and spirituality. You have a deeply analytical mind and seek truth through both intellectual and spiritual exploration. You're introspective, insightful, and often possess specialized knowledge. Though sometimes perceived as distant or reserved, your wisdom and depth of understanding are profound.",8:"Number 8 represents achievement, authority, and material success. You have strong leadership abilities and excellent management skills, particularly with resources and power. You're ambitious, disciplined, and focused on tangible results. While sometimes workaholic or materialistic, your organizational abilities and drive lead to significant accomplishments.",9:"Number 9 represents compassion, completion, and humanitarianism. You have a universal perspective and natural inclination toward service to others. You're tolerant, generous, and spiritually oriented. Though sometimes aloof or self-righteous, your compassion and visionary thinking contribute to collective well-being.",11:"Master Number 11 represents intuition, inspiration, and spiritual insight. You have heightened intuitive abilities and spiritual awareness beyond the ordinary. You're idealistic, visionary, and often inspire others through your unique perspective. Your sensitivity may create challenges, but your spiritual insights and inspirational qualities make you a natural lightworker.",22:"Master Number 22 represents the master builder with practical vision and extraordinary potential. You have the ability to transform dreams into reality on a large scale. You're methodical yet visionary, combining practicality with intuition. Your challenge is to use your considerable talents for the greater good, as you have the potential for remarkable achievement.",33:"Master Number 33 represents the master teacher with profound compassion and spiritual understanding. You have an exceptional ability to uplift others through loving guidance and wisdom. You're selfless, nurturing, and dedicated to service. You face the challenge of balancing your own needs with helping others, but your healing presence creates positive transformation."};function calculateNumerology(){const fullName=document.getElementById('fullName').value.trim();const birthDate=document.getElementById('birthDate').value;if(fullName===''){alert('Please enter your full name to calculate numerology.');return}
+const destinyNumber=calculateDestinyNumber(fullName);const soulNumber=calculateSoulNumber(fullName);const personalityNumber=calculatePersonalityNumber(fullName);displayDestinyNumber(destinyNumber,fullName);displaySoulNumber(soulNumber,fullName);displayPersonalityNumber(personalityNumber,fullName);if(birthDate){const lifePathNumber=calculateLifePathNumber(birthDate);displayLifePathNumber(lifePathNumber,birthDate);document.getElementById('life-path-card').style.display='block'}else{document.getElementById('life-path-card').style.display='none'}
+document.getElementById('result-section').style.display='block';document.getElementById('result-section').scrollIntoView({behavior:'smooth'})}
+function calculateDestinyNumber(name){let breakdown='';let total=0;const processedName=name.toLowerCase();for(let i=0;i<processedName.length;i++){const letter=processedName[i];if(letter===' '||!letterValues[letter])continue;const value=letterValues[letter];total+=value;breakdown+=`<span>${letter.toUpperCase()}: <span class="letter-value">${value}</span></span>`}
+return{singleDigit:reduceToSingleDigit(total),total:total,breakdown:breakdown}}
+function calculateSoulNumber(name){let breakdown='';let total=0;const processedName=name.toLowerCase();for(let i=0;i<processedName.length;i++){const letter=processedName[i];if(!isVowel(letter)||letter===' '||!letterValues[letter])continue;const value=letterValues[letter];total+=value;breakdown+=`<span>${letter.toUpperCase()}: <span class="letter-value">${value}</span></span>`}
+return{singleDigit:reduceToSingleDigit(total),total:total,breakdown:breakdown}}
+function calculatePersonalityNumber(name){let breakdown='';let total=0;const processedName=name.toLowerCase();for(let i=0;i<processedName.length;i++){const letter=processedName[i];if(isVowel(letter)||letter===' '||!letterValues[letter])continue;const value=letterValues[letter];total+=value;breakdown+=`<span>${letter.toUpperCase()}: <span class="letter-value">${value}</span></span>`}
+return{singleDigit:reduceToSingleDigit(total),total:total,breakdown:breakdown}}
+function calculateLifePathNumber(birthDate){const dateParts=birthDate.split('-');const year=dateParts[0];const month=dateParts[1];const day=dateParts[2];const monthSum=reduceToSingleDigit(parseInt(month));const daySum=reduceToSingleDigit(parseInt(day));let yearSum=0;for(let i=0;i<year.length;i++){yearSum+=parseInt(year[i])}
+yearSum=reduceToSingleDigit(yearSum);const total=monthSum+daySum+yearSum;const breakdown=`Month (${month}): <span class="letter-value">${monthSum}</span> + 
+                              Day (${day}): <span class="letter-value">${daySum}</span> + 
+                              Year (${year}): <span class="letter-value">${yearSum}</span> = 
+                              <span class="letter-value">${total}</span>`;return{singleDigit:reduceToSingleDigit(total),total:total,breakdown:breakdown}}
+function isVowel(char){return['a','e','i','o','u'].includes(char)}
+function reduceToSingleDigit(number){if(number===11||number===22||number===33){return number}
+while(number>9){let sum=0;while(number>0){sum+=number%10;number=Math.floor(number/10)}
+number=sum;if(number===11||number===22||number===33){return number}}
+return number}
+function displayDestinyNumber(result,name){document.getElementById('destiny-number').textContent=result.singleDigit;document.getElementById('destiny-breakdown').innerHTML=`
+                Calculation for "${bvEsc(name)}":
+                ${result.breakdown} = <span class="letter-value">${result.total}</span>
+                Reduced to: <span class="letter-value">${result.singleDigit}</span>
+            `;document.getElementById('destiny-meaning').innerHTML=`
+                <h3>Meaning of Destiny Number ${result.singleDigit}:</h3>
+                ${numberMeanings[result.singleDigit]}
+            `}
+function displaySoulNumber(result,name){document.getElementById('soul-number').textContent=result.singleDigit;document.getElementById('soul-breakdown').innerHTML=`
+                Calculation for vowels in "${bvEsc(name)}":
+                ${result.breakdown} = <span class="letter-value">${result.total}</span>
+                Reduced to: <span class="letter-value">${result.singleDigit}</span>
+            `;document.getElementById('soul-meaning').innerHTML=`
+                <h3>Meaning of Soul Urge Number ${result.singleDigit}:</h3>
+                ${numberMeanings[result.singleDigit]}
+            `}
+function displayPersonalityNumber(result,name){document.getElementById('personality-number').textContent=result.singleDigit;document.getElementById('personality-breakdown').innerHTML=`
+                Calculation for consonants in "${bvEsc(name)}":
+                ${result.breakdown} = <span class="letter-value">${result.total}</span>
+                Reduced to: <span class="letter-value">${result.singleDigit}</span>
+            `;document.getElementById('personality-meaning').innerHTML=`
+                <h3>Meaning of Personality Number ${result.singleDigit}:</h3>
+                ${numberMeanings[result.singleDigit]}
+            `}
+function displayLifePathNumber(result,birthDate){document.getElementById('life-path-number').textContent=result.singleDigit;document.getElementById('life-path-breakdown').innerHTML=`
+                Calculation for birth date "${birthDate}":
+                ${result.breakdown}
+                Reduced to: <span class="letter-value">${result.singleDigit}</span>
+            `;document.getElementById('life-path-meaning').innerHTML=`
+                <h3>Meaning of Life Path Number ${result.singleDigit}:</h3>
+                ${numberMeanings[result.singleDigit]}
+            `}

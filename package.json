@@ -1,0 +1,15 @@
+{
+  "name": "bangalore-vibe",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Bangalore Vibe — maintainable static site for Bengaluru calculators and city guides",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "build:publish": "node scripts/build.js --publish",
+    "validate": "node scripts/validate.js",
+    "validate:publish": "node scripts/validate.js --publish",
+    "serve": "node scripts/serve.js",
+    "check": "npm run build && npm run validate"
+  }
+}

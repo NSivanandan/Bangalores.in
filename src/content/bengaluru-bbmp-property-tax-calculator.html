@@ -1,0 +1,529 @@
+<!--
+title: Bengaluru BBMP Property Tax Calculator — Bangalore Vibe
+description: Estimate accurate property tax dues under the Unit Area Value (UAV) Self-Assessment System, calculate 24% statutory cesses, check Solid Waste Management.
+kind: tool
+category: tools
+featured: true
+-->
+<!-- ==========================================================================
+     BANGALORE VIBE — BBMP PROPERTY TAX & SAS ESTIMATOR (2027 PRECISION EDITION)
+     Specification: Bangalore Vibe Light Precision Design System (design.md)
+     Integration: Standalone embed (Global site header/footer omitted)
+     Strict Architecture: 100% Static Document Flow (Zero Sticky) • Pure SVG Charts
+     ========================================================================== -->
+
+<!-- Non-blocking Google Fonts Preload -->
+<noscript>
+</noscript>
+
+
+
+<!-- Standalone Container Root -->
+<div class="bv-tax-scope" id="bangalore-property-tax-engine">
+  <div class="bv-tax-wrapper">
+
+    <!-- Hero Cluster -->
+    <header class="bv-hero-cluster">
+      <div class="bv-badge">
+        <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"></path></svg>
+        <span>Bruhat Bengaluru Mahanagara Palike • 2027 SAS UAV Framework</span>
+      </div>
+      <h1>Bengaluru BBMP Property Tax Calculator</h1>
+      <p>Estimate accurate property tax dues under the Unit Area Value (UAV) Self-Assessment System, calculate 24% statutory cesses, check Solid Waste Management fees, and lock in the 5% early-bird rebate.</p>
+    </header>
+
+    <!-- Segmented Mode Controller -->
+    <nav class="bv-segmented-tabs" role="tablist" aria-label="Mode selector">
+      <button type="button" class="bv-tab-btn is-active" id="tabTax" role="tab" aria-selected="true">
+        <span>⚡ Quick Tax Estimator</span>
+      </button>
+      <button type="button" class="bv-tab-btn" id="tabForms" role="tab" aria-selected="false">
+        <span>📜 SAS Form IV vs V</span>
+      </button>
+      <button type="button" class="bv-tab-btn" id="tabKhata" role="tab" aria-selected="false">
+        <span>📑 e-Khata &amp; e-Aasthi</span>
+      </button>
+    </nav>
+
+    <!-- Quick Zonal Preset Strip -->
+    <section class="bv-quick-strip" aria-label="Locality presets">
+      <div class="bv-strip-head">
+        <span>1. Choose Bengaluru Locality / Zone Benchmark:</span>
+        <span id="activePresetTag" style="color:var(--accent); font-family:var(--f-mono);">MAHADEVAPURA (ZONE 8)</span>
+      </div>
+      <div class="bv-demo-grid" id="presetGrid">
+        <button type="button" class="bv-demo-card is-active" data-zone="Mahadevapura" data-type="owner-residential" data-area="1450" data-tag="MAHADEVAPURA (ZONE 8)">
+          <span class="bv-demo-title">🏢 Bellandur / Whitefield</span>
+          <span class="bv-demo-desc">Mahadevapura Zone • 1,450 sq ft 2BHK Gated</span>
+        </button>
+        <button type="button" class="bv-demo-card" data-zone="East" data-type="owner-residential" data-area="1800" data-tag="EAST ZONE (ZONE 5)">
+          <span class="bv-demo-title">🌳 Indiranagar / CBD</span>
+          <span class="bv-demo-desc">East Zone • 1,800 sq ft 3BHK Prime Hub</span>
+        </button>
+        <button type="button" class="bv-demo-card" data-zone="Bommanahalli" data-type="tenanted-residential" data-area="2200" data-tag="BOMMANAHALLI (ZONE 7)">
+          <span class="bv-demo-title">🚀 HSR Layout / Koramangala</span>
+          <span class="bv-demo-desc">Bommanahalli Zone • 2,200 sq ft Tenanted Duplex</span>
+        </button>
+        <button type="button" class="bv-demo-card" data-zone="Yelahanka" data-type="owner-residential" data-area="2600" data-tag="YELAHANKA (ZONE 1)">
+          <span class="bv-demo-title">✈️ Hebbal / Airport Corridor</span>
+          <span class="bv-demo-desc">Yelahanka Zone • 2,600 sq ft Independent Villa</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Studio Grid Split: Left Workspace vs Right Dark Slate Ledger -->
+    <div class="bv-studio-layout">
+
+      <!-- LEFT: Workspace Controls -->
+      <main class="bv-workspace">
+
+        <!-- BBMP Zone & Property Type -->
+        <div class="bv-dual-selects">
+          <div class="bv-field-group">
+            <label for="zoneSelect">BBMP Administrative Zone</label>
+            <select class="bv-select" id="zoneSelect">
+              <option value="Mahadevapura" selected="">Mahadevapura Zone (Bellandur, Marathahalli, Whitefield)</option>
+              <option value="East">East Zone (Indiranagar, Halasuru, Cox Town)</option>
+              <option value="South">South Zone (Jayanagar, JP Nagar, Basavanagudi)</option>
+              <option value="Bommanahalli">Bommanahalli Zone (HSR Layout, Electronic City, BTM)</option>
+              <option value="West">West Zone (Malleshwaram, Rajajinagar)</option>
+              <option value="Yelahanka">Yelahanka Zone (Sahakarnagar, Hebbal, Yelahanka)</option>
+              <option value="RR_Nagar">Rajarajeshwari Nagar Zone (Kengeri, RR Nagar)</option>
+              <option value="Dasarahalli">Dasarahalli Zone (Peenya Industrial, T Dasarahalli)</option>
+            </select>
+          </div>
+
+          <div class="bv-field-group">
+            <label for="propertyTypeSelect">Property Tenancy &amp; Usage</label>
+            <select class="bv-select" id="propertyTypeSelect">
+              <option value="owner-residential" selected="">Owner-Occupied Residential</option>
+              <option value="tenanted-residential">Tenanted / Rented Residential</option>
+              <option value="commercial">Commercial (Retail, Offices, Clinics)</option>
+              <option value="industrial">Industrial / Tech Workshop</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Construction Type & Building Age -->
+        <div class="bv-dual-selects">
+          <div class="bv-field-group">
+            <label for="constructionSelect">Construction Quality &amp; Roof</label>
+            <select class="bv-select" id="constructionSelect">
+              <option value="rcc" selected="">RCC Roof (Pucca Gated Building / Concrete)</option>
+              <option value="nonRcc">Non-RCC Roof (Tiled / Sheet / Semi-Pucca)</option>
+            </select>
+          </div>
+
+          <div class="bv-field-group">
+            <label for="ageSelect">Building Age (Depreciation Slabs)</label>
+            <select class="bv-select" id="ageSelect">
+              <option value="0-5" selected="">0 to 5 Years (0% Depreciation)</option>
+              <option value="6-10">6 to 10 Years (5% Depreciation)</option>
+              <option value="11-20">11 to 20 Years (10% Depreciation)</option>
+              <option value="21-30">21 to 30 Years (15% Depreciation)</option>
+              <option value="31+">31+ Years (20% Depreciation Max)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Built-Up Area Stepper & Slider -->
+        <div class="bv-slider-box">
+          <div class="bv-slider-head">
+            <div>
+              <strong style="font-size:0.875rem; color:var(--ink);">Total Built-Up Area (in Sq. Ft.)</strong>
+              <span style="font-size:0.75rem; color:var(--muted); display:block;">Enter carpet area + balcony/common share</span>
+            </div>
+            <div class="bv-stepper-wrap">
+              <button type="button" class="bv-btn-step" id="btnAreaMinus" aria-label="Decrease area">−</button>
+              <input type="number" class="bv-unit-input-direct" id="areaDirectInput" min="200" max="6000" step="50" value="1450">
+              <button type="button" class="bv-btn-step" id="btnAreaPlus" aria-label="Increase area">+</button>
+            </div>
+          </div>
+          <input type="range" class="bv-slider" id="areaSlider" min="200" max="6000" step="50" value="1450">
+        </div>
+
+        <!-- Early-Bird 5% Rebate Toggle -->
+        <div class="bv-rebate-toggle-box">
+          <div>
+            <strong style="font-size:0.925rem; color:var(--ink); display:block;">5% Early-Bird Payment Rebate (April Window)</strong>
+            <span style="font-size:0.78rem; color:var(--muted);">Deducts 5% directly from base property tax for timely SAS payments</span>
+          </div>
+          <label class="bv-toggle-switch" aria-label="Toggle 5% early bird rebate">
+            <input type="checkbox" id="rebateToggle" checked="">
+            <span class="bv-toggle-slider"></span>
+          </label>
+        </div>
+
+      </main>
+
+      <!-- ======================================================================
+           RIGHT: FOCAL DARK SLATE PROPERTY TAX AUDIT LEDGER (100% STATIC FLOW)
+           ====================================================================== -->
+      <aside class="bv-ledger-static-wrap" id="ledger-box">
+        <div class="bv-ledger-card">
+          
+          <div class="bv-ledger-top">
+            <div>
+              <span style="font-size:0.875rem; font-weight:800; letter-spacing:0.04em; color:#FFFFFF;">BBMP TAX AUDIT</span>
+              <span style="display:block; font-size:0.75rem; color:var(--slate-muted);" id="auditZoneSub">Mahadevapura Zone (UAV System)</span>
+            </div>
+            <span class="bv-zone-pill" id="auditUavRate">₹4.50 / SQ.FT.</span>
+          </div>
+
+          <!-- Plain English Verdict Card -->
+          <div class="bv-verdict-banner" id="verdictBanner">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0;"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"></path></svg>
+            <div class="bv-verdict-text" id="verdictText">
+              5% Early Bird Rebate Applied. Total tax reflects full 24% statutory cess and solid waste surcharge.
+            </div>
+          </div>
+
+          <!-- Dual Totals Grid: Net Payable vs Gross Tax -->
+          <div class="bv-totals-grid">
+            <div class="bv-tot-item">
+              <span class="bv-tot-lbl">Net Amount Payable</span>
+              <span class="bv-tot-amt tax-accent" id="ledgerNetPayable">₹18,522</span>
+            </div>
+            <div class="bv-tot-item">
+              <span class="bv-tot-lbl">Gross Annual Rental Value (ARV)</span>
+              <span class="bv-tot-amt" id="ledgerArv">₹78,300</span>
+            </div>
+          </div>
+
+          <!-- Visual Element 1: SVG Radial Base Tax to Cess Dial -->
+          <div class="bv-radial-chart-box">
+            <div class="bv-radial-svg-wrap">
+              <svg class="bv-radial-svg" viewBox="0 0 36 36">
+                <path class="bv-radial-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"></path>
+                <path class="bv-radial-fill" id="radialTaxFill" stroke-dasharray="100, 100" stroke-dashoffset="24" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"></path>
+              </svg>
+              <div class="bv-radial-center-text" id="radialTaxPctText">76%</div>
+            </div>
+            <div class="bv-radial-details">
+              <div class="bv-radial-title">Tax vs Cess Composition</div>
+              <div class="bv-radial-desc" id="radialDescText">Base civic tax comprises <strong>76% of total outlay</strong>, with statutory cesses and solid waste surcharge forming the remainder.</div>
+            </div>
+          </div>
+
+          <!-- Visual Element 2: Proportional Asset Balance Track -->
+          <div class="bv-svg-chart-wrap">
+            <div class="bv-chart-meta">
+              <span>Property Tax (20% ARV)</span>
+              <span>24% Statutory Cesses</span>
+              <span>SWM Fee</span>
+            </div>
+            <div class="bv-bar-track">
+              <div class="bv-bar-base" id="barBase" style="width: 76%;"></div>
+              <div class="bv-bar-cess" id="barCess" style="width: 18%;"></div>
+              <div class="bv-bar-swm" id="barSwm" style="width: 6%;"></div>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:0.72rem; color:var(--slate-muted); font-family:var(--f-mono);">
+              <span id="pctBaseLabel">76% Base Tax</span>
+              <span id="pctCessLabel">18% Cesses</span>
+              <span id="pctSwmLabel">6% Waste Fee</span>
+            </div>
+          </div>
+
+          <!-- 5-Year Outlay Projection Card -->
+          <div class="bv-outlay-card">
+            <span class="bv-outlay-tag">5-Year Civic Liability Projection:</span>
+            <div class="bv-outlay-val" id="fiveYearOutlayVal">~₹92,610</div>
+            <div class="bv-outlay-desc">
+              Estimated 5-year municipal liability assuming consistent timely payments with the 5% early-bird rebate window locked annually.
+            </div>
+          </div>
+
+          <!-- Itemized Breakdown Rows -->
+          <div class="bv-ledger-breakdown" id="ledgerBreakdownRows">
+            <!-- Dynamically populated via script -->
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="bv-ledger-buttons">
+            <button type="button" class="bv-btn bv-btn-primary" id="btnCopyReport">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"></path></svg>
+              <span>Copy Tax Audit</span>
+            </button>
+            <button type="button" class="bv-btn bv-btn-ghost" id="btnResetTool">
+              Reset
+            </button>
+          </div>
+
+        </div>
+      </aside>
+
+    </div>
+
+    <!-- ======================================================================
+         SECTION 1: 2027 BBMP UNIT AREA VALUE (UAV) ZONAL BASE RATE MATRIX
+         ====================================================================== -->
+    <section class="bv-rich-section">
+      <div class="bv-section-lead">
+        <h2>2027 BBMP Unit Area Value (UAV) Zonal Base Rate Matrix</h2>
+        <p>Prescribed monthly base rates per sq. ft. applied across Bengaluru's 8 administrative municipal zones.</p>
+      </div>
+
+      <div class="bv-table-container">
+        <table class="bv-matrix-table">
+          <thead>
+            <tr>
+              <th>BBMP Zone &amp; Coverage</th>
+              <th>Owner-Occupied Residential</th>
+              <th>Tenanted / Rented Residential</th>
+              <th>Commercial Establishments</th>
+              <th>Industrial Units</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>East Zone (Indiranagar, CBD, Halasuru)</strong></td>
+              <td class="u-mono">₹5.00 / sq.ft. / mo</td>
+              <td class="u-mono">₹6.00 / sq.ft. / mo</td>
+              <td class="u-mono">₹12.00 / sq.ft. / mo</td>
+              <td class="u-mono">₹10.00 / sq.ft. / mo</td>
+            </tr>
+            <tr>
+              <td><strong>South Zone (Jayanagar, JP Nagar, Basavanagudi)</strong></td>
+              <td class="u-mono">₹5.00 / sq.ft. / mo</td>
+              <td class="u-mono">₹6.00 / sq.ft. / mo</td>
+              <td class="u-mono">₹12.00 / sq.ft. / mo</td>
+              <td class="u-mono">₹10.00 / sq.ft. / mo</td>
+            </tr>
+            <tr>
+              <td><strong>Mahadevapura (Bellandur, Whitefield, Marathahalli)</strong></td>
+              <td class="u-mono">₹4.50 / sq.ft. / mo</td>
+              <td class="u-mono">₹5.50 / sq.ft. / mo</td>
+              <td class="u-mono">₹11.00 / sq.ft. / mo</td>
+              <td class="u-mono">₹9.00 / sq.ft. / mo</td>
+            </tr>
+            <tr>
+              <td><strong>Bommanahalli (HSR Layout, BTM, Electronic City)</strong></td>
+              <td class="u-mono">₹4.00 / sq.ft. / mo</td>
+              <td class="u-mono">₹5.00 / sq.ft. / mo</td>
+              <td class="u-mono">₹10.00 / sq.ft. / mo</td>
+              <td class="u-mono">₹8.00 / sq.ft. / mo</td>
+            </tr>
+            <tr>
+              <td><strong>West Zone (Malleshwaram, Rajajinagar)</strong></td>
+              <td class="u-mono">₹4.50 / sq.ft. / mo</td>
+              <td class="u-mono">₹5.50 / sq.ft. / mo</td>
+              <td class="u-mono">₹11.00 / sq.ft. / mo</td>
+              <td class="u-mono">₹9.00 / sq.ft. / mo</td>
+            </tr>
+            <tr>
+              <td><strong>Yelahanka Zone (Sahakarnagar, Hebbal)</strong></td>
+              <td class="u-mono">₹4.00 / sq.ft. / mo</td>
+              <td class="u-mono">₹5.00 / sq.ft. / mo</td>
+              <td class="u-mono">₹10.00 / sq.ft. / mo</td>
+              <td class="u-mono">₹8.00 / sq.ft. / mo</td>
+            </tr>
+            <tr>
+              <td><strong>Rajarajeshwari Nagar (Kengeri, RR Nagar)</strong></td>
+              <td class="u-mono">₹4.00 / sq.ft. / mo</td>
+              <td class="u-mono">₹5.00 / sq.ft. / mo</td>
+              <td class="u-mono">₹10.00 / sq.ft. / mo</td>
+              <td class="u-mono">₹8.00 / sq.ft. / mo</td>
+            </tr>
+            <tr>
+              <td><strong>Dasarahalli (Peenya Industrial Belt)</strong></td>
+              <td class="u-mono">₹3.50 / sq.ft. / mo</td>
+              <td class="u-mono">₹4.50 / sq.ft. / mo</td>
+              <td class="u-mono">₹9.00 / sq.ft. / mo</td>
+              <td class="u-mono">₹7.00 / sq.ft. / mo</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 2: BENGALURU PROPERTY OWNER'S PLAYBOOK (6 TAX HACKS)
+         ====================================================================== -->
+    <section class="bv-rich-section">
+      <div class="bv-section-lead">
+        <h2>The Bengaluru Property Owner's Playbook: 6 Pro Tax Hacks for 2027</h2>
+        <p>Essential procedural rules to keep municipal liabilities minimal and ensure clean title documentation.</p>
+      </div>
+
+      <div class="bv-hacks-grid">
+        <div class="bv-hack-card">
+          <span class="bv-hack-num">01</span>
+          <h3>Lock the 5% April Rebate Window</h3>
+          <p>BBMP grants a statutory 5% concession on the total base property tax if the full annual payment is completed before April 30th of the financial year. This simple switch saves thousands on villas and large apartments.</p>
+        </div>
+
+        <div class="bv-hack-card">
+          <span class="bv-hack-num">02</span>
+          <h3>Verify SAS Form IV vs. Form V Rules</h3>
+          <p>If your property built-up area or tenancy status has not altered from the preceding tax cycle, file Form IV. Filing Form V is mandatory only if you have added new floors, enclosed balconies, or switched from self-occupied to rented.</p>
+        </div>
+
+        <div class="bv-hack-card">
+          <span class="bv-hack-num">03</span>
+          <h3>Digitize to e-Khata on e-Aasthi Portal</h3>
+          <p>BBMP has phased out manual paper Khatas. Ensure your property is registered with an authenticated 42-digit electronic e-Khata on the e-Aasthi platform to prevent registration bottlenecks during future sale transactions.</p>
+        </div>
+
+        <div class="bv-hack-card">
+          <span class="bv-hack-num">04</span>
+          <h3>Audit Age Depreciation Slabs</h3>
+          <p>Every decade, your building enters a higher depreciation bracket (5% to 20%). Ensure your SAS filing reflects the revised building age to prevent overpaying on Annual Rental Value (ARV) base rates.</p>
+        </div>
+
+        <div class="bv-hack-card">
+          <span class="bv-hack-num">05</span>
+          <h3>Separate Tenanted from Self-Occupied Floors</h3>
+          <p>If you reside on the ground floor of an independent house and let out upper floors, do not declare the entire built-up area as tenanted. File bifurcated floor entries to retain the lower ₹4–₹5/sq.ft. residential base rate.</p>
+        </div>
+
+        <div class="bv-hack-card">
+          <span class="bv-hack-num">06</span>
+          <h3>Resolve Arrears via OTS Schemes</h3>
+          <p>If you have pending property tax disputes or historic arrears, look out for BBMP's One-Time Settlement (OTS) windows which regularly waive 100% of accumulated penal interest and 50% of late penalty fines.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 3: TAX LEAK DETECTOR & PENALTY SHIELD
+         ====================================================================== -->
+    <section class="bv-rich-section">
+      <div class="bv-section-lead">
+        <h2>BBMP Tax Leak Detector &amp; Penalty Shield</h2>
+        <p>Select key procedural compliances to discover how much money you can save by preventing BBMP audit surcharges.</p>
+      </div>
+
+      <div class="bv-leak-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+          <strong style="font-size:1rem; color:var(--ink);">Audit Your Municipal Compliances:</strong>
+          <span style="font-size:0.85rem; font-family:var(--f-mono); font-weight:700; color:var(--accent);">Potential Annual Savings / Shield: <span id="leakTotalSaved">₹8,450</span>/yr</span>
+        </div>
+
+        <div class="bv-leak-grid">
+          <label class="bv-leak-item">
+            <input type="checkbox" class="bv-leak-check" data-amt="2400" checked="">
+            <div class="bv-leak-content">
+              <span class="bv-leak-title">Avoid 2% Monthly Penal Interest (Pay by June 30)</span>
+              <span class="bv-leak-savings">Shields ~₹2,400 / year in compounding penalties</span>
+            </div>
+          </label>
+
+          <label class="bv-leak-item">
+            <input type="checkbox" class="bv-leak-check" data-amt="1250" checked="">
+            <div class="bv-leak-content">
+              <span class="bv-leak-title">Claim 5% Early-Bird Window Rebate</span>
+              <span class="bv-leak-savings">Saves ~₹1,250 on typical 3BHK base tax</span>
+            </div>
+          </label>
+
+          <label class="bv-leak-item">
+            <input type="checkbox" class="bv-leak-check" data-amt="3200" checked="">
+            <div class="bv-leak-content">
+              <span class="bv-leak-title">Correct Zonal Base Rate Classification</span>
+              <span class="bv-leak-savings">Prevents ~₹3,200/yr in retroactive audit recovery</span>
+            </div>
+          </label>
+
+          <label class="bv-leak-item">
+            <input type="checkbox" class="bv-leak-check" data-amt="1600" checked="">
+            <div class="bv-leak-content">
+              <span class="bv-leak-title">Declare Age Depreciation Factor Accurately</span>
+              <span class="bv-leak-savings">Saves ~₹1,600 / year on 10+ year old buildings</span>
+            </div>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 4: 10 COMPREHENSIVE 2027 BBMP TAX FAQS (ACCORDIONS + SCHEMA)
+         ====================================================================== -->
+    <section class="bv-rich-section">
+      <div class="bv-section-lead">
+        <h2>Frequently Asked Questions (2027 BBMP Property Tax Guide)</h2>
+        <p>Essential guidance on SAS forms, online payment protocols, e-Khata verification, and rebate eligibility.</p>
+      </div>
+
+      <div class="bv-faq-stack">
+
+        <details class="bv-faq-card" open="">
+          <summary class="bv-faq-summary">1. How is property tax calculated under the BBMP Unit Area Value (UAV) system?</summary>
+          <div class="bv-faq-content">
+            BBMP calculates property tax using the formula: <strong>Property Tax (P) = (Gross Unit Area Value – Depreciation) × 20%</strong>. The Gross Unit Area Value is derived by multiplying the total built-up area (sq. ft.) by the zone's monthly per-sq.-ft. rate and multiplying by 12 months. An additional <strong>24% statutory cess</strong> (covering library, beggary, and urban transport cesses) plus a fixed Solid Waste Management (SWM) fee is added to arrive at the total net payable tax.
+          </div>
+        </details>
+
+        <details class="bv-faq-card">
+          <summary class="bv-faq-summary">2. What is the difference between SAS Form IV and Form V?</summary>
+          <div class="bv-faq-content">
+            <strong>Form IV (White Form):</strong> Used by property owners whose property parameters (built-up area, tenancy status, usage) have remained completely unchanged since the previous financial year's tax filing.<br>
+            <strong>Form V (Blue Form):</strong> Mandatory when there is any modification in the property, such as construction of additional floors, conversion from self-occupied to rented, changes in built-up area, or change of property classification from residential to commercial.
+          </div>
+        </details>
+
+        <details class="bv-faq-card">
+          <summary class="bv-faq-summary">3. How can I avail of the 5% early-bird rebate on BBMP property tax?</summary>
+          <div class="bv-faq-content">
+            Property owners who pay their entire annual property tax in a single payment within the designated rebate window (usually April 1st to April 30th of the financial year, or as officially extended by the state government) automatically receive a 5% discount on the base property tax amount.
+          </div>
+        </details>
+
+        <details class="bv-faq-card">
+          <summary class="bv-faq-summary">4. What is the penalty for late payment of BBMP property tax?</summary>
+          <div class="bv-faq-content">
+            Property tax paid after the statutory deadline (typically June 30th) attracts a penal interest of <strong>2% per month (24% per annum)</strong> on the outstanding dues. Additionally, under-declaration of built-up area discovered during municipal physical verification audits attracts a 100% penalty on the evaded tax amount.
+          </div>
+        </details>
+
+        <details class="bv-faq-card">
+          <summary class="bv-faq-summary">5. How are the 8 BBMP zones classified for property tax rates?</summary>
+          <div class="bv-faq-content">
+            BBMP categorizes Bengaluru into 8 zones based on real estate guidance values and infrastructural maturity: <strong>East, West, South, Mahadevapura, Bommanahalli, Yelahanka, Rajarajeshwari Nagar (RR Nagar), and Dasarahalli</strong>. East and South zones have the highest base rates (₹5.00/sq.ft. for self-occupied residential), while Dasarahalli has the lowest (₹3.50/sq.ft.).
+          </div>
+        </details>
+
+        <details class="bv-faq-card">
+          <summary class="bv-faq-summary">6. What is an e-Khata and why is it mandatory for Bengaluru properties?</summary>
+          <div class="bv-faq-content">
+            An e-Khata is a verified digital property ownership record issued through the BBMP e-Aasthi portal, containing a unique 42-digit property identification number (PID). It eliminates counterfeit manual Khatas and is mandatory for obtaining building plan approvals, securing bank mortgages, and executing property registrations at sub-registrar offices across Bengaluru.
+          </div>
+        </details>
+
+        <details class="bv-faq-card">
+          <summary class="bv-faq-summary">7. How does building age affect property tax depreciation?</summary>
+          <div class="bv-faq-content">
+            BBMP provides a depreciation deduction based on building age: <strong>0–5 years: 0%</strong>; <strong>6–10 years: 5%</strong>; <strong>11–20 years: 10%</strong>; <strong>21–30 years: 15%</strong>; and <strong>31+ years: 20% (maximum cap)</strong>. Depreciation is deducted from the Gross Unit Area Value before computing the 20% tax rate.
+          </div>
+        </details>
+
+        <details class="bv-faq-card">
+          <summary class="bv-faq-summary">8. Can I pay BBMP property tax in installments?</summary>
+          <div class="bv-faq-content">
+            Yes, BBMP permits property owners to pay their tax dues in two equal installments. However, paying in installments forfeits the 5% early-bird rebate, and the second installment must be cleared by November 30th to avoid triggering the 2% monthly penal interest surcharge.
+          </div>
+        </details>
+
+        <details class="bv-faq-card">
+          <summary class="bv-faq-summary">9. What are the statutory cesses added to the BBMP property tax bill?</summary>
+          <div class="bv-faq-content">
+            BBMP levies a cumulative <strong>24% statutory cess</strong> on the base property tax, comprising: (1) <strong>Library Cess: 6%</strong>, (2) <strong>Beggary Relief Cess: 3%</strong>, and (3) <strong>Urban Transport Cess: 15%</strong>. Additionally, a monthly Solid Waste Management (SWM) fee ranging from ₹30 to ₹500/month (depending on property size) is added directly to the annual receipt.
+          </div>
+        </details>
+
+        <details class="bv-faq-card">
+          <summary class="bv-faq-summary">10. How can I retrieve my SAS Application Number or PID for online payment?</summary>
+          <div class="bv-faq-content">
+            Visit the official BBMP property tax portal (bbmptax.karnataka.gov.in) and click on "Fetch Previous Year Receipt" or "Search by Property Identification Number (PID)". You can locate your 10-digit SAS application number or PID using your owner name, previous tax receipt number, or registered mobile number.
+          </div>
+        </details>
+
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<!-- Structured Schema for 2027 Search Crawlers (WebApplication + 10 Full FAQs) -->
+
+
+<!-- Vanilla Controller -->

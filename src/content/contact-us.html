@@ -1,0 +1,59 @@
+<!--
+title: Contact Us — Bangalore Vibe
+description: Get in touch with the Bangalore Vibe team for feedback, corrections, collaborations or partnership enquiries in Bengaluru.
+kind: page
+category: about
+featured: false
+-->
+<div style="margin-top:0;">
+  <p class="hero-sub" style="margin-top:0; max-width:65ch;">Hey there, friend! Whether you have a burning question, a brilliant idea, a correction to an article, or just want to share a virtual high-five — we are all ears and ready to chat.</p>
+
+  <div class="bento-grid" style="margin-top:1.5rem;">
+    <article class="bento-tile span-4"><div>
+      <div class="tile-top"><span class="chip">Reader support</span><span class="tile-arrow" aria-hidden="true">✉</span></div>
+      <h2 class="tile-heading">Ping Us</h2>
+      <p class="tile-copy">Need a quick answer or want to flag outdated civic data? Email us directly and we will get back to you promptly.</p>
+    </div><div class="row-end"><a href="mailto:contact@bangalores.in" class="tile-link">contact@bangalores.in →</a></div></article>
+
+    <article class="bento-tile span-4"><div>
+      <div class="tile-top"><span class="chip chip--copper">Collaborations</span><span class="tile-arrow" aria-hidden="true">↗</span></div>
+      <h2 class="tile-heading">Let’s Team Up</h2>
+      <p class="tile-copy">A business looking to collaborate, contribute local expertise, or advertise with us? Reach our partnership team at Shaynly.</p>
+    </div><div class="row-end"><a href="mailto:contact@shaynly.com" class="tile-link">contact@shaynly.com →</a></div></article>
+
+    <article class="bento-tile span-4"><div>
+      <div class="tile-top"><span class="chip chip--sky">Response</span><span class="tile-arrow" aria-hidden="true">⚡</span></div>
+      <h2 class="tile-heading">Built for Readers</h2>
+      <p class="tile-copy">Every message is read by a real person. Corrections to tariff slabs, tax rules or neighborhood guides are especially welcome.</p>
+    </div><div class="row-end"><a href="/archive/" class="tile-link">Browse the archive →</a></div></article>
+  </div>
+</div>
+
+<section class="section-gap" aria-labelledby="contact-form-heading">
+  <div class="section-label"><h2 id="contact-form-heading" class="section-label__title"><span class="section-label__num">01</span>Send a message</h2>
+    <span class="mono" style="font-size:var(--fs-xs);color:var(--muted);">Opens your email app · No server storage</span></div>
+  <div class="bento-tile" style="max-width:720px;">
+    <form id="bv-contact-form" class="bv-contact-form" novalidate>
+      <div class="bv-contact-row">
+        <label class="field"><span class="field-label" for="cf-name">Your name</span>
+          <input class="field-ctrl" id="cf-name" name="name" type="text" autocomplete="name" placeholder="Your name" required></label>
+        <label class="field"><span class="field-label" for="cf-email">Email address</span>
+          <input class="field-ctrl" id="cf-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+      </div>
+      <label class="field field--spaced"><span class="field-label" for="cf-topic">Topic</span>
+        <select class="field-ctrl" id="cf-topic" name="topic">
+          <option value="Feedback">Feedback or question</option>
+          <option value="Correction">Content / data correction</option>
+          <option value="Collaboration">Collaboration or partnership</option>
+          <option value="Other">Something else</option>
+        </select></label>
+      <label class="field field--spaced"><span class="field-label" for="cf-message">Message</span>
+        <textarea class="field-ctrl" id="cf-message" name="message" rows="5" placeholder="Tell us what is on your mind…" required></textarea></label>
+      <p id="cf-error" class="bv-contact-error" role="alert" aria-live="polite" hidden></p>
+      <div class="btn-row">
+        <button type="submit" class="btn btn-primary"><span>Open email draft</span><span aria-hidden="true">→</span></button>
+        <a href="mailto:contact@bangalores.in" class="btn btn-glass">Email us directly</a>
+      </div>
+    </form>
+  </div>
+</section>

@@ -1,0 +1,62 @@
+# Bangalore Vibe
+
+A static, dependency-free website for Bengaluru civic calculators, neighborhood guides and heritage stories, styled with the **Bangalore Vibe Light Precision** design system (`design.md`).
+
+## Architecture
+
+```
+assets/css/   tokens.css → base.css → components.css   (strict @layer cascade)
+assets/js/    site.js (shared UX) + search-index.js (generated)
+src/config.js site name, nav, dock, categories, featured slugs, canonical origin
+src/content/  one folder-free slug per page: <slug>.html + optional <slug>.css + <slug>.js
+src/templates/ shell.js, cards.js, home.js, category.js, detail.js
+scripts/      build.js (SSG), validate.js (checks), serve.js (preview)
+public/       publishable output (deploy this directory)
+dist/         safe preview output (`npm run build`)
+```
+
+**Single source of truth:** `src/content/` holds only page-specific markup, scoped CSS (`@layer components`) and app JS. Shared chrome, metadata, canonical/OG/Twitter tags, JSON-LD `@graph`, navigation, footer, dock and dialogs come from `src/templates/`. Nothing in `src/content/` repeats the design system CSS.
+
+## Commands
+
+```bash
+npm run build            # generate dist/ (safe preview target)
+npm run validate         # check links, IDs, anchors, JSON-LD, inline JS, nested <main>
+npm run serve            # preview dist/ at http://localhost:4173
+npm run build:publish    # generate publishable public/ after validation
+npm run validate:publish # validate public/
+```
+
+No npm install is needed; the build, validator and server use only Node built-ins.
+
+## Adding or updating a page
+
+1. Create `src/content/<slug>.html` with the metadata header:
+   ```html
+   <!--
+   title: Page Title
+   description: One concise sentence for search and social cards.
+   kind: tool|guide|page
+   category: tools|history|civic|culture|lifestyle|about
+   featured: false
+   -->
+   ```
+   followed by the page's body fragment (no `<html>`, `<head>`, `<body>`, `<header>` chrome or `<main id="main">`).
+2. Put page-only CSS in `src/content/<slug>.css` — wrap rules in `@layer components` and scope them to a page class/ID so they cannot alter the shared shell.
+3. Put page-only JavaScript in `src/content/<slug>.js` (plain JS, runs after `site.js`). Shared helpers: `window.bvEsc`, `window.bvCopyText`, `window.bvToast`.
+4. Optionally add the slug to `SITE.featuredSlugs` in `src/config.js` to feature it in the home bento.
+5. Run `npm run check`, then `npm run build:publish && npm run validate:publish`.
+
+The search dialog (`⌘K` / `Ctrl+K`) and `assets/js/search-index.js` are generated automatically from `src/content/` metadata.
+
+## Customizing the theme
+
+- Colors, shadows, type scale and radii: `assets/css/tokens.css` (`@layer tokens`)
+- Reset, base typography, layout: `assets/css/base.css`
+- Shared components: `assets/css/components.css`
+- Nav, dock, categories, featured content, contact email, canonical origin: `src/config.js`
+- Design specification and accessibility/SEO checklist: `design.md`
+
+## Deploy
+
+Deploy `public/` to any static host (Cloudflare Pages, Netlify, GitHub Pages). All routes are directories with `index.html`; `/archive/?cat=<id>` also has a static alias at `/archive/category-<id>/index.html`.
