@@ -1,0 +1,75 @@
+<!--
+title: Branded UPI &amp; Business QR Code Generator
+description: Create a custom UPI payment QR or branded link QR for your Bengaluru shop, cafe or studio — with your colours and centre logo, downloadable as PNG.
+kind: tool
+category: tools
+group: creative
+featured: false
+-->
+<!-- ==========================================================================
+     BANGALORE VIBE — Branded UPI &amp; Business QR Code Generator
+     Specification: Bangalore Vibe Light Precision Design System (design.md)
+     Integration: Standalone WordPress Custom HTML embed (global header/footer omitted)
+     ========================================================================== -->
+<!-- Non-blocking Google Fonts Preload -->
+
+
+
+
+
+
+<div class="bv-tool-scope" id="bv-branded-upi-qr-generator">
+  <div class="bv-wrap">
+    <header class="bv-hero">
+      <div class="bv-badge">&#128247; Bengaluru Local Business &middot; Privacy-First</div>
+      <h1>Branded UPI &amp; Business QR Code Generator</h1>
+      <p>Create a custom UPI payment QR or branded link QR for your Bengaluru shop, cafe or studio — with your colours and centre logo, downloadable as PNG.</p>
+    </header>
+    <div class="bv-presets" id="qrPresets">
+      <button type="button" class="bv-chip is-active" data-p="upi">UPI Payment QR</button>
+      <button type="button" class="bv-chip" data-p="menu">Cafe Menu Link</button>
+      <button type="button" class="bv-chip" data-p="review">Google Review Link</button>
+      <button type="button" class="bv-chip" data-p="site">Website URL</button>
+    </div>
+    <div class="bv-studio">
+      <section class="bv-card bv-stack">
+        <div class="bv-card-h"><h2>QR content &amp; branding</h2><span class="bv-kicker">No server upload</span></div>
+        <div class="bv-field"><label for="qrMode">What should the QR encode?</label><select id="qrMode" class="bv-select"><option value="upi">UPI ID (GPay / PhonePe / Paytm / BHIM)</option><option value="url">Website / Google Maps / Menu URL</option><option value="text">Plain text</option></select></div>
+        <div class="bv-field"><label for="qrValue" id="qrValueLabel">UPI ID</label><input id="qrValue" class="bv-input" type="text" placeholder="yourshop@okhdfcbank" value="bangalorevibe@okaxis"></div>
+        <div class="bv-grid-2" id="qrUpiFields">
+          <div class="bv-field"><label for="qrPayee">Payee name</label><input id="qrPayee" class="bv-input" type="text" placeholder="Bangalore Vibe" value="Bangalore Vibe"></div>
+          <div class="bv-field"><label for="qrNote">Payment note</label><input id="qrNote" class="bv-input" type="text" placeholder="Order payment" value="Order payment"></div>
+        </div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="qrFg">QR colour</label><input id="qrFg" class="bv-input" type="color" value="#0E1726" style="height:44px;padding:3px"></div>
+          <div class="bv-field"><label for="qrBg">Background / brand colour</label><input id="qrBg" class="bv-input" type="color" value="#FFFFFF" style="height:44px;padding:3px"></div>
+        </div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="qrLogo">Centre logo (optional PNG)</label><input id="qrLogo" class="bv-input" type="file" accept="image/png,image/jpeg"></div>
+          <div class="bv-field"><label for="qrSize">Export size</label><select id="qrSize" class="bv-select"><option value="512">512 &times; 512 px</option><option value="1024">1024 &times; 1024 px</option><option value="2048">2048 &times; 2048 px (print)</option></select></div>
+        </div>
+        <div class="bv-note">Perfect for Bengaluru cafes, boutiques, auto-rickshaw payment cards, visiting cards and tables. Generates the standard <span class="bv-mono">upi://pay</span> deep link locally in your browser.</div>
+      </section>
+      <div class="bv-stack">
+        <section class="bv-panel bv-center">
+          <div class="bv-card-h" style="border-color:var(--slate-line);text-align:left"><h2>Live QR preview</h2><span class="bv-kicker" id="qrKind">UPI</span></div>
+          <div id="qrPreview" style="display:inline-flex;padding:18px;background:#fff;border-radius:18px;box-shadow:0 18px 40px rgba(0,0,0,.28);min-height:240px;align-items:center;justify-content:center"></div>
+          <p class="bv-muted" id="qrPayload" style="font-size:.75rem;margin-top:1rem;word-break:break-all;color:var(--slate-muted)"></p>
+          <div class="bv-btn-row" style="justify-content:center">
+            <button type="button" class="bv-btn bv-btn-primary" id="qrDownload">Download PNG</button>
+            <button type="button" class="bv-btn" id="qrCopy">Copy link</button>
+          </div>
+        </section>
+        <section class="bv-card">
+          <div class="bv-card-h"><h2>Where to use it</h2></div>
+          <ul class="bv-list">
+            <li><span class="bv-dot"></span><span>Table tents and counter standees at cafes in Indiranagar, Koramangala and HSR Layout.</span></li>
+            <li><span class="bv-dot"></span><span>Print on your <a href="/visiting-card-maker/">Bangalore Vibe visiting card</a> or <a href="/branded-bill-generator/">branded invoice</a>.</span></li>
+            <li><span class="bv-dot"></span><span>Link to your Google Business Profile to collect more local reviews.</span></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+    
+  </div>
+</div>

@@ -1,0 +1,63 @@
+<!--
+title: Sun Exposure &amp; Vitamin D Calculator
+description: Estimate Bengaluru UV index, safe sunburn time and a sensible vitamin-D exposure window by time of day, season, skin type and cloud cover.
+kind: tool
+category: tools
+group: wellness
+featured: false
+-->
+<!-- ==========================================================================
+     BANGALORE VIBE — Sun Exposure &amp; Vitamin D Calculator
+     Specification: Bangalore Vibe Light Precision Design System (design.md)
+     Integration: Standalone WordPress Custom HTML embed (global header/footer omitted)
+     ========================================================================== -->
+<!-- Non-blocking Google Fonts Preload -->
+
+
+
+
+
+
+<div class="bv-tool-scope" id="bv-sun-exposure-calculator">
+  <div class="bv-wrap">
+    <header class="bv-hero">
+      <div class="bv-badge">&#9728; Bengaluru Sun &amp; Vitamin D &middot; Privacy-First</div>
+      <h1>Sun Exposure &amp; Vitamin D Calculator</h1>
+      <p>Estimate Bengaluru UV index, safe sunburn time and a sensible vitamin-D exposure window by time of day, season, skin type and cloud cover.</p>
+    </header>
+    <div class="bv-presets" id="sunPresets">
+      <button type="button" class="bv-chip is-active" data-p="blr">Bengaluru &middot; 12.97&#176;N</button>
+      <button type="button" class="bv-chip" data-p="mysuru">Mysuru &middot; 12.30&#176;N</button>
+      <button type="button" class="bv-chip" data-p="nandi">Nandi Hills &middot; 13.37&#176;N</button>
+    </div>
+    <div class="bv-studio">
+      <section class="bv-card bv-stack">
+        <div class="bv-card-h"><h2>Sun &amp; skin inputs</h2><span class="bv-kicker">Educational estimate</span></div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="sunLat">Latitude (&#176;N)</label><input id="sunLat" class="bv-input" type="number" min="-60" max="60" step="0.01" value="12.97"></div>
+          <div class="bv-field"><label for="sunMonth">Month</label><select id="sunMonth" class="bv-select"><option value="1">January</option><option value="2">February</option><option value="3">March</option><option value="4">April</option><option value="5">May</option><option value="6">June (monsoon)</option><option value="7">July (monsoon)</option><option value="8">August (monsoon)</option><option value="9">September</option><option value="10">October</option><option value="11">November</option><option value="12" selected>December</option></select></div>
+        </div>
+        <div class="bv-field"><label for="sunTime">Time of day (IST): <span id="sunTimeOut" class="bv-mono">09:00</span></label><input id="sunTime" class="bv-range" type="range" min="6" max="18" step="0.25" value="9"></div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="sunSkin">Fitzpatrick skin type</label><select id="sunSkin" class="bv-select"><option value="1">I - very fair, always burns</option><option value="1.5">II - fair, burns easily</option><option value="2.5">III - medium, sometimes burns</option><option value="3.5" selected>IV - olive / warm brown (common in Bengaluru)</option><option value="5">V - brown, rarely burns</option><option value="7">VI - deep brown, very rarely burns</option></select></div>
+          <div class="bv-field"><label for="sunCloud">Cloud cover (%)</label><input id="sunCloud" class="bv-range" type="range" min="0" max="100" step="5" value="20"><span id="sunCloudOut" class="bv-mono">20%</span></div>
+        </div>
+        <div class="bv-note bv-warn">UV and vitamin-D times are rough educational estimates, not medical advice. Bengaluru sits close to the equator, so UV can be strong year-round even under light cloud; use sunscreen for longer exposure.</div>
+      </section>
+      <div class="bv-stack">
+        <section class="bv-panel">
+          <div class="bv-card-h" style="border-color:var(--slate-line)"><h2>Sunlight snapshot</h2><span class="bv-kicker" id="sunTag">Moderate</span></div>
+          <div class="bv-stats">
+            <div class="bv-stat"><div class="bv-stat-label">Estimated UV index</div><div class="bv-stat-value" id="sunUvi">0</div></div>
+            <div class="bv-stat"><div class="bv-stat-label">Approx. burn time</div><div class="bv-stat-value" id="sunBurn">—</div></div>
+            <div class="bv-stat"><div class="bv-stat-label">Vitamin D window</div><div class="bv-stat-value" id="sunVitD" style="color:#34D399">—</div></div>
+          </div>
+          <div id="sunChart"></div>
+          <div class="bv-note" id="sunNote"></div>
+        </section>
+        <section class="bv-card"><div class="bv-card-h"><h2>How to read this</h2></div><ul class="bv-list"><li><span class="bv-dot"></span><span><strong>UV 0–2 low, 3–5 moderate, 6–7 high, 8+ very high.</strong> Bengaluru's late-morning sun in Dec–Mar often reaches high UV.</span></li><li><span class="bv-dot"></span><span>Short, regular morning sun on arms/legs is a common vitamin D habit — avoid midday burns.</span></li><li><span class="bv-dot"></span><span>Beat Bengaluru's heat with water-wise habits.</span></li></ul></section>
+      </div>
+    </div>
+    
+  </div>
+</div>

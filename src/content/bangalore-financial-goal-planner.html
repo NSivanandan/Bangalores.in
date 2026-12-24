@@ -1,0 +1,67 @@
+<!--
+title: Bangalore Financial Goal Planner
+description: Model SIPs, inflation and corpus for a Bengaluru home, child education or financial freedom - aligned with real Bangalore Vibe salary and cost guides.
+kind: tool
+category: tools
+group: money
+featured: false
+-->
+<!-- ==========================================================================
+     BANGALORE VIBE — Bangalore Financial Goal Planner
+     Specification: Bangalore Vibe Light Precision Design System (design.md)
+     Integration: Standalone WordPress Custom HTML embed (global header/footer omitted)
+     ========================================================================== -->
+<!-- Non-blocking Google Fonts Preload -->
+
+
+
+
+
+
+<div class="bv-tool-scope" id="bv-bangalore-financial-goal-planner">
+  <div class="bv-wrap">
+    <header class="bv-hero">
+      <div class="bv-badge">&#127965; Plan Your Bengaluru Life &middot; Privacy-First</div>
+      <h1>Bangalore Financial Goal Planner</h1>
+      <p>Model SIPs, inflation and corpus for a Bengaluru home, child education or financial freedom - aligned with real Bangalore Vibe salary and cost guides.</p>
+    </header>
+    <div class="bv-presets" id="goalPresets">
+      <button type="button" class="bv-chip is-active" data-p="house">2BHK Down Payment &middot; &#8377;30L</button>
+      <button type="button" class="bv-chip" data-p="edu">Child's Education &middot; &#8377;40L</button>
+      <button type="button" class="bv-chip" data-p="fire">Financial Freedom &middot; &#8377;3Cr</button>
+      <button type="button" class="bv-chip" data-p="fund">Emergency Corpus &middot; &#8377;5L</button>
+    </div>
+    <div class="bv-studio">
+      <section class="bv-card bv-stack">
+        <div class="bv-card-h"><h2>Your plan</h2><span class="bv-kicker">Step 1</span></div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="gSave">Current investments (&#8377;)</label><input id="gSave" class="bv-input" type="number" min="0" step="25000" value="400000"></div>
+          <div class="bv-field"><label for="gMonth">Monthly SIP (&#8377;)</label><input id="gMonth" class="bv-input" type="number" min="0" step="1000" value="25000"></div>
+        </div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="gReturn">Expected annual return (%)</label><input id="gReturn" class="bv-input" type="number" min="0" max="25" step="0.25" value="11"></div>
+          <div class="bv-field"><label for="gInflation">Inflation (%)</label><input id="gInflation" class="bv-input" type="number" min="0" max="15" step="0.25" value="6"></div>
+        </div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="gYears">Time horizon: <span id="gYearsOut" class="bv-mono">10 years</span></label><input id="gYears" class="bv-range" type="range" min="1" max="30" step="1" value="10"></div>
+          <div class="bv-field"><label for="gTarget">Goal amount today (&#8377;)</label><input id="gTarget" class="bv-input" type="number" min="0" step="50000" value="3000000"></div>
+        </div>
+        <div class="bv-note">Returns are illustrative, not guaranteed. Goal amounts are shown in today's rupees and inflated by your inflation rate to estimate the future cost in Bengaluru.</div>
+      </section>
+      <div class="bv-stack">
+        <section class="bv-panel">
+          <div class="bv-card-h" style="border-color:var(--slate-line)"><h2>Projected corpus</h2><span class="bv-kicker" id="gStatus">On track</span></div>
+          <div class="bv-stats">
+            <div class="bv-stat"><div class="bv-stat-label">Corpus at horizon</div><div class="bv-stat-value" id="gCorpus">&#8377;0</div></div>
+            <div class="bv-stat"><div class="bv-stat-label">You invest</div><div class="bv-stat-value" id="gInvested">&#8377;0</div></div>
+            <div class="bv-stat"><div class="bv-stat-label">Returns earned</div><div class="bv-stat-value" id="gGain" style="color:#34D399">&#8377;0</div></div>
+          </div>
+          <div id="gChart"></div>
+          <div class="bv-note" id="gAdvice"></div>
+        </section>
+        <section class="bv-card"><div class="bv-card-h"><h2>Milestones</h2></div><div class="bv-table-wrap"><table class="bv-table"><thead><tr><th>Year</th><th>Invested</th><th>Corpus</th><th>Inflation-adjusted goal</th></tr></thead><tbody id="gTable"></tbody></table></div></section>
+      </div>
+    </div>
+    
+  </div>
+</div>

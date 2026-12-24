@@ -1,0 +1,62 @@
+<!--
+title: Email Signature Designer
+description: Create a clean, email-client-safe HTML signature for Bengaluru IT, sales and consulting roles — with your brand colour and one-click copy.
+kind: tool
+category: tools
+group: creative
+featured: false
+-->
+<!-- ==========================================================================
+     BANGALORE VIBE — Email Signature Designer
+     Specification: Bangalore Vibe Light Precision Design System (design.md)
+     Integration: Standalone WordPress Custom HTML embed (global header/footer omitted)
+     ========================================================================== -->
+<!-- Non-blocking Google Fonts Preload -->
+
+
+
+
+
+
+<div class="bv-tool-scope" id="bv-email-signature-designer">
+  <div class="bv-wrap">
+    <header class="bv-hero">
+      <div class="bv-badge">&#9993; Bengaluru Professionals &middot; Privacy-First</div>
+      <h1>Email Signature Designer</h1>
+      <p>Create a clean, email-client-safe HTML signature for Bengaluru IT, sales and consulting roles — with your brand colour and one-click copy.</p>
+    </header>
+    <div class="bv-studio">
+      <section class="bv-card bv-stack">
+        <div class="bv-card-h"><h2>Signature details</h2><span class="bv-kicker">Email-safe HTML</span></div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="sigName">Full name</label><input id="sigName" class="bv-input" type="text" value="Rohan Mehta"></div>
+          <div class="bv-field"><label for="sigRole">Designation</label><input id="sigRole" class="bv-input" type="text" value="Product Manager"></div>
+        </div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="sigCo">Company</label><input id="sigCo" class="bv-input" type="text" value="Bengalura Labs Pvt Ltd"></div>
+          <div class="bv-field"><label for="sigLoc">Location</label><input id="sigLoc" class="bv-input" type="text" value="Indiranagar, Bengaluru"></div>
+        </div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="sigPhone">Phone</label><input id="sigPhone" class="bv-input" type="text" value="+91 98XXX XXXXX"></div>
+          <div class="bv-field"><label for="sigEmail">Email</label><input id="sigEmail" class="bv-input" type="email" value="rohan@bengaluralabs.in"></div>
+        </div>
+        <div class="bv-field"><label for="sigWeb">Website / calendar link</label><input id="sigWeb" class="bv-input" type="text" value="https://bangalores.in/"></div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="sigColor">Brand accent</label><input id="sigColor" class="bv-input" type="color" value="#0A7E68" style="height:44px;padding:3px"></div>
+          <div class="bv-field"><label for="sigLayout">Layout</label><select id="sigLayout" class="bv-select"><option value="bar">Left accent bar</option><option value="stack">Compact stacked</option></select></div>
+        </div>
+        <div class="bv-field"><label for="sigTag">Tagline / CTA (optional)</label><input id="sigTag" class="bv-input" type="text" value="Building products from Bengaluru for the world"></div>
+        <div class="bv-btn-row"><button type="button" class="bv-btn bv-btn-primary" id="sigCopy">Copy HTML for Gmail / Outlook</button></div>
+        <div class="bv-note">Uses table-based inline CSS so it renders reliably in Gmail, Outlook and Apple Mail. Paste into Gmail: Settings &rarr; General &rarr; Signature.</div>
+      </section>
+      <div class="bv-stack">
+        <section class="bv-panel">
+          <div class="bv-card-h" style="border-color:var(--slate-line)"><h2>Live preview</h2><span class="bv-kicker">Desktop email</span></div>
+          <div id="sigPreview" style="background:#fff;border-radius:var(--r-sm);padding:1.25rem;min-height:150px;color:#0B1220"></div>
+        </section>
+        <section class="bv-card"><div class="bv-card-h"><h2>Generated HTML</h2><button type="button" class="bv-btn" id="sigRawToggle">Show code</button></div><pre id="sigCode" class="bv-mono bv-hide" style="font-size:.72rem;white-space:pre-wrap;word-break:break-all;max-height:280px;overflow:auto;background:var(--bg-surface-2);padding:.9rem;border-radius:var(--r-xs)"></pre><p class="bv-muted" style="font-size:.82rem">Ready to paste into your email client's signature editor.</p></section>
+      </div>
+    </div>
+    
+  </div>
+</div>

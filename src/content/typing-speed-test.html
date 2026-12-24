@@ -1,0 +1,55 @@
+<!--
+title: Typing Speed Test (WPM)
+description: Measure words-per-minute and accuracy against Bengaluru-themed passages — metro, filter coffee and IT standup — with live character feedback.
+kind: tool
+category: tools
+group: productivity
+featured: false
+-->
+<!-- ==========================================================================
+     BANGALORE VIBE — Typing Speed Test (WPM)
+     Specification: Bangalore Vibe Light Precision Design System (design.md)
+     Integration: Standalone WordPress Custom HTML embed (global header/footer omitted)
+     ========================================================================== -->
+<!-- Non-blocking Google Fonts Preload -->
+
+
+
+
+
+
+<div class="bv-tool-scope" id="bv-typing-speed-test">
+  <div class="bv-wrap">
+    <header class="bv-hero">
+      <div class="bv-badge">&#9000; Bengaluru IT &amp; Productivity &middot; Privacy-First</div>
+      <h1>Typing Speed Test (WPM)</h1>
+      <p>Measure words-per-minute and accuracy against Bengaluru-themed passages — metro, filter coffee and IT standup — with live character feedback.</p>
+    </header>
+    <div class="bv-studio">
+      <section class="bv-card bv-stack">
+        <div class="bv-card-h"><h2>Typing speed test</h2><span class="bv-kicker" id="ttTimer">60s left</span></div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="ttPassage">Bengaluru passage</label><select id="ttPassage" class="bv-select"><option value="metro">Namma Metro &amp; traffic</option><option value="coffee">Filter coffee &amp; cafes</option><option value="tech">Bengaluru IT standup</option></select></div>
+          <div class="bv-field"><label for="ttDur">Duration</label><select id="ttDur" class="bv-select"><option value="30">30 seconds</option><option value="60" selected>60 seconds</option><option value="120">2 minutes</option></select></div>
+        </div>
+        <div class="bv-progress"><i id="ttBar" style="width:0%"></i></div>
+        <div id="ttTarget" class="bv-card" style="box-shadow:none;background:var(--bg-surface-2);font-family:var(--f-mono);font-size:.95rem;line-height:1.8;padding:1.1rem"></div>
+        <div class="bv-field"><label for="ttInput">Type here to start</label><textarea id="ttInput" class="bv-textarea" rows="4" placeholder="Start typing the passage above..." spellcheck="false" autocomplete="off"></textarea></div>
+        <div class="bv-btn-row"><button type="button" class="bv-btn bv-btn-primary" id="ttReset">Restart test</button></div>
+      </section>
+      <div class="bv-stack">
+        <section class="bv-panel">
+          <div class="bv-card-h" style="border-color:var(--slate-line)"><h2>Your result</h2><span class="bv-kicker" id="ttGrade">Ready</span></div>
+          <div class="bv-stats">
+            <div class="bv-stat"><div class="bv-stat-label">Net WPM</div><div class="bv-stat-value" id="ttWpm">0</div></div>
+            <div class="bv-stat"><div class="bv-stat-label">Accuracy</div><div class="bv-stat-value" id="ttAcc" style="color:#34D399">100%</div></div>
+            <div class="bv-stat"><div class="bv-stat-label">Characters</div><div class="bv-stat-value" id="ttChars">0</div></div>
+          </div>
+          <div id="ttGauge"></div>
+          <div class="bv-note" id="ttNote">Great for Bengaluru IT applicants and anyone practicing fast, accurate typing.</div>
+        </section>
+      </div>
+    </div>
+    
+  </div>
+</div>

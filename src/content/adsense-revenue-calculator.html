@@ -1,0 +1,62 @@
+<!--
+title: AdSense Revenue Calculator (INR)
+description: Estimate monthly and annual AdSense earnings in rupees for a Bengaluru city blog, using pageviews, effective Page RPM, fill rate and viewability.
+kind: tool
+category: tools
+group: money
+featured: false
+-->
+<!-- ==========================================================================
+     BANGALORE VIBE — AdSense Revenue Calculator (INR)
+     Specification: Bangalore Vibe Light Precision Design System (design.md)
+     Integration: Standalone WordPress Custom HTML embed (global header/footer omitted)
+     ========================================================================== -->
+<!-- Non-blocking Google Fonts Preload -->
+
+
+
+
+
+
+<div class="bv-tool-scope" id="bv-adsense-revenue-calculator">
+  <div class="bv-wrap">
+    <header class="bv-hero">
+      <div class="bv-badge">&#128176; For Bengaluru Bloggers &middot; Privacy-First</div>
+      <h1>AdSense Revenue Calculator (INR)</h1>
+      <p>Estimate monthly and annual AdSense earnings in rupees for a Bengaluru city blog, using pageviews, effective Page RPM, fill rate and viewability.</p>
+    </header>
+    <div class="bv-studio">
+      <section class="bv-card bv-stack">
+        <div class="bv-card-h"><h2>Traffic &amp; ad metrics</h2><span class="bv-kicker">INR estimates</span></div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="adViews">Monthly pageviews</label><input id="adViews" class="bv-input" type="number" min="100" step="1000" value="100000"></div>
+          <div class="bv-field"><label for="adRpm">Page RPM (&#8377; per 1,000 views)</label><input id="adRpm" class="bv-input" type="number" min="1" max="2000" step="5" value="120"><small>India niche guides often see ₹40–₹180</small></div>
+        </div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="adFill">Ad fill rate (%)</label><input id="adFill" class="bv-input" type="number" min="10" max="100" value="92"></div>
+          <div class="bv-field"><label for="adView">Viewability (%)</label><input id="adView" class="bv-input" type="number" min="10" max="100" value="78"></div>
+        </div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="adCtr">Page CTR (%)</label><input id="adCtr" class="bv-input" type="number" min="0" max="20" step="0.1" value="1.4"></div>
+          <div class="bv-field"><label for="adCpc">Average CPC (&#8377;)</label><input id="adCpc" class="bv-input" type="number" min="0" max="200" step="0.5" value="9"></div>
+        </div>
+        <div class="bv-field"><label for="adNiche">Content niche</label><select id="adNiche" class="bv-select"><option value="1">Bengaluru local guide / news (baseline)</option><option value="1.25">Real estate / property finance</option><option value="1.35">IT careers / salary / finance</option><option value="0.85">Lifestyle / quizzes / entertainment</option></select></div>
+        <div class="bv-note">Illustrative only. Actual AdSense earnings depend on advertiser demand, seasonality, device mix, ad placement and policy compliance. CTR &times; CPC is used only when Page RPM is set to 0.</div>
+      </section>
+      <div class="bv-stack">
+        <section class="bv-panel">
+          <div class="bv-card-h" style="border-color:var(--slate-line)"><h2>Estimated earnings</h2><span class="bv-kicker">Per month</span></div>
+          <div class="bv-stats">
+            <div class="bv-stat"><div class="bv-stat-label">Monthly revenue</div><div class="bv-stat-value" id="adMonth" style="color:#34D399">&#8377;0</div></div>
+            <div class="bv-stat"><div class="bv-stat-label">Annual run-rate</div><div class="bv-stat-value" id="adYear">&#8377;0</div></div>
+            <div class="bv-stat"><div class="bv-stat-label">Effective RPM</div><div class="bv-stat-value" id="adEff">&#8377;0</div></div>
+          </div>
+          <div id="adChart"></div>
+          <div class="bv-note" id="adNote"></div>
+        </section>
+        <section class="bv-card"><div class="bv-card-h"><h2>Traffic scenarios</h2></div><div class="bv-table-wrap"><table class="bv-table"><thead><tr><th>Monthly pageviews</th><th>Conservative</th><th>Base case</th><th>Optimised</th></tr></thead><tbody id="adTable"></tbody></table></div></section>
+      </div>
+    </div>
+    
+  </div>
+</div>

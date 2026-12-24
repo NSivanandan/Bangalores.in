@@ -95,7 +95,19 @@ export const SITE = {
     'bangalore-cost-of-living-comparison-calculator',
     'bangalore-it-job-salary-estimator',
     'property-investment-calculator-estimate-your-roi',
-    'visiting-card-maker'
+    'visiting-card-maker',
+    'bangalore-home-loan-emi-calculator',
+    'startup-runway-calculator'
+  ],
+  /* Ordered rules used by scripts/import-tools.js to assign `group:` to new tools. */
+  toolGroupRules: [
+    ['bills-tax', /bescom|electricity|property.?tax|bbmp|gst|invoice|branded.?bill|water.?bill|subsidy/i],
+    ['property', /home.?loan|emi|rent.?vs|roi|property.?invest|real.?estate|mortgage/i],
+    ['creative', /meme|qr|visiting.?card|business.?card|palette|color|email.?signature|resume|logo|gradient/i],
+    ['wellness', /dosha|ayurved|stress|sun.?exposure|vitamin.?d|running.?pace|fitness|health/i],
+    ['productivity', /schema|checklist|timezone|typing.?speed|seo|productivity|dev/i],
+    ['fun', /flames|love|quiz|numerology|daisy|game/i],
+    ['money', /salary|ctc|cost.?of.?living|marketing|adsense|breakeven|runway|loan|financial|budget|invest/i]
   ],
   /* Groups used by the home tool catalog filter. Assign `group:` in src/content/<slug>.html. */
   toolGroups: [
@@ -104,6 +116,8 @@ export const SITE = {
     { id: 'money', label: 'Money & Career' },
     { id: 'property', label: 'Property' },
     { id: 'creative', label: 'Design & Creative' },
-    { id: 'fun', label: 'Fun & Quizzes' }
+    { id: 'fun', label: 'Fun & Quizzes' },
+    { id: 'wellness', label: 'Health & Fitness' },
+    { id: 'productivity', label: 'Work & Dev' }
   ]
 };

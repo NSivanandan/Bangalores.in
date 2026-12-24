@@ -1,0 +1,63 @@
+<!--
+title: Breakeven &amp; Margin of Safety Calculator
+description: Work out how many coffees, seats or orders a Bengaluru business needs to cover rent, payroll and ingredients — and how far above breakeven you are.
+kind: tool
+category: tools
+group: money
+featured: false
+-->
+<!-- ==========================================================================
+     BANGALORE VIBE — Breakeven &amp; Margin of Safety Calculator
+     Specification: Bangalore Vibe Light Precision Design System (design.md)
+     Integration: Standalone WordPress Custom HTML embed (global header/footer omitted)
+     ========================================================================== -->
+<!-- Non-blocking Google Fonts Preload -->
+
+
+
+
+
+
+<div class="bv-tool-scope" id="bv-breakeven-calculator">
+  <div class="bv-wrap">
+    <header class="bv-hero">
+      <div class="bv-badge">&#128176; Bengaluru Small Business &middot; Privacy-First</div>
+      <h1>Breakeven &amp; Margin of Safety Calculator</h1>
+      <p>Work out how many coffees, seats or orders a Bengaluru business needs to cover rent, payroll and ingredients — and how far above breakeven you are.</p>
+    </header>
+    <div class="bv-presets" id="bePresets">
+      <button type="button" class="bv-chip is-active" data-p="cafe">Indiranagar Cafe</button>
+      <button type="button" class="bv-chip" data-p="cowork">Co-working Seat</button>
+      <button type="button" class="bv-chip" data-p="bakery">Home Bakery</button>
+    </div>
+    <div class="bv-studio">
+      <section class="bv-card bv-stack">
+        <div class="bv-card-h"><h2>Unit economics</h2><span class="bv-kicker">Monthly figures</span></div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="beFixed">Fixed costs / month (&#8377;)</label><input id="beFixed" class="bv-input" type="number" min="0" step="5000" value="250000"><small>Rent, electricity, salaries, software</small></div>
+          <div class="bv-field"><label for="bePrice">Selling price per unit (&#8377;)</label><input id="bePrice" class="bv-input" type="number" min="1" step="10" value="350"></div>
+        </div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="beVar">Variable cost per unit (&#8377;)</label><input id="beVar" class="bv-input" type="number" min="0" step="5" value="120"><small>Ingredients, packaging, delivery</small></div>
+          <div class="bv-field"><label for="beTarget">Target profit / month (&#8377;)</label><input id="beTarget" class="bv-input" type="number" min="0" step="10000" value="100000"></div>
+        </div>
+        <div class="bv-field"><label for="beSales">Current sales (units / month)</label><input id="beSales" class="bv-input" type="number" min="0" step="10" value="950"></div>
+        <div class="bv-note">Restaurant and retail margins in Bengaluru vary widely by neighbourhood rent and aggregator commissions. Use this as a quick sanity check before signing a lease.</div>
+      </section>
+      <div class="bv-stack">
+        <section class="bv-panel">
+          <div class="bv-card-h" style="border-color:var(--slate-line)"><h2>Breakeven snapshot</h2><span class="bv-kicker" id="beTag">Profitable</span></div>
+          <div class="bv-stats">
+            <div class="bv-stat"><div class="bv-stat-label">Breakeven units</div><div class="bv-stat-value" id="beUnits">0</div></div>
+            <div class="bv-stat"><div class="bv-stat-label">Breakeven revenue</div><div class="bv-stat-value" id="beRev">&#8377;0</div></div>
+            <div class="bv-stat"><div class="bv-stat-label">Contribution margin</div><div class="bv-stat-value" id="beCm">0%</div></div>
+          </div>
+          <div id="beChart"></div>
+          <div class="bv-note" id="beNote"></div>
+        </section>
+        <section class="bv-card"><div class="bv-card-h"><h2>Profit at different volumes</h2></div><div class="bv-table-wrap"><table class="bv-table"><thead><tr><th>Units / month</th><th>Revenue</th><th>Total cost</th><th>Profit / loss</th></tr></thead><tbody id="beTable"></tbody></table></div></section>
+      </div>
+    </div>
+    
+  </div>
+</div>

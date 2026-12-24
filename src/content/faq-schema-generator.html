@@ -1,0 +1,55 @@
+<!--
+title: FAQ Schema Generator (JSON-LD)
+description: Turn your Bengaluru neighbourhood, property tax or how-to FAQs into valid FAQPage structured data for richer Google results — ready to paste into WordPress.
+kind: tool
+category: tools
+group: productivity
+featured: false
+-->
+<!-- ==========================================================================
+     BANGALORE VIBE — FAQ Schema Generator (JSON-LD)
+     Specification: Bangalore Vibe Light Precision Design System (design.md)
+     Integration: Standalone WordPress Custom HTML embed (global header/footer omitted)
+     ========================================================================== -->
+<!-- Non-blocking Google Fonts Preload -->
+
+
+
+
+
+
+<div class="bv-tool-scope" id="bv-faq-schema-generator">
+  <div class="bv-wrap">
+    <header class="bv-hero">
+      <div class="bv-badge">&#128013; SEO Toolkit for Bengaluru Creators &middot; Privacy-First</div>
+      <h1>FAQ Schema Generator (JSON-LD)</h1>
+      <p>Turn your Bengaluru neighbourhood, property tax or how-to FAQs into valid FAQPage structured data for richer Google results — ready to paste into WordPress.</p>
+    </header>
+    <div class="bv-studio">
+      <section class="bv-card bv-stack">
+        <div class="bv-card-h"><h2>FAQ content</h2><span class="bv-kicker">JSON-LD generator</span></div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="faqSite">Site / business name</label><input id="faqSite" class="bv-input" type="text" value="Bangalore Vibe"></div>
+          <div class="bv-field"><label for="faqUrl">Page URL</label><input id="faqUrl" class="bv-input" type="url" value="https://bangalores.in/tools/"></div>
+        </div>
+        <div class="bv-presets" id="faqPresets">
+          <button type="button" class="bv-chip is-active" data-p="area">Neighbourhood guide</button>
+          <button type="button" class="bv-chip" data-p="tax">BBMP property tax</button>
+          <button type="button" class="bv-chip" data-p="blank">Start blank</button>
+        </div>
+        <div id="faqRows" class="bv-stack"></div>
+        <div class="bv-btn-row"><button type="button" class="bv-btn" id="faqAdd">+ Add question</button></div>
+        <div class="bv-note">Add the generated script to the &lt;head&gt; or &lt;body&gt; of your WordPress page (Custom HTML block or Rank Math schema). Questions must also appear as visible text on the page to comply with Google structured-data guidelines.</div>
+      </section>
+      <div class="bv-stack">
+        <section class="bv-panel">
+          <div class="bv-card-h" style="border-color:var(--slate-line)"><h2>FAQPage JSON-LD</h2><span class="bv-kicker" id="faqCount">0 questions</span></div>
+          <pre id="faqCode" style="font-family:var(--f-mono);font-size:.76rem;white-space:pre-wrap;word-break:break-word;color:#A7F3D0;max-height:420px;overflow:auto;background:rgba(0,0,0,.25);padding:1rem;border-radius:var(--r-sm)"></pre>
+          <div class="bv-btn-row"><button type="button" class="bv-btn bv-btn-primary" id="faqCopy">Copy JSON-LD</button><button type="button" class="bv-btn" id="faqDownload">Download .json</button></div>
+          <div class="bv-note" id="faqCheck"></div>
+        </section>
+      </div>
+    </div>
+    
+  </div>
+</div>

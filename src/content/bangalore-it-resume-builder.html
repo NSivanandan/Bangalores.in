@@ -1,0 +1,59 @@
+<!--
+title: Bengaluru IT Resume Builder
+description: Build a clean, single-column ATS-friendly resume for Bengaluru tech roles with live preview, IT skill presets and one-click PDF export.
+kind: tool
+category: tools
+group: creative
+featured: false
+-->
+<!-- ==========================================================================
+     BANGALORE VIBE — Bengaluru IT Resume Builder
+     Specification: Bangalore Vibe Light Precision Design System (design.md)
+     Integration: Standalone WordPress Custom HTML embed (global header/footer omitted)
+     ========================================================================== -->
+<!-- Non-blocking Google Fonts Preload -->
+
+
+
+
+
+
+<div class="bv-tool-scope" id="bv-bangalore-it-resume-builder">
+  <div class="bv-wrap">
+    <header class="bv-hero">
+      <div class="bv-badge">&#128196; Bengaluru IT Careers &middot; Privacy-First</div>
+      <h1>Bengaluru IT Resume Builder</h1>
+      <p>Build a clean, single-column ATS-friendly resume for Bengaluru tech roles with live preview, IT skill presets and one-click PDF export.</p>
+    </header>
+    <div class="bv-studio">
+      <section class="bv-card bv-stack bv-no-print">
+        <div class="bv-card-h"><h2>Resume details</h2><span class="bv-kicker">ATS-friendly</span></div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="cvName">Full name</label><input id="cvName" class="bv-input" type="text" value="Ananya Sharma"></div>
+          <div class="bv-field"><label for="cvRole">Target role</label><input id="cvRole" class="bv-input" type="text" value="Senior Backend Engineer"></div>
+        </div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="cvEmail">Email</label><input id="cvEmail" class="bv-input" type="email" value="ananya.sharma@example.com"></div>
+          <div class="bv-field"><label for="cvPhone">Phone</label><input id="cvPhone" class="bv-input" type="text" value="+91 98XXX XXXXX"></div>
+        </div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="cvLoc">Location</label><input id="cvLoc" class="bv-input" type="text" value="Bengaluru, Karnataka"></div>
+          <div class="bv-field"><label for="cvLink">LinkedIn / GitHub / Portfolio</label><input id="cvLink" class="bv-input" type="text" value="linkedin.com/in/ananyasharma"></div>
+        </div>
+        <div class="bv-field"><label for="cvSummary">Professional summary</label><textarea id="cvSummary" class="bv-textarea" rows="3">Backend engineer with 6+ years building scalable Java/Spring Boot and Python services for Bengaluru product teams. Strong focus on cloud reliability, API design and mentoring.</textarea></div>
+        <div class="bv-field"><label>Quick skill presets</label><div class="bv-presets" style="margin:0" id="cvSkillPresets"><button type="button" class="bv-chip" data-s="Backend">Java / Spring Boot</button><button type="button" class="bv-chip" data-s="Frontend">React / TypeScript</button><button type="button" class="bv-chip" data-s="Data">Python / SQL / Spark</button><button type="button" class="bv-chip" data-s="Cloud">AWS / Docker / Kubernetes</button></div></div>
+        <div class="bv-field"><label for="cvSkills">Skills (comma separated)</label><input id="cvSkills" class="bv-input" type="text" value="Java, Spring Boot, Python, PostgreSQL, AWS, Docker, Kafka, REST APIs"></div>
+        <div class="bv-card-h" style="margin:1rem 0 .25rem;padding-bottom:.7rem"><h2 style="font-size:1rem">Experience</h2><button type="button" class="bv-btn" id="cvAddExp">+ Add role</button></div>
+        <div id="cvExp" class="bv-stack"></div>
+        <div class="bv-grid-2"><div class="bv-field"><label for="cvEdu">Education</label><input id="cvEdu" class="bv-input" type="text" value="B.E. Computer Science, VTU / Bengaluru"></div><div class="bv-field"><label for="cvCert">Certifications (optional)</label><input id="cvCert" class="bv-input" type="text" value="AWS Certified Solutions Architect"></div></div>
+        <div class="bv-btn-row"><button type="button" class="bv-btn bv-btn-primary" id="cvPrint">Print / Save PDF</button><button type="button" class="bv-btn" id="cvCopy">Copy plain text</button></div>
+      </section>
+      <section class="bv-card" id="cvPreviewWrap">
+        <div class="bv-card-h bv-no-print"><h2>Live ATS preview</h2><span class="bv-kicker">Single column</span></div>
+        <div class="bv-resume" id="cvPreview"></div>
+      </section>
+    </div>
+    
+    
+  </div>
+</div>
