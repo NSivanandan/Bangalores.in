@@ -4,10 +4,11 @@ export const esc = (s = '') => String(s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
   .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 
-/** AdSense-ready slot: renders only when enabled in SITE.ads, with reserved height to prevent CLS. */
+/** Optional manual AdSense unit: renders only when a real slot ID is configured
+ *  (Auto Ads alone needs no manual <ins> units). Reserved height prevents CLS. */
 export function adSlot(name, { minHeight = 120, label = 'Advertisement' } = {}) {
-  if (!SITE.ads.enabled || !SITE.ads.client) return '';
-  const slotId = SITE.ads.slots[name] || '0000000000';
+  const slotId = SITE.ads.slots[name] || '';
+  if (!SITE.ads.enabled || !SITE.ads.client || !/^\d{6,}$/.test(slotId) || /^0+$/.test(slotId)) return '';
   return `<aside class="ad-slot" aria-label="${esc(label)}" data-ad-slot="${esc(name)}" style="min-height:${minHeight}px">
     <ins class="adsbygoogle" style="display:block" data-ad-client="${esc(SITE.ads.client)}"
       data-ad-slot="${esc(slotId)}" data-ad-format="auto" data-full-width-responsive="true"></ins>
@@ -221,7 +222,8 @@ ${pageCss ? `<style>\n${pageCss}\n</style>` : ''}
   ${DIALOGS}
   <script src="/assets/js/search-index.js"></script>
   <script src="/assets/js/site.js"></script>
-  ${SITE.ads.enabled && SITE.ads.client ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${esc(SITE.ads.client)}" crossorigin="anonymous"></script>
+  ${SITE.ads.enabled && SITE.ads.client ? `<script src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${esc(SITE.ads.client)}"
+     crossorigin="anonymous" async></script>
   <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>` : ''}
 ${vendor.map(k => SITE.vendorLibs[k] ? `<script src="${esc(SITE.vendorLibs[k])}"></script>` : '').filter(Boolean).join('\n')}${pageJs ? `\n<script>\n${pageJs}\n</script>` : ''}
 </body>

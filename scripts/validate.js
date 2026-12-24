@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
+import { SITE } from '../src/config.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, process.argv.includes('--publish') ? 'public' : 'dist');
@@ -88,6 +89,25 @@ if (!fs.existsSync(path.join(OUT, '_redirects'))) err('missing _redirects');
 for (const f of files) {
   if (/ad[- ]free|no ad scripts|no trackers/i.test(fs.readFileSync(f, 'utf8')))
     err(`${path.relative(OUT, f)}: contradicts AdSense monetization (ad-free / no ads claim)`);
+}
+// AdSense + Search Console verification when configured
+if (SITE.verification.google) {
+  const meta = `<meta name="google-site-verification" content="${SITE.verification.google}">`;
+  for (const f of files) {
+    if (!fs.readFileSync(f, 'utf8').includes(meta)) err(`${path.relative(OUT, f)}: missing google-site-verification meta`);
+  }
+}
+if (SITE.ads.enabled && SITE.ads.client) {
+  const tag = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${SITE.ads.client}`;
+  for (const f of files) {
+    if (!fs.readFileSync(f, 'utf8').includes(tag)) err(`${path.relative(OUT, f)}: missing AdSense Auto Ads script`);
+  }
+}
+if (SITE.ads.publisherId) {
+  const adsTxt = path.join(OUT, 'ads.txt');
+  if (!fs.existsSync(adsTxt)) err('missing ads.txt for configured publisherId');
+  else if (!fs.readFileSync(adsTxt, 'utf8').includes(`google.com, ${SITE.ads.publisherId}, DIRECT, f08c47fec0942fa0`))
+    err('ads.txt does not match SITE.ads.publisherId');
 }
 // Script order: site.js and vendor libs must load before inline page scripts (globals like bvEsc, QRCode, html2canvas)
 for (const f of files) {

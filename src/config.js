@@ -10,19 +10,21 @@ export const SITE = {
   /* Cloudflare / AdSense configuration — set values when your accounts are approved.
      While ads.enabled is false, no ad tags are emitted and no ad space is reserved. */
   ads: {
-    enabled: false,
-    client: '',            // e.g. 'ca-pub-XXXXXXXXXXXXXXXX'
-    publisherId: '',       // pub-XXXXXXXXXXXXXXXX for ads.txt
+    enabled: true,
+    client: 'ca-pub-4453876229797223',
+    publisherId: 'pub-4453876229797223', // ads.txt
+    /* Leave empty when using Auto Ads only. Fill with real numeric slot IDs
+       (and optionally remove the Auto Ads script) to place manual ad units. */
     slots: {
-      homeTop: '0000000001',
-      homeMid: '0000000002',
-      articleTop: '0000000003',
-      articleMid: '0000000004',
-      sidebar: '0000000005'
+      homeTop: '',
+      homeMid: '',
+      articleTop: '',
+      articleMid: '',
+      sidebar: ''
     }
   },
   verification: {
-    google: ''             // google-site-verification content token
+    google: 's0esWBmnyP4_uAlwHQWKMUxVqkFWLVEuYKlPmuPbW6c' // Search Console verification
   },
   description: 'Fast, free Bengaluru civic calculators and live tools — BESCOM bills, BBMP property tax, cost of living, salaries, ROI and more. Instant, private, zero sign-up.',
   author: 'Sivanandan N',
