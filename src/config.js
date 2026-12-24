@@ -7,7 +7,24 @@ export const SITE = {
   org: 'Shaynly',
   baseUrl: 'https://bangalores.in',
   inLanguage: 'en-IN',
-  description: 'Fast, free Bengaluru civic calculators and live tools — BESCOM bills, BBMP property tax, cost of living, salaries, ROI and more, built with zero bloat.',
+  /* Cloudflare / AdSense configuration — set values when your accounts are approved.
+     While ads.enabled is false, no ad tags are emitted and no ad space is reserved. */
+  ads: {
+    enabled: false,
+    client: '',            // e.g. 'ca-pub-XXXXXXXXXXXXXXXX'
+    publisherId: '',       // pub-XXXXXXXXXXXXXXXX for ads.txt
+    slots: {
+      homeTop: '0000000001',
+      homeMid: '0000000002',
+      articleTop: '0000000003',
+      articleMid: '0000000004',
+      sidebar: '0000000005'
+    }
+  },
+  verification: {
+    google: ''             // google-site-verification content token
+  },
+  description: 'Fast, free Bengaluru civic calculators and live tools — BESCOM bills, BBMP property tax, cost of living, salaries, ROI and more. Instant, private, zero sign-up.',
   author: 'Sivanandan N',
   canonicalOrigin: 'https://bangalores.in',
   contactEmail: 'contact@bangalores.in',

@@ -63,3 +63,13 @@ The search dialog (`⌘K` / `Ctrl+K`) and `assets/js/search-index.js` are genera
 ## Deploy
 
 Deploy `public/` to any static host (Cloudflare Pages, Netlify, GitHub Pages). All routes are directories with `index.html`; `/archive/?cat=<id>` also has a static alias at `/archive/category-<id>/index.html`.
+
+## Cloudflare Pages & Google AdSense
+
+- **Deploy:** connect this repository to Cloudflare Pages with build command `npm run build:publish` and output directory `public`. No Node packages need to be installed during the build.
+- **Cloudflare-generated files:** `scripts/build.js` emits `_headers` (security headers + immutable caching for `/assets/*`, `must-revalidate` for HTML), `_redirects` (301 from the legacy `/author/bangalores-in/` to `/author/sivanandan-n/`), `robots.txt` and `sitemap.xml`. Enable **Auto Minify (HTML/CSS/JS)** and **Brotli** in the Cloudflare dashboard for smaller transfers.
+- **AdSense setup (all in `src/config.js`):**
+  1. Set `canonicalOrigin` to your live domain and add the AdSense verification token to `verification.google` — the build emits `<meta name="google-site-verification">`.
+  2. Set `ads.publisherId` (e.g. `pub-1234567890123456`) — the build emits `ads.txt` automatically.
+  3. Once approved, set `ads.enabled: true`, `ads.client` (`ca-pub-...`) and your approved `ads.slots.*` IDs. AdSense's async loader is added to every page, and CLS-safe, reserved-height `<ins class="adsbygoogle">` slots appear in the home, category, detail and author templates. While `ads.enabled` is `false`, no ad tags or reserved ad space are emitted.
+- **Compliance:** `privacy-policy.html` discloses Google AdSense / DoubleClick DART cookies and opt-out links; site copy avoids "ad-free" claims; all pages have canonical/OG/Twitter metadata, valid JSON-LD and no broken links. Keep ad placements non-intrusive and respect AdSense's unit-density and above-the-fold policies.

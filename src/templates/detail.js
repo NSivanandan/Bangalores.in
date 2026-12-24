@@ -1,4 +1,4 @@
-import { esc } from './shell.js';
+import { esc, adSlot } from './shell.js';
 import { breadcrumb, kindLabel, isoCover } from './cards.js';
 import { SITE } from '../config.js';
 
@@ -36,9 +36,11 @@ export function renderDetail({ page, catalog }) {
       </div>
       <div class="detail-banner__art" aria-hidden="true">${isoCover(isTool ? 'teal' : 'copper', page.slug.length)}</div>
     </div>
+    ${adSlot('articleTop', { minHeight: 120, label: 'Advertisement' })}
     <article class="detail-body">
       ${normalizeFragment(page.bodyHtml)}
     </article>
+    ${adSlot('articleMid', { minHeight: 250, label: 'Advertisement' })}
     ${related.length ? `<section class="section-gap" aria-labelledby="related-heading">
       <div class="section-label"><h2 id="related-heading" class="section-label__title"><span class="section-label__num">→</span>Related on ${SITE.name}</h2>
         <a href="/archive/" class="tile-link">Full archive →</a></div>

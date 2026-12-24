@@ -4,6 +4,16 @@ export const esc = (s = '') => String(s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
   .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 
+/** AdSense-ready slot: renders only when enabled in SITE.ads, with reserved height to prevent CLS. */
+export function adSlot(name, { minHeight = 120, label = 'Advertisement' } = {}) {
+  if (!SITE.ads.enabled || !SITE.ads.client) return '';
+  const slotId = SITE.ads.slots[name] || '0000000000';
+  return `<aside class="ad-slot" aria-label="${esc(label)}" data-ad-slot="${esc(name)}" style="min-height:${minHeight}px">
+    <ins class="adsbygoogle" style="display:block" data-ad-client="${esc(SITE.ads.client)}"
+      data-ad-slot="${esc(slotId)}" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  </aside>`;
+}
+
 export const BRAND_SVG = (size = 26) => `<svg width="${size}" height="${size}" viewBox="0 0 28 28" fill="none" aria-hidden="true">
   <rect width="28" height="28" rx="8" fill="#0E1726"></rect>
   <polygon points="14,5 22,10 14,15 6,10" fill="#2DD4BF"></polygon>
@@ -166,6 +176,7 @@ export function documentShell({ page, href, bodyHtml, pageCss = '', pageJs = '' 
   <meta name="description" content="${desc}">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="author" content="${SITE.author}">
+  ${SITE.verification.google ? `<meta name="google-site-verification" content="${esc(SITE.verification.google)}">` : ''}
   <link rel="canonical" href="${canonical}">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="${SITE.name}">
@@ -208,8 +219,10 @@ ${pageCss ? `<style>\n${pageCss}\n</style>` : ''}
   ${footer(href)}
   ${dock(href)}
   ${DIALOGS}
-  <script src="/assets/js/search-index.js" defer></script>
-  <script src="/assets/js/site.js" defer></script>
+  <script src="/assets/js/search-index.js"></script>
+  <script src="/assets/js/site.js"></script>
+  ${SITE.ads.enabled && SITE.ads.client ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${esc(SITE.ads.client)}" crossorigin="anonymous"></script>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>` : ''}
 ${pageJs ? `<script>\n${pageJs}\n</script>` : ''}
 </body>
 </html>

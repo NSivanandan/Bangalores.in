@@ -20,6 +20,22 @@ http.createServer((req, res) => {
   try { urlPath = decodeURIComponent(new URL(req.url, 'http://localhost').pathname); }
   catch { res.writeHead(400).end('Bad request'); return; }
   if (urlPath.includes('..')) { res.writeHead(403).end('Forbidden'); return; }
+  // Honour Cloudflare _redirects locally for accurate preview
+  const redirects = path.join(BASE, '_redirects');
+  if (fs.existsSync(redirects)) {
+    for (const line of fs.readFileSync(redirects, 'utf8').split('\n')) {
+      const parts = line.trim().split(/\s+/);
+      if (parts.length < 3) continue;
+      const [from, to, code] = parts;
+      const match = from.endsWith('*') ? urlPath.startsWith(from.slice(0, -1))
+        : urlPath === from || urlPath === from + '/';
+      if (match) {
+        const dest = to.includes(':splat') ? to.replace(':splat', urlPath.slice(from.length - 1)) : to;
+        res.writeHead(Number(code) || 301, { Location: dest }).end();
+        return;
+      }
+    }
+  }
   let file = path.join(BASE, urlPath);
   if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
   else if (!fs.existsSync(file) && !path.extname(file)) file = path.join(file, 'index.html');

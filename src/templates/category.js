@@ -1,4 +1,4 @@
-import { esc } from './shell.js';
+import { esc, adSlot } from './shell.js';
 import { SITE } from '../config.js';
 import { archiveCard, breadcrumb } from './cards.js';
 
@@ -38,6 +38,7 @@ export function renderCategory({ kind, categoryId, catalog }) {
       <h1 class="hero-h1" style="font-size:clamp(2rem,5vw,3.1rem); margin:0.85rem 0 0.5rem;">${esc(heading)}</h1>
       <p class="hero-sub" style="margin:0; max-width:60ch;">${esc(intro)}</p>
     </div>
+    ${adSlot('homeTop', { minHeight: 120, label: 'Advertisement' })}
     ${chips}
     <div class="archive-grid" style="margin-top:1.5rem;">
       ${items.map((p, i) => archiveCard(p, i)).join('')}

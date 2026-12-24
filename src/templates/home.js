@@ -1,5 +1,5 @@
 import { SITE } from '../config.js';
-import { esc } from './shell.js';
+import { esc, adSlot } from './shell.js';
 import { archiveCard, shortTitle, isoCover } from './cards.js';
 
 const GROUP_LABEL = id => (SITE.toolGroups.find(g => g.id === id) || {}).label || 'Tool';
@@ -87,7 +87,7 @@ export function renderHome(catalog) {
         </div>
         <div class="hero-stats" aria-label="Platform highlights">
           <div><div class="hs-val">${tools.length}</div><div class="hs-lbl">Live tools</div></div>
-          <div><div class="hs-val">100%</div><div class="hs-lbl">Free &amp; ad-free</div></div>
+          <div><div class="hs-val">100%</div><div class="hs-lbl">Free to use</div></div>
           <div><div class="hs-val">₹0</div><div class="hs-lbl">Signup needed</div></div>
         </div>
       </div>
@@ -114,6 +114,8 @@ export function renderHome(catalog) {
       ${quickLinks.map(p => `<a class="trust-link" href="/${p.slug}/">${esc(shortTitle(p.title))}</a><span class="trust-dot"></span>`).join('')}
     </div>
 
+    ${adSlot('homeTop', { minHeight: 120, label: 'Advertisement' })}
+
     <!-- 01 Featured tools -->
     <section class="section-gap" aria-labelledby="featured-heading">
       <div class="section-label">
@@ -122,6 +124,8 @@ export function renderHome(catalog) {
       </div>
       <div class="bento-grid">${featured.map(featuredTile).join('')}</div>
     </section>
+
+    ${adSlot('homeMid', { minHeight: 250, label: 'Advertisement' })}
 
     ${toolCatalog(tools)}
 

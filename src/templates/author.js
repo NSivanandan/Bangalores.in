@@ -1,5 +1,5 @@
 import { SITE } from '../config.js';
-import { esc } from './shell.js';
+import { esc, adSlot } from './shell.js';
 import { breadcrumb } from './cards.js';
 
 const ICONS = {
@@ -74,10 +74,11 @@ export function renderAuthor({ page, catalog }) {
           <h3>How this site is built</h3>
           <ul class="author-pillars">
             <li><strong>Statutory accuracy</strong><span>Tariffs, tax slabs and formulas checked against official rules and verified mathematics.</span></li>
-            <li><strong>Private by default</strong><span>Calculators run entirely in your browser — no tracking scripts, no server-side input storage.</span></li>
+            <li><strong>Private by default</strong><span>Calculators run entirely in your browser — no server-side input storage of your answers.</span></li>
             <li><strong>Static speed</strong><span>Semantic HTML, layered CSS and vanilla JS for sub-second loads on any device.</span></li>
           </ul>
           <a href="/contact-us/" class="btn btn-glass btn--compact" style="margin-top:1.25rem;">Work with us →</a>
+          ${adSlot('sidebar', { minHeight: 250, label: 'Advertisement' })}
         </aside>
       </div>
     </section>

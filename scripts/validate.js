@@ -68,6 +68,35 @@ for (const f of files) {
   if (!/<meta name="description"/.test(html)) err(`${rel}: missing description`);
   if (/<main\b[\s\S]*?<main\b/.test(html)) err(`${rel}: nested <main>`);
 }
+// AdSense / Cloudflare / SEO artifacts
+const sitemap = fs.readFileSync(path.join(OUT, 'sitemap.xml'), 'utf8');
+const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+if (sitemapUrls.length < 50) err(`sitemap.xml has only ${sitemapUrls.length} URLs`);
+for (const u of sitemapUrls) {
+  if (!/^https:\/\//.test(u)) err(`sitemap: non-absolute URL ${u}`);
+}
+const robots = fs.readFileSync(path.join(OUT, 'robots.txt'), 'utf8');
+if (!robots.includes('Sitemap:') || !robots.includes('Allow: /')) err('robots.txt missing Allow or Sitemap');
+const headers = fs.readFileSync(path.join(OUT, '_headers'), 'utf8');
+if (!headers.includes('/assets/*') || !headers.includes('immutable')) err('_headers missing immutable asset caching');
+for (const h of ['X-Content-Type-Options', 'Referrer-Policy', 'Cache-Control']) {
+  if (!headers.includes(h)) err(`_headers missing ${h}`);
+}
+if (!fs.existsSync(path.join(OUT, '_redirects'))) err('missing _redirects');
+// AdSense copy compliance: no "ad-free" claims while monetization is planned
+for (const f of files) {
+  if (/ad[- ]free|no ad scripts|no trackers/i.test(fs.readFileSync(f, 'utf8')))
+    err(`${path.relative(OUT, f)}: contradicts AdSense monetization (ad-free / no ads claim)`);
+}
+// Script order: site.js must load before inline page scripts (globals like bvEsc)
+for (const f of files) {
+  const html = fs.readFileSync(f, 'utf8');
+  const siteIdx = html.indexOf('/assets/js/site.js');
+  if (siteIdx === -1) continue;
+  const tag = html.slice(Math.max(0, siteIdx - 30), siteIdx + 40);
+  if (/defer/.test(tag)) err(`${path.relative(OUT, f)}: site.js deferred before inline page scripts`);
+}
+
 // Shared assets syntax
 for (const js of fs.readdirSync(path.join(OUT, 'assets/js')).filter(f => f.endsWith('.js'))) {
   try { new vm.Script(fs.readFileSync(path.join(OUT, 'assets/js', js), 'utf8'), { filename: js }); }

@@ -128,10 +128,43 @@ for (const p of catalog) {
     href, bodyHtml, pageCss: p.pageCss, pageJs: p.pageJs
   });
   emit(`${p.slug}/index.html`, doc);
-  // Legacy author URL alias keeps old links working, canonical points to the standalone author page
-  if (p.isPerson && SITE.authorAlias !== href) {
-    emit(`${SITE.authorAlias.replace(/^\//, '')}index.html`, doc);
-  }
 }
 
-console.log(`Built ${pages.length} index/category views + ${catalog.length} content pages into ${path.relative(ROOT, OUT) || '.'}/`);
+/* Cloudflare Pages / SEO / monetization artifacts */
+const origin = SITE.canonicalOrigin;
+const today = new Date().toISOString().slice(0, 10);
+const urlSet = new Set([
+  origin + '/', origin + '/tools/', origin + '/guides/', origin + '/archive/',
+  ...SITE.categories.filter(c => c.id !== 'all').map(c => `${origin}/archive/category-${c.id}/`),
+  ...catalog.map(p => origin + (p.isPerson ? SITE.authorCanonical : '/' + p.slug + '/'))
+]);
+fs.writeFileSync(path.join(OUT, 'sitemap.xml'),
+  '<?xml version="1.0" encoding="UTF-8"?>\n' +
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+  [...urlSet].sort().map(u => `  <url><loc>${u.replace(/&/g, '&amp;')}</loc><lastmod>${today}</lastmod></url>`).join('\n') +
+  '\n</urlset>\n', 'utf8');
+
+fs.writeFileSync(path.join(OUT, 'robots.txt'),
+  `User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`, 'utf8');
+
+fs.writeFileSync(path.join(OUT, '_headers'),
+  `/*\n` +
+  `  X-Content-Type-Options: nosniff\n` +
+  `  Referrer-Policy: strict-origin-when-cross-origin\n` +
+  `  X-Frame-Options: SAMEORIGIN\n` +
+  `  Permissions-Policy: camera=(), microphone=(), geolocation=()\n` +
+  `  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload\n` +
+  `  Cache-Control: public, max-age=0, must-revalidate\n\n` +
+  `/assets/*\n` +
+  `  Cache-Control: public, max-age=31536000, immutable\n`, 'utf8');
+
+fs.writeFileSync(path.join(OUT, '_redirects'),
+  `${SITE.authorAlias.replace(/\/$/, '')} ${SITE.authorCanonical} 301\n` +
+  `${SITE.authorAlias}* ${SITE.authorCanonical} 301\n`, 'utf8');
+
+if (SITE.ads.publisherId) {
+  fs.writeFileSync(path.join(OUT, 'ads.txt'),
+    `google.com, ${SITE.ads.publisherId}, DIRECT, f08c47fec0942fa0\n`, 'utf8');
+}
+
+console.log(`Built ${pages.length} index/category views + ${catalog.length} content pages + Cloudflare/SEO files into ${path.relative(ROOT, OUT) || '.'}/`);
