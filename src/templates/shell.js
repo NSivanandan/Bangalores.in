@@ -161,7 +161,7 @@ const DIALOGS = `<div id="toast" class="toast" role="status" aria-live="polite">
   </ul>
 </dialog>`;
 
-export function documentShell({ page, href, bodyHtml, pageCss = '', pageJs = '' }) {
+export function documentShell({ page, href, bodyHtml, pageCss = '', pageJs = '', vendor = [] }) {
   const canonical = SITE.canonicalOrigin + href;
   const title = esc(page.title || SITE.name);
   const desc = esc(page.description || SITE.description);
@@ -223,7 +223,7 @@ ${pageCss ? `<style>\n${pageCss}\n</style>` : ''}
   <script src="/assets/js/site.js"></script>
   ${SITE.ads.enabled && SITE.ads.client ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${esc(SITE.ads.client)}" crossorigin="anonymous"></script>
   <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>` : ''}
-${pageJs ? `<script>\n${pageJs}\n</script>` : ''}
+${vendor.map(k => SITE.vendorLibs[k] ? `<script src="${esc(SITE.vendorLibs[k])}"></script>` : '').filter(Boolean).join('\n')}${pageJs ? `\n<script>\n${pageJs}\n</script>` : ''}
 </body>
 </html>
 `;

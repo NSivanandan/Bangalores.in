@@ -38,16 +38,17 @@ No npm install is needed; the build, validator and server use only Node built-in
    description: One concise sentence for search and social cards.
    kind: tool|guide|page
    category: tools|history|civic|culture|lifestyle|about
-   group: bills-tax|money|property|creative|fun   (required for tools)
+   group: bills-tax|money|property|creative|fun|wellness|productivity  (required for tools)
    featured: false
+   vendor: qrcode|html2canvas|jspdf   (optional, space-separated)
    -->
    ```
    followed by the page's body fragment (no `<html>`, `<head>`, `<body>`, `<header>` chrome or `<main id="main">`).
-2. Put page-only CSS in `src/content/<slug>.css` — wrap rules in `@layer components` and scope them to a page class/ID so they cannot alter the shared shell.
-3. Put page-only JavaScript in `src/content/<slug>.js` (plain JS, runs after `site.js`). Shared helpers: `window.bvEsc`, `window.bvCopyText`, `window.bvToast`.
-4. **Bulk import:** if you have standalone `<slug>/index.html` tool folders or a zip of them, run
+2. Put page-only CSS in `src/content/<slug>.css` — wrap static rules in `@layer components` and keep `@media`/`@supports` blocks **outside** the layer (browsers flatten media queries nested inside `@layer`, which would apply print-only rules on screen). Scope selectors to a page class/ID so they cannot alter the shared shell.
+3. Put page-only JavaScript in `src/content/<slug>.js` (plain JS, runs after `site.js` and any `vendor:` libraries). Shared helpers: `window.bvEsc`, `window.bvCopyText`, `window.bvToast`.
+4. **Bulk import:** if you have flat `<slug>.html` standalone embeds or `<slug>/index.html` tool folders (plain, zipped, or from a GitHub upload), run
    `node scripts/import-tools.js --zip path/to/tools.zip` (or `--dir path/to/tools`).
-   The importer writes clean `src/content/<slug>.{html,css,js}` files, infers `group`, strips shared chrome, and skips existing slugs unless `--overwrite` is passed.
+   The importer writes clean `src/content/<slug>.{html,css,js}` files, infers `group` via `SITE.toolGroupRules`, maps known CDN libraries (`qrcodejs`, `html2canvas`, `jspdf`) to the locally vendored copies in `assets/vendor/` via the `vendor:` frontmatter key, preserves `@media` conditions, strips shared chrome/duplicate footers, and skips existing slugs unless `--overwrite` is passed.
 5. **New tools appear automatically** on the tool-first home catalog (with filter chips and live search) once `kind: tool` and `group:` are set. Optionally add the slug to `SITE.featuredSlugs` in `src/config.js` to promote it into the home Featured Tools bento; add a new group to `SITE.toolGroups` if needed.
 5. Run `npm run check`, then `npm run build:publish && npm run validate:publish`.
 

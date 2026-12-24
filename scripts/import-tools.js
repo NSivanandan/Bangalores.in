@@ -52,10 +52,12 @@ function inferGroup(slug, title) {
   return 'money';
 }
 
-/** Flatten @layer wrappers from a tool fragment into one @layer components block. */
+/** Flatten @layer wrappers, keeping @media/@supports blocks OUTSIDE @layer
+ *  (browsers flatten @media nested inside @layer, which would apply print-only
+ *  rules on screen). */
 function flattenCss(css) {
-  const rules = [];
-  function parse(text) {
+  const base = [], conditional = [];
+  function parse(text, target) {
     let i = 0;
     while (i < text.length) {
       let j = i;
@@ -69,18 +71,22 @@ function flattenCss(css) {
       }
       const body = text.slice(j + 1, k - 1).trim();
       i = k;
-      if (!pre || pre.startsWith('@layer ') && pre.endsWith(';') || pre.startsWith('@import') || pre.startsWith('@charset')) continue;
-      if (pre.startsWith('@')) {
-        if (/^@(?:keyframes|font-face)/.test(pre)) continue;
-        parse(body); // unwrap @layer / @media, preserving inner rules
+      if (!pre || (pre.startsWith('@layer ') && pre.endsWith(';')) || pre.startsWith('@import') || pre.startsWith('@charset')) continue;
+      if (/^@(?:keyframes|font-face)/.test(pre)) continue;
+      if (/^@(?:media|supports|container)\b/.test(pre)) {
+        const inner = [];
+        parse(body, inner); // unwrap @layer inside condition, keep the condition intact
+        if (inner.length) conditional.push(pre + ' {\n' + inner.join('\n') + '\n}');
+      } else if (pre.startsWith('@')) {
+        parse(body, target); // unwrap @layer wrappers
       } else {
-        rules.push(pre + ' {' + body + '}');
+        target.push(pre + ' {' + body + '}');
       }
     }
   }
-  parse(css);
-  const uniq = [...new Set(rules)];
-  return uniq.length ? `@layer components {\n${uniq.join('\n')}\n}\n` : '';
+  parse(css, base);
+  const uniqBase = [...new Set(base)], uniqCond = [...new Set(conditional)];
+  return (uniqBase.length ? `@layer components {\n${uniqBase.join('\n')}\n}\n` : '') + uniqCond.join('\n');
 }
 
 function importFile(slug, htmlFile, extra = []) {
@@ -97,8 +103,13 @@ function importFile(slug, htmlFile, extra = []) {
   const styles = [...(html.match(/<style[^>]*>([\s\S]*?)<\/style>/gi) || []).map(m => m.replace(/^<style[^>]*>/i, '').replace(/<\/style>$/i, '')),
     ...extra.filter(f => f.endsWith('.css')).map(f => fs.readFileSync(f, 'utf8'))];
   const jsBlocks = [];
+  const vendor = new Set();
   html = html.replace(/<script([^>]*)>([\s\S]*?)<\/script>/gi, (_, attrs, code) => {
     if (/application\/ld\+json|application\/json/.test(attrs)) return '';
+    // Map known CDN libraries onto locally vendored copies (no third-party runtime requests)
+    if (/cdnjs\.cloudflare\.com\/ajax\/libs\/qrcodejs/i.test(attrs)) vendor.add('qrcode');
+    if (/cdnjs\.cloudflare\.com\/ajax\/libs\/html2canvas/i.test(attrs)) vendor.add('html2canvas');
+    if (/cdnjs\.cloudflare\.com\/ajax\/libs\/jspdf/i.test(attrs)) vendor.add('jspdf');
     const t = code.trim();
     if (!t) return '';
     if (/window\.bvCopyText\s*=\s*function/.test(t)) return '';
@@ -121,12 +132,14 @@ function importFile(slug, htmlFile, extra = []) {
              .replace(/class="main-area bv-page-main"/g, 'class="imported-tool-root"')
              .trim();
 
-  const fm = `<!--\ntitle: ${title}\ndescription: ${description}\nkind: tool\ncategory: tools\ngroup: ${inferGroup(key, title)}\nfeatured: false\n-->\n`;
+  const fm = `<!--\ntitle: ${title}\ndescription: ${description}\nkind: tool\ncategory: tools\ngroup: ${inferGroup(key, title)}\nfeatured: false${vendor.size ? '\nvendor: ' + [...vendor].join(' ') : ''}\n-->\n`;
   fs.writeFileSync(path.join(OUT, key + '.html'), fm + html + '\n', 'utf8');
 
   const css = styles.map(flattenCss).filter(Boolean).join('\n');
   if (css) fs.writeFileSync(path.join(OUT, key + '.css'), css, 'utf8');
-  const js = [...jsBlocks, ...extra.filter(f => f.endsWith('.js')).map(f => fs.readFileSync(f, 'utf8').trim())].filter(Boolean).join('\n');
+  const js = [...jsBlocks, ...extra.filter(f => f.endsWith('.js')).map(f => fs.readFileSync(f, 'utf8').trim())].filter(Boolean)
+    .join('\n')
+    .replace(/https:\/\/cdnjs\.cloudflare\.com\/ajax\/libs\/jspdf\/[^"']*jspdf\.umd\.min\.js/g, SITE.vendorLibs.jspdf);
   if (js) fs.writeFileSync(path.join(OUT, key + '.js'), js + '\n', 'utf8');
   return 'ok';
 }

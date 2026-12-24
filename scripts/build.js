@@ -51,6 +51,7 @@ function loadCatalog() {
       description: decodeEntities(meta.description || SITE.description),
       kind: meta.kind || 'guide', category: meta.category || 'lifestyle', group: meta.group || 'tools',
       featured: meta.featured === 'true', template: meta.template || '', isPerson: meta.person === 'true', bodyHtml,
+      vendor: (meta.vendor || '').split(/[,\s]+/).filter(Boolean),
       pageCss: fs.existsSync(path.join(CONTENT, key + '.css')) ? fs.readFileSync(path.join(CONTENT, key + '.css'), 'utf8') : '',
       pageJs: fs.existsSync(path.join(CONTENT, key + '.js')) ? fs.readFileSync(path.join(CONTENT, key + '.js'), 'utf8') : ''
     };
@@ -125,7 +126,7 @@ for (const p of catalog) {
   const doc = documentShell({
     page: { title: p.title + ' — ' + SITE.name, description: p.description, kind: p.kind,
             faqs: extractFaqs(p.bodyHtml), person: p.isPerson },
-    href, bodyHtml, pageCss: p.pageCss, pageJs: p.pageJs
+    href, bodyHtml, pageCss: p.pageCss, pageJs: p.pageJs, vendor: p.vendor
   });
   emit(`${p.slug}/index.html`, doc);
 }

@@ -88,13 +88,21 @@ for (const f of files) {
   if (/ad[- ]free|no ad scripts|no trackers/i.test(fs.readFileSync(f, 'utf8')))
     err(`${path.relative(OUT, f)}: contradicts AdSense monetization (ad-free / no ads claim)`);
 }
-// Script order: site.js must load before inline page scripts (globals like bvEsc)
+// Script order: site.js and vendor libs must load before inline page scripts (globals like bvEsc, QRCode, html2canvas)
 for (const f of files) {
   const html = fs.readFileSync(f, 'utf8');
   const siteIdx = html.indexOf('/assets/js/site.js');
   if (siteIdx === -1) continue;
   const tag = html.slice(Math.max(0, siteIdx - 30), siteIdx + 40);
   if (/defer/.test(tag)) err(`${path.relative(OUT, f)}: site.js deferred before inline page scripts`);
+  const vendorIdx = html.indexOf('/assets/vendor/');
+  const inlineIdx = html.lastIndexOf('<script>');
+  if (vendorIdx !== -1 && inlineIdx !== -1 && vendorIdx > inlineIdx)
+    err(`${path.relative(OUT, f)}: vendor library loaded after inline page script`);
+}
+// Vendored third-party libs used by standalone tools
+for (const lib of ['qrcode.min.js', 'html2canvas.min.js', 'jspdf.umd.min.js']) {
+  if (!fs.existsSync(path.join(OUT, 'assets/vendor', lib))) err(`missing vendor library assets/vendor/${lib}`);
 }
 
 // Shared assets syntax

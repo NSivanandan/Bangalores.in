@@ -298,6 +298,7 @@ Reset All
   <script src="/assets/js/search-index.js"></script>
   <script src="/assets/js/site.js"></script>
   
+<script src="/assets/vendor/jspdf.umd.min.js"></script>
 <script>
 (function(){
   var $=function(id){return document.getElementById(id);};
@@ -363,7 +364,7 @@ Reset All
     var loadJsPdf=function(){
       if(window.jspdf&&window.jspdf.jsPDF)return Promise.resolve();
       return new Promise(function(res,rej){
-        var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+        var s=document.createElement('script');s.src='/assets/vendor/jspdf.umd.min.js';
         s.onload=function(){res();};s.onerror=rej;document.head.appendChild(s);
       });
     };

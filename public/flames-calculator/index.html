@@ -438,7 +438,7 @@
           <div class="row"><span>Letters remaining (your count)</span><b id="fl-count"></b></div>
           <ol class="rounds" id="fl-rounds" aria-label="Elimination rounds"></ol>
           <div class="tools">
-            WhatsApp
+            <a class="btn" id="fl-wa" target="_blank" rel="noopener nofollow">WhatsApp</a>
             <button class="btn" type="button" id="fl-share">Share</button>
             <button class="btn" type="button" id="fl-copy">Copy</button>
             <button class="btn" type="button" id="fl-reset">Reset</button>
@@ -623,6 +623,7 @@
   <script src="/assets/js/search-index.js"></script>
   <script src="/assets/js/site.js"></script>
   
+
 <script>
 (() => {
   const activateFonts = () => {
@@ -756,7 +757,8 @@
       $('fl-mob-text').textContent = `Result: ${word}`;
       $('fl-mob').hidden = $('fl-detail').hidden = false;
       shareText = `FLAMES says ${a} + ${b} = ${word}! Try yours:`;
-      $('fl-wa').href = 'https://wa.me/?text=' + encodeURIComponent(`${shareText} ${URL_}`);
+      const wa = $('fl-wa');
+      if (wa) wa.href = 'https://wa.me/?text=' + encodeURIComponent(`${shareText} ${URL_}`);
     }
 
     function run() {

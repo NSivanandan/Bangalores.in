@@ -130,7 +130,8 @@
       $('fl-mob-text').textContent = `Result: ${word}`;
       $('fl-mob').hidden = $('fl-detail').hidden = false;
       shareText = `FLAMES says ${a} + ${b} = ${word}! Try yours:`;
-      $('fl-wa').href = 'https://wa.me/?text=' + encodeURIComponent(`${shareText} ${URL_}`);
+      const wa = $('fl-wa');
+      if (wa) wa.href = 'https://wa.me/?text=' + encodeURIComponent(`${shareText} ${URL_}`);
     }
 
     function run() {

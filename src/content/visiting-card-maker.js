@@ -62,7 +62,7 @@
     var loadJsPdf=function(){
       if(window.jspdf&&window.jspdf.jsPDF)return Promise.resolve();
       return new Promise(function(res,rej){
-        var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+        var s=document.createElement('script');s.src='/assets/vendor/jspdf.umd.min.js';
         s.onload=function(){res();};s.onerror=rej;document.head.appendChild(s);
       });
     };

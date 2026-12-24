@@ -109,6 +109,13 @@ export const SITE = {
     ['fun', /flames|love|quiz|numerology|daisy|game/i],
     ['money', /salary|ctc|cost.?of.?living|marketing|adsense|breakeven|runway|loan|financial|budget|invest/i]
   ],
+  /* Locally vendored browser libraries for standalone tools. Reference by key in
+     a page's frontmatter `vendor:` line so page JS sees the globals before init. */
+  vendorLibs: {
+    qrcode: '/assets/vendor/qrcode.min.js',
+    html2canvas: '/assets/vendor/html2canvas.min.js',
+    jspdf: '/assets/vendor/jspdf.umd.min.js'
+  },
   /* Groups used by the home tool catalog filter. Assign `group:` in src/content/<slug>.html. */
   toolGroups: [
     { id: 'all', label: 'All tools' },
