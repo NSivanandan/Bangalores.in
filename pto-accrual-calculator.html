@@ -1,0 +1,214 @@
+<!-- ==========================================================================
+     BANGALORE VIBE — Leave (PTO) Accrual &amp; Encashment Calculator
+     Specification: Bangalore Vibe Light Precision Design System (design.md)
+     Integration: Standalone WordPress Custom HTML embed (global header/footer omitted)
+     ========================================================================== -->
+<!-- Non-blocking Google Fonts Preload -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap"></noscript>
+
+<style>
+@layer reset, tokens, base, layout, components, utilities;
+@layer tokens {
+  .bv-tool-scope {
+    --bg-canvas:#F4F6FA; --bg-surface:#FFFFFF; --bg-surface-2:#F7F9FC; --bg-stage:#EDF1F6;
+    --bg-track:rgba(15,23,42,.055); --slate:#0E1726; --slate-2:#162236;
+    --slate-line:rgba(255,255,255,.12); --slate-ink:#F8FAFC; --slate-muted:#94A3B8;
+    --ink:#0B1220; --ink-2:#334155; --muted:#475569;
+    --accent:#0A7E68; --accent-h:#066150; --accent-s:rgba(10,126,104,.09); --accent-b:rgba(10,126,104,.22);
+    --copper:#C84B1A; --copper-s:rgba(200,75,26,.09); --copper-b:rgba(200,75,26,.20);
+    --sky:#0369A1; --sky-s:rgba(3,105,161,.085); --sky-b:rgba(3,105,161,.20);
+    --ok-bg:rgba(16,185,129,.12); --ok-ink:#047857;
+    --err-bg:rgba(220,38,38,.08); --err-ink:#B91C1C;
+    --line:rgba(15,23,42,.08); --line-s:rgba(15,23,42,.14);
+    --sh-xs:0 1px 2px rgba(15,23,42,.04),0 4px 10px -4px rgba(15,23,42,.05);
+    --sh-card:0 1px 2px rgba(15,23,42,.03),0 10px 26px -10px rgba(15,23,42,.075),0 24px 48px -24px rgba(15,23,42,.06);
+    --sh-slate:0 26px 60px -18px rgba(11,18,32,.34),0 8px 20px -6px rgba(11,18,32,.18);
+    --f-display:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
+    --f-sans:'Inter',system-ui,-apple-system,sans-serif;
+    --f-mono:'JetBrains Mono',ui-monospace,monospace;
+    --r-lg:24px; --r-md:20px; --r-sm:14px; --r-xs:10px; --r-pill:999px;
+  }
+}
+@layer reset {
+  .bv-tool-scope, .bv-tool-scope *, .bv-tool-scope *::before, .bv-tool-scope *::after { box-sizing:border-box; margin:0; padding:0; }
+}
+@layer base {
+  .bv-tool-scope {
+    font-family:var(--f-sans); color:var(--ink-2); line-height:1.6;
+    background-color:var(--bg-canvas);
+    background-image:radial-gradient(55% 480px at 10% 0%,rgba(10,126,104,.09) 0%,transparent 70%),
+      radial-gradient(50% 440px at 90% 0%,rgba(200,75,26,.07) 0%,transparent 72%),
+      radial-gradient(45% 380px at 50% 200px,rgba(3,105,161,.06) 0%,transparent 75%);
+    background-repeat:no-repeat; position:relative;
+    padding:clamp(1rem,3.5vw,2.5rem) 1rem clamp(3rem,6vw,5.5rem); overflow-x:clip;
+    -webkit-font-smoothing:antialiased;
+  }
+  .bv-tool-scope h1,.bv-tool-scope h2,.bv-tool-scope h3,.bv-tool-scope h4 { font-family:var(--f-display); color:var(--ink); letter-spacing:-.035em; line-height:1.18; }
+  .bv-tool-scope button,.bv-tool-scope input,.bv-tool-scope select,.bv-tool-scope textarea { font:inherit; }
+  .bv-tool-scope a { color:var(--accent); }
+}
+@layer layout {
+  .bv-wrap { max-width:1180px; margin:0 auto; display:flex; flex-direction:column; gap:2rem; }
+  .bv-studio { display:grid; grid-template-columns:minmax(0,1fr); gap:1.5rem; align-items:start; }
+  @media (min-width:980px){ .bv-studio { grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); gap:1.75rem; } }
+  .bv-stack { display:flex; flex-direction:column; gap:1.25rem; min-width:0; }
+  .bv-grid-2 { display:grid; grid-template-columns:minmax(0,1fr); gap:1rem; }
+  @media (min-width:560px){ .bv-grid-2 { grid-template-columns:minmax(0,1fr) minmax(0,1fr); } }
+  .bv-grid-3 { display:grid; grid-template-columns:minmax(0,1fr); gap:.85rem; }
+  @media (min-width:620px){ .bv-grid-3 { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+}
+@layer components {
+  .bv-hero { text-align:center; max-width:860px; margin:0 auto; }
+  .bv-badge { display:inline-flex; align-items:center; gap:.5rem; padding:.35rem .95rem; background:var(--accent-s); border:1px solid var(--accent-b); color:var(--accent); border-radius:var(--r-pill); font-size:.78rem; font-weight:700; margin-bottom:1rem; }
+  .bv-hero h1 { font-size:clamp(1.9rem,4.2vw,3.1rem); font-weight:800; margin-bottom:.75rem; }
+  .bv-hero p { font-size:clamp(.95rem,1.7vw,1.075rem); color:var(--muted); max-width:700px; margin:0 auto; }
+  .bv-card { background:var(--bg-surface); border:1px solid var(--line); border-radius:var(--r-lg); box-shadow:var(--sh-card); padding:clamp(1.2rem,2.6vw,1.75rem); }
+  .bv-card-h { display:flex; align-items:center; justify-content:space-between; gap:.75rem; flex-wrap:wrap; margin-bottom:1.25rem; padding-bottom:.9rem; border-bottom:1px solid var(--line); }
+  .bv-card-h h2 { font-size:1.12rem; font-weight:800; }
+  .bv-kicker { font-size:.72rem; text-transform:uppercase; letter-spacing:.09em; color:var(--muted); font-weight:700; }
+  .bv-field { display:flex; flex-direction:column; gap:.4rem; min-width:0; }
+  .bv-field label { font-size:.8125rem; font-weight:700; color:var(--ink); }
+  .bv-field small { color:var(--muted); font-size:.74rem; }
+  .bv-input,.bv-select,.bv-textarea { width:100%; min-width:0; padding:.68rem .85rem; border:1px solid var(--line-s); border-radius:var(--r-xs); background:var(--bg-surface-2); color:var(--ink); font-size:.94rem; transition:border-color .15s,box-shadow .15s; }
+  .bv-input:focus,.bv-select:focus,.bv-textarea:focus { outline:none; border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-s); }
+  .bv-range { width:100%; accent-color:var(--accent); }
+  .bv-presets { display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:1.25rem; }
+  .bv-chip { border:1px solid var(--line-s); background:var(--bg-surface); color:var(--ink-2); border-radius:var(--r-pill); padding:.4rem .85rem; font-size:.78rem; font-weight:600; cursor:pointer; transition:.15s; }
+  .bv-chip:hover,.bv-chip.is-active { border-color:var(--accent); background:var(--accent-s); color:var(--accent); }
+  .bv-btn { display:inline-flex; align-items:center; justify-content:center; gap:.45rem; border:1px solid var(--line-s); background:var(--bg-surface); color:var(--ink); padding:.65rem 1.1rem; border-radius:var(--r-xs); font-weight:700; font-size:.84rem; cursor:pointer; transition:.15s; }
+  .bv-btn:hover { border-color:var(--accent); color:var(--accent); }
+  .bv-btn-primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .bv-btn-primary:hover { background:var(--accent-h); color:#fff; }
+  .bv-btn-row { display:flex; flex-wrap:wrap; gap:.6rem; margin-top:1rem; }
+  .bv-stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr)); gap:.75rem; min-width:0; }
+  .bv-stat { background:var(--bg-surface-2); border:1px solid var(--line); border-radius:var(--r-sm); padding:.9rem 1rem; }
+  .bv-stat-label { font-size:.71rem; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:700; }
+  .bv-stat-value { font-family:var(--f-mono); font-size:1.35rem; font-weight:800; color:var(--ink); margin-top:.2rem; line-height:1.2; }
+  .bv-stat-sub { font-size:.74rem; color:var(--muted); margin-top:.25rem; }
+  .bv-panel { background:var(--slate); color:var(--slate-ink); border-radius:var(--r-lg); padding:clamp(1.2rem,2.6vw,1.75rem); box-shadow:var(--sh-slate); }
+  .bv-panel h2,.bv-panel h3 { color:#fff; }
+  .bv-panel .bv-kicker { color:var(--slate-muted); }
+  .bv-panel .bv-stat { background:rgba(255,255,255,.05); border-color:var(--slate-line); }
+  .bv-panel .bv-stat-label,.bv-panel .bv-stat-sub { color:var(--slate-muted); }
+  .bv-panel .bv-stat-value { color:#fff; }
+  .bv-panel .bv-note { background:rgba(255,255,255,.06); color:var(--slate-ink); border-color:var(--accent); }
+  .bv-note { border-left:3px solid var(--accent); background:var(--accent-s); color:var(--ink-2); padding:.75rem 1rem; border-radius:0 var(--r-xs) var(--r-xs) 0; font-size:.82rem; margin-top:1rem; }
+  .bv-warn { border-left-color:var(--copper); background:var(--copper-s); }
+  .bv-table-wrap { overflow-x:auto; margin-top:1rem; border:1px solid var(--line); border-radius:var(--r-sm); }
+  .bv-table { width:100%; border-collapse:collapse; font-size:.82rem; }
+  .bv-table th,.bv-table td { padding:.6rem .75rem; text-align:right; border-bottom:1px solid var(--line); white-space:nowrap; }
+  .bv-table th:first-child,.bv-table td:first-child { text-align:left; }
+  .bv-table th { background:var(--bg-surface-2); font-weight:700; color:var(--ink); font-size:.74rem; }
+  .bv-table td { font-family:var(--f-mono); color:var(--ink-2); }
+  .bv-chart { width:100%; height:auto; display:block; margin-top:1rem; }
+  .bv-list { list-style:none; display:flex; flex-direction:column; gap:.65rem; }
+  .bv-list li { display:flex; gap:.65rem; align-items:flex-start; font-size:.86rem; }
+  .bv-dot { width:8px; height:8px; border-radius:50%; background:var(--accent); flex:0 0 8px; margin-top:.5rem; }
+  .bv-foot { margin-top:.5rem; text-align:center; font-size:.8rem; color:var(--muted); }
+  .bv-foot a { color:var(--accent); text-decoration:none; font-weight:600; }
+  .bv-foot a:hover { text-decoration:underline; }
+  .bv-seg { display:inline-flex; background:var(--bg-stage); border-radius:var(--r-pill); padding:.25rem; gap:.2rem; }
+  .bv-seg button { border:0; background:transparent; padding:.4rem .85rem; border-radius:var(--r-pill); font-size:.78rem; font-weight:700; color:var(--muted); cursor:pointer; }
+  .bv-seg button.is-active { background:var(--bg-surface); color:var(--accent); box-shadow:var(--sh-xs); }
+  .bv-progress { height:8px; border-radius:99px; background:var(--bg-track); overflow:hidden; }
+  .bv-progress i { display:block; height:100%; background:var(--accent); border-radius:99px; transition:width .25s; }
+  .bv-tag { display:inline-block; padding:.2rem .6rem; border-radius:var(--r-pill); font-size:.72rem; font-weight:700; background:var(--accent-s); color:var(--accent); }
+  .bv-tag-warn { background:var(--copper-s); color:var(--copper); }
+  .bv-tag-sky { background:var(--sky-s); color:var(--sky); }
+  .bv-check { display:flex; gap:.7rem; align-items:flex-start; padding:.65rem .75rem; border:1px solid var(--line); border-radius:var(--r-xs); background:var(--bg-surface-2); cursor:pointer; font-size:.84rem; }
+  .bv-check input { margin-top:.25rem; accent-color:var(--accent); flex:0 0 auto; }
+  .bv-check.is-done { background:var(--accent-s); border-color:var(--accent-b); }
+}
+@layer utilities {
+  .bv-tool-scope .bv-card,.bv-tool-scope .bv-panel,.bv-tool-scope .bv-stat,.bv-tool-scope .bv-studio>*,.bv-tool-scope .bv-grid-2>*,.bv-tool-scope .bv-grid-3>*,.bv-tool-scope .bv-stack>*,.bv-tool-scope .bv-stats>* { min-width:0; }
+  .bv-tool-scope .bv-seg { max-width:100%; flex-wrap:wrap; }
+  .bv-tool-scope .bv-mono { font-family:var(--f-mono); }
+  .bv-tool-scope .bv-muted { color:var(--muted); }
+  .bv-tool-scope .bv-right { text-align:right; }
+  .bv-tool-scope .bv-center { text-align:center; }
+  .bv-tool-scope .bv-hide { display:none !important; }
+}
+@media print {
+  .bv-tool-scope { background:#fff !important; padding:0 !important; }
+  .bv-tool-scope .bv-btn-row,.bv-tool-scope .bv-presets,.bv-tool-scope .bv-no-print { display:none !important; }
+  .bv-tool-scope .bv-card,.bv-tool-scope .bv-panel { box-shadow:none !important; break-inside:avoid; }
+}
+</style>
+<div class="bv-tool-scope" id="bv-pto-accrual-calculator">
+  <div class="bv-wrap">
+    <header class="bv-hero">
+      <div class="bv-badge">&#127383; Bengaluru HR &amp; Leave Planning &middot; Privacy-First</div>
+      <h1>Leave (PTO) Accrual &amp; Encashment Calculator</h1>
+      <p>Track earned leave accrual, carry-forward, available balance and indicative encashment value for Bengaluru IT and startup teams.</p>
+    </header>
+    <div class="bv-presets" id="ptoPresets">
+      <button type="button" class="bv-chip is-active" data-p="it">Bengaluru IT Earned Leave</button>
+      <button type="button" class="bv-chip" data-p="startup">Startup Flexi Leave</button>
+      <button type="button" class="bv-chip" data-p="retail">Shift / Retail Team</button>
+    </div>
+    <div class="bv-studio">
+      <section class="bv-card bv-stack">
+        <div class="bv-card-h"><h2>Leave policy</h2><span class="bv-kicker">Accrual &amp; encashment</span></div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="ptoAnnual">Annual leave entitlement (days)</label><input id="ptoAnnual" class="bv-input" type="number" min="0" max="90" value="24"></div>
+          <div class="bv-field"><label for="ptoCarry">Carry-forward cap (days)</label><input id="ptoCarry" class="bv-input" type="number" min="0" max="90" value="30"></div>
+        </div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="ptoUsed">Days already taken</label><input id="ptoUsed" class="bv-input" type="number" min="0" max="180" value="9"></div>
+          <div class="bv-field"><label for="ptoMonths">Months into leave year</label><input id="ptoMonths" class="bv-input" type="number" min="1" max="12" value="7"></div>
+        </div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="ptoCarryIn">Opening carried balance (days)</label><input id="ptoCarryIn" class="bv-input" type="number" min="0" max="90" value="6"></div>
+          <div class="bv-field"><label for="ptoDaily">Daily gross pay (&#8377;)</label><input id="ptoDaily" class="bv-input" type="number" min="0" step="500" value="6000"><small>For indicative leave encashment value</small></div>
+        </div>
+        <div class="bv-note bv-warn">Many Bengaluru IT policies follow ~12 earnable casual/sick days and 15–24 earned leave days per year, but company policy and applicable labour law govern carry-forward and encashment. Confirm with HR.</div>
+      </section>
+      <div class="bv-stack">
+        <section class="bv-panel">
+          <div class="bv-card-h" style="border-color:var(--slate-line)"><h2>Leave balance</h2><span class="bv-kicker" id="ptoTag">On track</span></div>
+          <div class="bv-stats">
+            <div class="bv-stat"><div class="bv-stat-label">Accrued to date</div><div class="bv-stat-value" id="ptoAccrued">0 d</div></div>
+            <div class="bv-stat"><div class="bv-stat-label">Available now</div><div class="bv-stat-value" id="ptoAvail" style="color:#34D399">0 d</div></div>
+            <div class="bv-stat"><div class="bv-stat-label">Encashment value</div><div class="bv-stat-value" id="ptoValue">&#8377;0</div></div>
+          </div>
+          <div id="ptoChart"></div>
+          <div class="bv-note" id="ptoNote"></div>
+        </section>
+        <section class="bv-card"><div class="bv-card-h"><h2>Monthly accrual calendar</h2></div><div class="bv-table-wrap"><table class="bv-table"><thead><tr><th>Month</th><th>Accrued</th><th>Cumulative</th></tr></thead><tbody id="ptoTable"></tbody></table></div></section>
+      </div>
+    </div>
+    <footer class="bv-foot">
+      <div>Privacy-first: calculations run in your browser &middot; Made for Bengaluru by <a href="https://bangalores.in/">Bangalore Vibe</a></div>
+      <div style="margin-top:.4rem">Explore: <a href="/employee-ctc-cost-estimator/">Employee CTC Estimator</a> &middot; <a href="/overtime-cost-predictor/">Overtime Cost Predictor</a></div>
+    </footer>
+  </div>
+</div>
+<script>
+(function(){
+  'use strict';
+  const $ = (s,r=document)=>r.querySelector(s);
+  const $$ = (s,r=document)=>Array.from(r.querySelectorAll(s));
+  const fmtINR = n => '\u20B9' + Math.round(Number(n)||0).toLocaleString('en-IN');
+  const clamp = (v,a,b)=>Math.min(b,Math.max(a,v));
+    const f={annual:$('#ptoAnnual'),carry:$('#ptoCarry'),used:$('#ptoUsed'),months:$('#ptoMonths'),carryIn:$('#ptoCarryIn'),daily:$('#ptoDaily')};
+  function render(){
+    const A=Math.max(0,Number(f.annual.value)||0), cap=Math.max(0,Number(f.carry.value)||0), used=Math.max(0,Number(f.used.value)||0);
+    const M=Math.round(clamp(Number(f.months.value)||1,1,12)), carryIn=Math.max(0,Number(f.carryIn.value)||0), daily=Math.max(0,Number(f.daily.value)||0);
+    const accrued=A*M/12, opening=Math.min(cap,carryIn), avail=Math.max(0,opening+accrued-used), encash=Math.min(avail,cap)*daily;
+    $('#ptoAccrued').textContent=accrued.toFixed(1)+' d'; $('#ptoAvail').textContent=avail.toFixed(1)+' d'; $('#ptoValue').textContent=fmtINR(encash);
+    const tag=$('#ptoTag'); tag.className='bv-tag '+(avail>A*.5?'bv-tag-sky':''); tag.textContent=avail<0?'Over-used':(avail>A*.5?'Plenty of leave':'On track');
+    const pct=Math.min(100,avail/(A+cap||1)*100);
+    $('#ptoChart').innerHTML=`<svg class="bv-chart" viewBox="0 0 500 105" role="img" aria-label="Leave balance gauge"><rect x="20" y="24" width="440" height="28" rx="14" fill="rgba(255,255,255,.08)"/><rect x="20" y="24" width="${(440*pct/100).toFixed(1)}" height="28" rx="14" fill="#34D399"/><text x="20" y="78" fill="#94A3B8" font-size="10">0 days</text><text x="220" y="78" fill="#94A3B8" font-size="10">${(A+cap).toFixed(0)} day capacity</text><text x="20" y="96" fill="#F8FAFC" font-size="10">Accrued ${accrued.toFixed(1)}d + carried ${opening.toFixed(1)}d - used ${used.toFixed(1)}d = ${avail.toFixed(1)}d available</text></svg>`;
+    $('#ptoNote').innerHTML=`After ${M} months you have accrued <strong>${accrued.toFixed(1)} days</strong>. With <strong>${opening.toFixed(1)} carried days</strong> and <strong>${used} used</strong>, you can take <strong>${avail.toFixed(1)} days</strong> off. Encashable balance (capped at ${cap} days) is worth about <strong>${fmtINR(encash)}</strong>.`;
+    const per=A/12;
+    $('#ptoTable').innerHTML=Array.from({length:12},(_,i)=>`<tr><td>Month ${i+1}</td><td>${per.toFixed(2)} d</td><td>${(per*(i+1)).toFixed(1)} d</td></tr>`).join('');
+  }
+  const pp={it:{annual:24,carry:30,used:9,months:7,carryIn:6,daily:6000},startup:{annual:18,carry:15,used:6,months:5,carryIn:0,daily:8000},retail:{annual:12,carry:10,used:4,months:4,carryIn:2,daily:1500}};
+  $$('#ptoPresets .bv-chip').forEach(b=>b.addEventListener('click',()=>{ const p=pp[b.dataset.p]; $$('#ptoPresets .bv-chip').forEach(x=>x.classList.remove('is-active')); b.classList.add('is-active'); Object.keys(p).forEach(k=>f[k].value=p[k]); render(); }));
+  Object.values(f).forEach(el=>el.addEventListener('input',render));
+  render();
+})();
+</script>
