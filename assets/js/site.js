@@ -172,6 +172,40 @@
     viewBtns.forEach(b => b.addEventListener('click', () => setView(b.dataset.archiveView)));
   }
 
+  /* Tool-first home catalog: group filter + live search */
+  const toolGrid = $('#tool-grid');
+  const toolFilters = $$('[data-tool-filter]');
+  const toolSearch = $('#tool-search');
+  const toolCount = $('#tool-count');
+  const toolEmpty = $('#tool-empty');
+  if (toolGrid && toolFilters.length) {
+    let activeGroup = 'all';
+    const applyToolFilter = () => {
+      const q = (toolSearch?.value || '').trim().toLowerCase();
+      let shown = 0;
+      for (const item of toolGrid.children) {
+        const groupOk = activeGroup === 'all' || item.dataset.group === activeGroup;
+        const queryOk = !q || (item.dataset.search || '').includes(q);
+        const visible = groupOk && queryOk;
+        item.hidden = !visible;
+        if (visible) shown++;
+      }
+      toolFilters.forEach(b => {
+        const active = b.dataset.toolFilter === activeGroup;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      if (toolCount) toolCount.textContent = `${shown} ${shown === 1 ? 'tool' : 'tools'}`;
+      if (toolEmpty) toolEmpty.hidden = shown !== 0;
+    };
+    toolFilters.forEach(b => b.addEventListener('click', () => {
+      activeGroup = b.dataset.toolFilter;
+      applyToolFilter();
+    }));
+    toolSearch?.addEventListener('input', applyToolFilter);
+    applyToolFilter();
+  }
+
   /* Active state for page tablists inside content */
   $$('[role="tablist"]').forEach(box => {
     if (box.id === 'bottom-dock' || box.dataset.keys === 'self') return;

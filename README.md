@@ -7,7 +7,7 @@ A static, dependency-free website for Bengaluru civic calculators, neighborhood 
 ```
 assets/css/   tokens.css → base.css → components.css   (strict @layer cascade)
 assets/js/    site.js (shared UX) + search-index.js (generated)
-src/config.js site name, nav, dock, categories, featured slugs, canonical origin
+src/config.js site name, nav, dock, tool groups, featured tool slugs, canonical origin
 src/content/  one folder-free slug per page: <slug>.html + optional <slug>.css + <slug>.js
 src/templates/ shell.js, cards.js, home.js, category.js, detail.js
 scripts/      build.js (SSG), validate.js (checks), serve.js (preview)
@@ -38,13 +38,14 @@ No npm install is needed; the build, validator and server use only Node built-in
    description: One concise sentence for search and social cards.
    kind: tool|guide|page
    category: tools|history|civic|culture|lifestyle|about
+   group: bills-tax|money|property|creative|fun   (required for tools)
    featured: false
    -->
    ```
    followed by the page's body fragment (no `<html>`, `<head>`, `<body>`, `<header>` chrome or `<main id="main">`).
 2. Put page-only CSS in `src/content/<slug>.css` — wrap rules in `@layer components` and scope them to a page class/ID so they cannot alter the shared shell.
 3. Put page-only JavaScript in `src/content/<slug>.js` (plain JS, runs after `site.js`). Shared helpers: `window.bvEsc`, `window.bvCopyText`, `window.bvToast`.
-4. Optionally add the slug to `SITE.featuredSlugs` in `src/config.js` to feature it in the home bento.
+4. **New tools appear automatically** on the tool-first home catalog (with filter chips and live search) once `kind: tool` and `group:` are set. Optionally add the slug to `SITE.featuredSlugs` in `src/config.js` to promote it into the home Featured Tools bento; add a new group to `SITE.toolGroups` if needed.
 5. Run `npm run check`, then `npm run build:publish && npm run validate:publish`.
 
 The search dialog (`⌘K` / `Ctrl+K`) and `assets/js/search-index.js` are generated automatically from `src/content/` metadata.
@@ -54,7 +55,7 @@ The search dialog (`⌘K` / `Ctrl+K`) and `assets/js/search-index.js` are genera
 - Colors, shadows, type scale and radii: `assets/css/tokens.css` (`@layer tokens`)
 - Reset, base typography, layout: `assets/css/base.css`
 - Shared components: `assets/css/components.css`
-- Nav, dock, categories, featured content, contact email, canonical origin: `src/config.js`
+- Nav, dock, tool groups, featured tools, contact email, canonical origin: `src/config.js`
 - Design specification and accessibility/SEO checklist: `design.md`
 
 ## Deploy

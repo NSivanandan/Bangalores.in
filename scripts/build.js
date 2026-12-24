@@ -48,7 +48,7 @@ function loadCatalog() {
     return {
       key, slug, title, shortTitle: shortTitle(title),
       description: decodeEntities(meta.description || SITE.description),
-      kind: meta.kind || 'guide', category: meta.category || 'lifestyle',
+      kind: meta.kind || 'guide', category: meta.category || 'lifestyle', group: meta.group || 'tools',
       featured: meta.featured === 'true', bodyHtml,
       pageCss: fs.existsSync(path.join(CONTENT, key + '.css')) ? fs.readFileSync(path.join(CONTENT, key + '.css'), 'utf8') : '',
       pageJs: fs.existsSync(path.join(CONTENT, key + '.js')) ? fs.readFileSync(path.join(CONTENT, key + '.js'), 'utf8') : ''

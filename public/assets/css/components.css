@@ -524,6 +524,19 @@
       .detail-body .uagb-heading-text, .detail-body .uagb-desc-text { color: var(--ink-2); }
       .detail-body .ast-article-single { padding: 0; }
       @media (min-width: 1024px) { .span-6 { grid-column: span 6; } }
+
+      /* Tool catalog filter / search bar (home) */
+      .tool-search { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 40px; padding: 0 0.85rem; border-radius: var(--r-pill); border: 1px solid var(--line); background: var(--bg-surface); color: var(--muted); box-shadow: var(--sh-xs); }
+      .tool-search:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-s); }
+      .tool-search input { width: 150px; min-height: 38px; border: 0; background: transparent; color: var(--ink); font-size: var(--fs-xs); font-weight: 600; outline: none; }
+      .tool-search input::placeholder { color: var(--muted); }
+      #tool-grid > div { display: flex; }
+      #tool-grid > div[hidden] { display: none; }
+      #tool-grid > div .a-card { width: 100%; }
+      #tool-grid.is-list > div .a-cover { display: none; }
+      #tool-grid.is-list > div .a-body { flex-direction: row; align-items: center; justify-content: space-between; }
+      #tool-grid.is-list > div .a-body p { display: none; }
+      #tool-grid.is-list > div .a-foot { border-top: 0; padding-top: 0; gap: 1rem; white-space: nowrap; }
     }
 
 @layer utilities {

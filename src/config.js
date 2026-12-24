@@ -7,13 +7,13 @@ export const SITE = {
   org: 'Shaynly',
   baseUrl: 'https://bangalores.in',
   inLanguage: 'en-IN',
-  description: 'Fast, free Bengaluru civic calculators, neighborhood guides, heritage stories and live tools — built with zero bloat.',
+  description: 'Fast, free Bengaluru civic calculators and live tools — BESCOM bills, BBMP property tax, cost of living, salaries, ROI and more, built with zero bloat.',
   author: 'Sivanandan N',
   canonicalOrigin: 'https://bangalores.in',
   contactEmail: 'contact@bangalores.in',
   partnerEmail: 'contact@shaynly.com',
   tagline: 'Sharp civic tools, built to float.',
-  heroSub: 'Zero-bloat Bengaluru utilities and city guides served from the edge. Estimate BESCOM bills, compare living costs, calculate BBMP property tax, and explore heritage layers on any device.',
+  heroSub: 'Zero-bloat Bengaluru utilities served from the edge. Estimate BESCOM bills, calculate BBMP property tax, compare living costs, benchmark salaries and model property ROI on any device — free, instant and private.',
   nav: [
     { label: 'Home', href: '/' },
     { label: 'Tools', href: '/tools/' },
@@ -37,14 +37,22 @@ export const SITE = {
     { id: 'lifestyle', label: 'Lifestyle' },
     { id: 'about', label: 'About' }
   ],
+  /* Tools highlighted in the home bento. Add any new tool slug here to promote it. */
   featuredSlugs: [
     'bangalore-electricity-bill-calculator',
     'bengaluru-bbmp-property-tax-calculator',
     'bangalore-cost-of-living-comparison-calculator',
     'bangalore-it-job-salary-estimator',
-    'architectural-marvels-and-royal-mysteries-the-untold-story-of-bangalore-palace',
-    'bangalores-rich-history-and-heritage-sites',
-    'top-5-fast-developing-areas-in-bangalore',
-    'exploring-the-historic-and-interesting-facts-about-indiranagar-bangalore'
+    'property-investment-calculator-estimate-your-roi',
+    'visiting-card-maker'
+  ],
+  /* Groups used by the home tool catalog filter. Assign `group:` in src/content/<slug>.html. */
+  toolGroups: [
+    { id: 'all', label: 'All tools' },
+    { id: 'bills-tax', label: 'Bills & Tax' },
+    { id: 'money', label: 'Money & Career' },
+    { id: 'property', label: 'Property' },
+    { id: 'creative', label: 'Design & Creative' },
+    { id: 'fun', label: 'Fun & Quizzes' }
   ]
 };
