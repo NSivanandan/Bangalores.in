@@ -45,7 +45,10 @@ No npm install is needed; the build, validator and server use only Node built-in
    followed by the page's body fragment (no `<html>`, `<head>`, `<body>`, `<header>` chrome or `<main id="main">`).
 2. Put page-only CSS in `src/content/<slug>.css` — wrap rules in `@layer components` and scope them to a page class/ID so they cannot alter the shared shell.
 3. Put page-only JavaScript in `src/content/<slug>.js` (plain JS, runs after `site.js`). Shared helpers: `window.bvEsc`, `window.bvCopyText`, `window.bvToast`.
-4. **New tools appear automatically** on the tool-first home catalog (with filter chips and live search) once `kind: tool` and `group:` are set. Optionally add the slug to `SITE.featuredSlugs` in `src/config.js` to promote it into the home Featured Tools bento; add a new group to `SITE.toolGroups` if needed.
+4. **Bulk import:** if you have standalone `<slug>/index.html` tool folders or a zip of them, run
+   `node scripts/import-tools.js --zip path/to/tools.zip` (or `--dir path/to/tools`).
+   The importer writes clean `src/content/<slug>.{html,css,js}` files, infers `group`, strips shared chrome, and skips existing slugs unless `--overwrite` is passed.
+5. **New tools appear automatically** on the tool-first home catalog (with filter chips and live search) once `kind: tool` and `group:` are set. Optionally add the slug to `SITE.featuredSlugs` in `src/config.js` to promote it into the home Featured Tools bento; add a new group to `SITE.toolGroups` if needed.
 5. Run `npm run check`, then `npm run build:publish && npm run validate:publish`.
 
 The author has a standalone page at `/author/sivanandan-n/` (with `/author/bangalores-in/` kept as an alias pointing to the same canonical URL). Keep bio prose in `src/content/author__sivanandan-n.html` (`template: author`, `person: true`); edit profiles, expertise, career timeline and recommendations in `SITE.author*` in `src/config.js` — profiles also populate the page's `Person` JSON-LD `sameAs`.
