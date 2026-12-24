@@ -120,13 +120,18 @@ for (const p of pages) {
 }
 
 for (const p of catalog) {
-  emit(`${p.slug}/index.html`, documentShell({
+  const href = p.isPerson ? SITE.authorCanonical : '/' + p.slug + '/';
+  const bodyHtml = p.template === 'author' ? renderAuthor({ page: p, catalog }) : renderDetail({ page: p, catalog });
+  const doc = documentShell({
     page: { title: p.title + ' — ' + SITE.name, description: p.description, kind: p.kind,
             faqs: extractFaqs(p.bodyHtml), person: p.isPerson },
-    href: '/' + p.slug + '/',
-    bodyHtml: p.template === 'author' ? renderAuthor({ page: p, catalog }) : renderDetail({ page: p, catalog }),
-    pageCss: p.pageCss, pageJs: p.pageJs
-  }));
+    href, bodyHtml, pageCss: p.pageCss, pageJs: p.pageJs
+  });
+  emit(`${p.slug}/index.html`, doc);
+  // Legacy author URL alias keeps old links working, canonical points to the standalone author page
+  if (p.isPerson && SITE.authorAlias !== href) {
+    emit(`${SITE.authorAlias.replace(/^\//, '')}index.html`, doc);
+  }
 }
 
 console.log(`Built ${pages.length} index/category views + ${catalog.length} content pages into ${path.relative(ROOT, OUT) || '.'}/`);

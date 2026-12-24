@@ -14,13 +14,37 @@ export const SITE = {
   partnerEmail: 'contact@shaynly.com',
   authorRole: 'Founder, Shaynly · Creator of Bangalore Vibe',
   authorLocation: 'Bengaluru, India',
+  authorCanonical: '/author/sivanandan-n/',
+  authorAlias: '/author/bangalores-in/',
   authorProfiles: [
     { id: 'linkedin', label: 'LinkedIn', handle: 'in/sivanandan-n-shaynly', url: 'https://www.linkedin.com/in/sivanandan-n-shaynly/' },
     { id: 'github', label: 'GitHub', handle: '@NSivanandan', url: 'https://github.com/NSivanandan' },
+    { id: 'website', label: 'Shaynly', handle: 'shaynly.com', url: 'https://shaynly.com' },
     { id: 'facebook', label: 'Facebook', handle: 'Bangalores.in', url: 'https://www.facebook.com/Bangalores.in/' },
     { id: 'instagram', label: 'Instagram', handle: '@shaynly_bb', url: 'https://www.instagram.com/shaynly_bb/' },
     { id: 'youtube', label: 'YouTube', handle: '@shaynly', url: 'https://www.youtube.com/@shaynly' },
-    { id: 'website', label: 'Shaynly', handle: 'shaynly.com', url: 'https://shaynly.com' }
+    { id: 'slideshare', label: 'SlideShare', handle: 'SivanandanN1', url: 'https://www.slideshare.net/SivanandanN1' },
+    { id: 'quora', label: 'Quora', handle: 'shaynly.quora.com', url: 'https://shaynly.quora.com/' },
+    { id: 'pinterest', label: 'Pinterest', handle: 'Shaynly_Business_Marketing', url: 'https://in.pinterest.com/Shaynly_Business_Marketing/' }
+  ],
+  authorExpertise: [
+    'AI-Native Growth Systems', 'SEO · AEO · GEO', 'Lean Six Sigma',
+    'Healthcare & B2B Marketing', 'Brand Strategy', 'Predictive Analytics',
+    'Client-Side Web Utilities', 'Zero-Latency Static Engineering'
+  ],
+  authorTimeline: [
+    { year: '2018 — Present', role: 'Founder & Head of Growth', org: 'Shaynly', detail: 'Bengaluru consultancy for AI-driven brand marketing, search visibility and digital transformation; 100+ free browser-based business utilities.' },
+    { year: '2020 — 2022', role: 'Head of Revenue Operations / Business Strategy / Global Marketing Director', org: 'Shaynly & Ferticare', detail: 'Led cross-functional teams, built brands from the ground up and unified marketing, attribution and operational governance.' },
+    { year: '2013 — 2020', role: 'Team Lead · Process Trainer · QA Specialist', org: 'Omega Healthcare Management Services', detail: 'Quality assurance, process training and team leadership across healthcare operations in Bengaluru.' },
+    { year: '2011 — 2013', role: 'Healthcare Analyst · Account Manager', org: 'Healthcare & B2B Services', detail: 'Analytical and client-facing foundations in healthcare data and account management.' }
+  ],
+  authorEducation: [
+    { year: '2008 — 2011', title: 'Master of Computer Applications (MCA), Computer Science', org: 'KSR Institute for Engineering and Technology, Namakkal' },
+    { year: '2006 — 2008', title: 'Higher Secondary (Computer Science & Biology)', org: 'Stanes Anglo Indian Higher Secondary School, Coonoor, Nilgiris' }
+  ],
+  authorRecommendations: [
+    { name: 'Marsha Jane Orr', role: 'Earth Explorer · KIDS Adventure & Survival Packs', quote: 'Sivanandan provides excellent strategic leadership, marketing expertise and overall project insight. Each deliverable is professionally produced, strategic and on target — a professional who operates with integrity and competence, engaging both wisdom and heart.' },
+    { name: 'Anna Rooney', role: 'EIA / ESIA', quote: 'He brings together precision, generosity and depth in a way that is rare to see online. Whether discussing AI, digital transformation or SEO strategy, his insights are practical, clear and drawn from real experience — and he actively helps others grow.' }
   ],
   tagline: 'Sharp civic tools, built to float.',
   heroSub: 'Zero-bloat Bengaluru utilities served from the edge. Estimate BESCOM bills, calculate BBMP property tax, compare living costs, benchmark salaries and model property ROI on any device — free, instant and private.',

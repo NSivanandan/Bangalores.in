@@ -48,7 +48,7 @@ No npm install is needed; the build, validator and server use only Node built-in
 4. **New tools appear automatically** on the tool-first home catalog (with filter chips and live search) once `kind: tool` and `group:` are set. Optionally add the slug to `SITE.featuredSlugs` in `src/config.js` to promote it into the home Featured Tools bento; add a new group to `SITE.toolGroups` if needed.
 5. Run `npm run check`, then `npm run build:publish && npm run validate:publish`.
 
-For the author page (`/author/bangalores-in/`), keep bio prose in `src/content/author__bangalores-in.html` (`template: author`, `person: true`) and edit social profile links in `SITE.authorProfiles` — they also populate the page's `Person` JSON-LD `sameAs`.
+The author has a standalone page at `/author/sivanandan-n/` (with `/author/bangalores-in/` kept as an alias pointing to the same canonical URL). Keep bio prose in `src/content/author__sivanandan-n.html` (`template: author`, `person: true`); edit profiles, expertise, career timeline and recommendations in `SITE.author*` in `src/config.js` — profiles also populate the page's `Person` JSON-LD `sameAs`.
 
 The search dialog (`⌘K` / `Ctrl+K`) and `assets/js/search-index.js` are generated automatically from `src/content/` metadata.
 

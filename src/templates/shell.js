@@ -44,7 +44,8 @@ function graphJsonLd(page, href) {
   }
   if (page.person) {
     graph.push({
-      '@type': 'Person', '@id': `${full}#person`, name: SITE.author, url: full,
+      '@type': 'Person', '@id': `${SITE.canonicalOrigin}${SITE.authorCanonical}#person`,
+      name: SITE.author, url: SITE.canonicalOrigin + SITE.authorCanonical,
       jobTitle: SITE.authorRole, description: page.description,
       worksFor: { '@id': `${SITE.canonicalOrigin}/#organization` },
       sameAs: SITE.authorProfiles.map(p => p.url),
