@@ -12,6 +12,16 @@ export const SITE = {
   canonicalOrigin: 'https://bangalores.in',
   contactEmail: 'contact@bangalores.in',
   partnerEmail: 'contact@shaynly.com',
+  authorRole: 'Founder, Shaynly · Creator of Bangalore Vibe',
+  authorLocation: 'Bengaluru, India',
+  authorProfiles: [
+    { id: 'linkedin', label: 'LinkedIn', handle: 'in/sivanandan-n-shaynly', url: 'https://www.linkedin.com/in/sivanandan-n-shaynly/' },
+    { id: 'github', label: 'GitHub', handle: '@NSivanandan', url: 'https://github.com/NSivanandan' },
+    { id: 'facebook', label: 'Facebook', handle: 'Bangalores.in', url: 'https://www.facebook.com/Bangalores.in/' },
+    { id: 'instagram', label: 'Instagram', handle: '@shaynly_bb', url: 'https://www.instagram.com/shaynly_bb/' },
+    { id: 'youtube', label: 'YouTube', handle: '@shaynly', url: 'https://www.youtube.com/@shaynly' },
+    { id: 'website', label: 'Shaynly', handle: 'shaynly.com', url: 'https://shaynly.com' }
+  ],
   tagline: 'Sharp civic tools, built to float.',
   heroSub: 'Zero-bloat Bengaluru utilities served from the edge. Estimate BESCOM bills, calculate BBMP property tax, compare living costs, benchmark salaries and model property ROI on any device — free, instant and private.',
   nav: [

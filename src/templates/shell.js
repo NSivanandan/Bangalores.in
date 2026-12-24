@@ -42,6 +42,15 @@ function graphJsonLd(page, href) {
       description: page.description, author: { '@type': 'Person', name: SITE.author },
       publisher: { '@id': `${SITE.canonicalOrigin}/#organization` }, mainEntityOfPage: `${full}#webpage` });
   }
+  if (page.person) {
+    graph.push({
+      '@type': 'Person', '@id': `${full}#person`, name: SITE.author, url: full,
+      jobTitle: SITE.authorRole, description: page.description,
+      worksFor: { '@id': `${SITE.canonicalOrigin}/#organization` },
+      sameAs: SITE.authorProfiles.map(p => p.url),
+      image: `${SITE.canonicalOrigin}/assets/img/author-sivanandan.svg`
+    });
+  }
   if (Array.isArray(page.faqs) && page.faqs.length) {
     graph.push({
       '@type': 'FAQPage', '@id': `${full}#faq`,

@@ -14,6 +14,7 @@ import { documentShell } from '../src/templates/shell.js';
 import { renderHome } from '../src/templates/home.js';
 import { renderCategory } from '../src/templates/category.js';
 import { renderDetail } from '../src/templates/detail.js';
+import { renderAuthor } from '../src/templates/author.js';
 import { shortTitle } from '../src/templates/cards.js';
 import { SITE } from '../src/config.js';
 
@@ -49,7 +50,7 @@ function loadCatalog() {
       key, slug, title, shortTitle: shortTitle(title),
       description: decodeEntities(meta.description || SITE.description),
       kind: meta.kind || 'guide', category: meta.category || 'lifestyle', group: meta.group || 'tools',
-      featured: meta.featured === 'true', bodyHtml,
+      featured: meta.featured === 'true', template: meta.template || '', isPerson: meta.person === 'true', bodyHtml,
       pageCss: fs.existsSync(path.join(CONTENT, key + '.css')) ? fs.readFileSync(path.join(CONTENT, key + '.css'), 'utf8') : '',
       pageJs: fs.existsSync(path.join(CONTENT, key + '.js')) ? fs.readFileSync(path.join(CONTENT, key + '.js'), 'utf8') : ''
     };
@@ -120,8 +121,10 @@ for (const p of pages) {
 
 for (const p of catalog) {
   emit(`${p.slug}/index.html`, documentShell({
-    page: { title: p.title + ' — ' + SITE.name, description: p.description, kind: p.kind, faqs: extractFaqs(p.bodyHtml) },
-    href: '/' + p.slug + '/', bodyHtml: renderDetail({ page: p, catalog }),
+    page: { title: p.title + ' — ' + SITE.name, description: p.description, kind: p.kind,
+            faqs: extractFaqs(p.bodyHtml), person: p.isPerson },
+    href: '/' + p.slug + '/',
+    bodyHtml: p.template === 'author' ? renderAuthor({ page: p, catalog }) : renderDetail({ page: p, catalog }),
     pageCss: p.pageCss, pageJs: p.pageJs
   }));
 }

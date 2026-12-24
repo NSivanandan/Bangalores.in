@@ -9,7 +9,7 @@ assets/css/   tokens.css → base.css → components.css   (strict @layer cascad
 assets/js/    site.js (shared UX) + search-index.js (generated)
 src/config.js site name, nav, dock, tool groups, featured tool slugs, canonical origin
 src/content/  one folder-free slug per page: <slug>.html + optional <slug>.css + <slug>.js
-src/templates/ shell.js, cards.js, home.js, category.js, detail.js
+src/templates/ shell.js, cards.js, home.js, category.js, detail.js, author.js
 scripts/      build.js (SSG), validate.js (checks), serve.js (preview)
 public/       publishable output (deploy this directory)
 dist/         safe preview output (`npm run build`)
@@ -48,6 +48,8 @@ No npm install is needed; the build, validator and server use only Node built-in
 4. **New tools appear automatically** on the tool-first home catalog (with filter chips and live search) once `kind: tool` and `group:` are set. Optionally add the slug to `SITE.featuredSlugs` in `src/config.js` to promote it into the home Featured Tools bento; add a new group to `SITE.toolGroups` if needed.
 5. Run `npm run check`, then `npm run build:publish && npm run validate:publish`.
 
+For the author page (`/author/bangalores-in/`), keep bio prose in `src/content/author__bangalores-in.html` (`template: author`, `person: true`) and edit social profile links in `SITE.authorProfiles` — they also populate the page's `Person` JSON-LD `sameAs`.
+
 The search dialog (`⌘K` / `Ctrl+K`) and `assets/js/search-index.js` are generated automatically from `src/content/` metadata.
 
 ## Customizing the theme
@@ -55,7 +57,7 @@ The search dialog (`⌘K` / `Ctrl+K`) and `assets/js/search-index.js` are genera
 - Colors, shadows, type scale and radii: `assets/css/tokens.css` (`@layer tokens`)
 - Reset, base typography, layout: `assets/css/base.css`
 - Shared components: `assets/css/components.css`
-- Nav, dock, tool groups, featured tools, contact email, canonical origin: `src/config.js`
+- Nav, dock, tool groups, featured tools, author social profiles, contact email, canonical origin: `src/config.js`
 - Design specification and accessibility/SEO checklist: `design.md`
 
 ## Deploy
