@@ -157,9 +157,10 @@ fs.writeFileSync(path.join(OUT, '_headers'),
   `  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload\n` +
   `  Cache-Control: public, max-age=0, must-revalidate\n\n` +
   `/assets/*\n` +
-  `  Cache-Control: public, max-age=31536000, immutable\n`, 'utf8');
+  `  Cache-Control: public, max-age=3600, must-revalidate\n`, 'utf8');
 
 fs.writeFileSync(path.join(OUT, '_redirects'),
+  `${SITE.authorAlias} ${SITE.authorCanonical} 301\n` +
   `${SITE.authorAlias.replace(/\/$/, '')} ${SITE.authorCanonical} 301\n` +
   `${SITE.authorAlias}* ${SITE.authorCanonical} 301\n`, 'utf8');
 

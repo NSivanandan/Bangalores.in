@@ -78,7 +78,8 @@ for (const u of sitemapUrls) {
 const robots = fs.readFileSync(path.join(OUT, 'robots.txt'), 'utf8');
 if (!robots.includes('Sitemap:') || !robots.includes('Allow: /')) err('robots.txt missing Allow or Sitemap');
 const headers = fs.readFileSync(path.join(OUT, '_headers'), 'utf8');
-if (!headers.includes('/assets/*') || !headers.includes('immutable')) err('_headers missing immutable asset caching');
+if (!headers.includes('/assets/*') || !/\/assets\/\*\n\s+Cache-Control: public, max-age=3600, must-revalidate/.test(headers))
+  err('_headers missing revalidated /assets/* cache policy');
 for (const h of ['X-Content-Type-Options', 'Referrer-Policy', 'Cache-Control']) {
   if (!headers.includes(h)) err(`_headers missing ${h}`);
 }

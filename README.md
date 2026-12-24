@@ -71,7 +71,7 @@ Deploy `public/` to any static host (Cloudflare Pages, Netlify, GitHub Pages). A
 ## Cloudflare Pages & Google AdSense
 
 - **Deploy:** connect this repository to Cloudflare Pages with build command `npm run build:publish` and output directory `public`. No Node packages need to be installed during the build.
-- **Cloudflare-generated files:** `scripts/build.js` emits `_headers` (security headers + immutable caching for `/assets/*`, `must-revalidate` for HTML), `_redirects` (301 from the legacy `/author/bangalores-in/` to `/author/sivanandan-n/`), `robots.txt` and `sitemap.xml`. Enable **Auto Minify (HTML/CSS/JS)** and **Brotli** in the Cloudflare dashboard for smaller transfers.
+- **Cloudflare-generated files:** `scripts/build.js` emits `_headers` (security headers + short revalidated caching for HTML and `/assets/*` — assets are not content-hashed, so `immutable` would serve stale JS/CSS after future deploys), `_redirects` (301 from the legacy `/author/bangalores-in/` to `/author/sivanandan-n/`), `robots.txt` and `sitemap.xml`. Enable **Auto Minify (HTML/CSS/JS)** and **Brotli** in the Cloudflare dashboard for smaller transfers.
 - **AdSense setup (all in `src/config.js`):**
   1. Set `canonicalOrigin` to your live domain and add the AdSense verification token to `verification.google` — the build emits `<meta name="google-site-verification">`.
   2. Set `ads.publisherId` (e.g. `pub-1234567890123456`) — the build emits `ads.txt` automatically.
