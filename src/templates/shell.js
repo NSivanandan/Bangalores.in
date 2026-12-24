@@ -224,7 +224,7 @@ ${pageCss ? `<style>\n${pageCss}\n</style>` : ''}
   <script src="/assets/js/site.js"></script>
   ${SITE.ads.enabled && SITE.ads.client ? `<script src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${esc(SITE.ads.client)}"
      crossorigin="anonymous" async></script>
-  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>` : ''}
+  ${bodyHtml.includes('<ins class="adsbygoogle"') ? '<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>' : ''}` : ''}
 ${vendor.map(k => SITE.vendorLibs[k] ? `<script src="${esc(SITE.vendorLibs[k])}"></script>` : '').filter(Boolean).join('\n')}${pageJs ? `\n<script>\n${pageJs}\n</script>` : ''}
 </body>
 </html>

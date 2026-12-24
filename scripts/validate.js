@@ -91,17 +91,29 @@ for (const f of files) {
     err(`${path.relative(OUT, f)}: contradicts AdSense monetization (ad-free / no ads claim)`);
 }
 // AdSense + Search Console verification when configured
+const countOf = (s, needle) => s.split(needle).length - 1;
 if (SITE.verification.google) {
   const meta = `<meta name="google-site-verification" content="${SITE.verification.google}">`;
   for (const f of files) {
-    if (!fs.readFileSync(f, 'utf8').includes(meta)) err(`${path.relative(OUT, f)}: missing google-site-verification meta`);
+    const html = fs.readFileSync(f, 'utf8');
+    if (countOf(html, meta) !== 1) err(`${path.relative(OUT, f)}: expected exactly 1 google-site-verification meta`);
   }
 }
 if (SITE.ads.enabled && SITE.ads.client) {
   const tag = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${SITE.ads.client}`;
   for (const f of files) {
-    if (!fs.readFileSync(f, 'utf8').includes(tag)) err(`${path.relative(OUT, f)}: missing AdSense Auto Ads script`);
+    const html = fs.readFileSync(f, 'utf8');
+    if (countOf(html, tag) !== 1) err(`${path.relative(OUT, f)}: expected exactly 1 AdSense Auto Ads script`);
+    if (!html.includes('crossorigin="anonymous" async')) err(`${path.relative(OUT, f)}: AdSense loader missing crossorigin/async`);
+    const manualUnits = countOf(html, '<ins class="adsbygoogle"');
+    if (countOf(html, '(adsbygoogle = window.adsbygoogle || []).push(') > 0 && manualUnits === 0)
+      err(`${path.relative(OUT, f)}: adsbygoogle.push() emitted with no manual <ins> units`);
   }
+}
+// No placeholder manual slot IDs anywhere in generated markup
+for (const f of files) {
+  const html = fs.readFileSync(f, 'utf8');
+  if (/data-ad-slot="0{4,}"/.test(html)) err(`${path.relative(OUT, f)}: placeholder data-ad-slot ID`);
 }
 if (SITE.ads.publisherId) {
   const adsTxt = path.join(OUT, 'ads.txt');

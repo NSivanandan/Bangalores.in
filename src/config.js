@@ -7,8 +7,8 @@ export const SITE = {
   org: 'Shaynly',
   baseUrl: 'https://bangalores.in',
   inLanguage: 'en-IN',
-  /* Cloudflare / AdSense configuration — set values when your accounts are approved.
-     While ads.enabled is false, no ad tags are emitted and no ad space is reserved. */
+  /* Cloudflare / AdSense configuration. Auto Ads are live with the verified
+     publisher; ads.enabled: false turns all ad tags off temporarily. */
   ads: {
     enabled: true,
     client: 'ca-pub-4453876229797223',
