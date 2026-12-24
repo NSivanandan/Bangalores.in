@@ -1,0 +1,162 @@
+<!--
+title: FLAMES Calculator: Love &amp; Friendship Name Test Online — Bangalore Vibe
+description: Free FLAMES calculator: enter two names to see Friendship, Love, Affection, Marriage, Enemy or Siblings, with every step shown. Names stay on your device.
+kind: tool
+group: fun
+category: tools
+featured: false
+-->
+<!-- FL:HEAD:START -->
+<noscript></noscript>
+
+
+<!-- FL:HEAD:END -->
+<!-- Standalone preview only: your theme supplies the page canvas. -->
+
+
+
+<!-- FL:BODY:START -->
+<article class="fl-tool" id="flames-tool">
+  <header class="hero">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li>Home</li><li>Tools</li><li aria-current="page">FLAMES Calculator</li></ol></nav>
+    <h1>FLAMES Calculator</h1>
+    <p class="lead">Type two names to play the classic FLAMES game: Friends, Love, Affection, Marriage, Enemies or Siblings, with every step shown.</p>
+    <ul class="chips"><li>Free, no sign-up</li><li>Names stay on your device</li><li>Just for fun</li></ul>
+    <p class="byline">By Sivanandan N · Updated <time datetime="2026-12-24">24 December 2026</time></p>
+  </header>
+
+  <div class="studio">
+    <div class="col">
+      <section class="card" aria-labelledby="fl-form-title">
+        <h2 class="sr" id="fl-form-title">Enter two names</h2>
+        <form id="fl-form" novalidate="">
+          <div class="field">
+            <label for="fl-n1">Your name</label>
+            <input id="fl-n1" type="text" maxlength="60" autocomplete="off" autocapitalize="words" enterkeyhint="next" placeholder="e.g. Priya" aria-describedby="fl-e1">
+            <p class="err" id="fl-e1" aria-live="polite"></p>
+          </div>
+          <div class="swap-row"><button class="btn" type="button" id="fl-swap">⇅ Swap names</button></div>
+          <div class="field">
+            <label for="fl-n2">Their name</label>
+            <input id="fl-n2" type="text" maxlength="60" autocomplete="off" autocapitalize="words" enterkeyhint="go" placeholder="e.g. Rahul" aria-describedby="fl-e2">
+            <p class="err" id="fl-e2" aria-live="polite"></p>
+          </div>
+          <div class="actions">
+            <button class="btn btn-primary" type="submit">Calculate FLAMES</button>
+            <button class="btn" type="button" id="fl-sample">Try sample</button>
+          </div>
+        </form>
+        <noscript><p class="privacy">The calculator needs JavaScript. You can still play by hand using the steps below.</p></noscript>
+        <div class="mob" id="fl-mob" hidden=""><span id="fl-mob-text"></span><a href="#fl-ledger">See breakdown ↓</a></div>
+        <p class="privacy">Calculated in your browser. The names are not sent or saved by this tool.</p>
+      </section>
+
+      <section class="card" aria-labelledby="fl-stage-title">
+        <div class="card-top"><h2 id="fl-stage-title">The FLAMES board</h2><span class="kicker">Tap a block for its meaning</span></div>
+        <div class="stage"><svg id="fl-svg" viewBox="0 0 600 190" width="600" height="190" role="group" aria-label="Six FLAMES letter blocks"></svg></div>
+        <p class="inspector" id="fl-inspect" aria-live="polite">Each block is one possible result. Enter two names and watch five of them drop out.</p>
+        <div class="names" id="fl-names" hidden=""></div>
+      </section>
+    </div>
+
+    <div class="side">
+      <section class="ledger" id="fl-ledger" tabindex="-1" aria-labelledby="fl-verdict">
+        <p class="kicker">Your FLAMES result</p>
+        <h2 class="verdict" id="fl-verdict">Waiting…</h2>
+        <p class="pair" id="fl-pair">Enter two names to reveal it.</p>
+        <p class="sr" id="fl-announce" role="status"></p>
+        <div id="fl-detail" hidden="">
+          <p class="meaning" id="fl-meaning"></p>
+          <div class="row"><span>Letters cancelled</span><b id="fl-cut"></b></div>
+          <div class="row"><span>Letters remaining (your count)</span><b id="fl-count"></b></div>
+          <ol class="rounds" id="fl-rounds" aria-label="Elimination rounds"></ol>
+          <div class="tools">
+            <a class="btn" id="fl-wa" target="_blank" rel="noopener nofollow">WhatsApp</a>
+            <button class="btn" type="button" id="fl-share">Share</button>
+            <button class="btn" type="button" id="fl-copy">Copy</button>
+            <button class="btn" type="button" id="fl-reset">Reset</button>
+          </div>
+          <p class="status" id="fl-status" role="status"></p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="block" aria-labelledby="fl-meaning-title">
+    <div class="head"><h2 id="fl-meaning-title">What does FLAMES stand for?</h2><p>FLAMES is a name-matching game long played on the back pages of school notebooks, and still popular with students in India. Each letter is one outcome. Some groups swap in different words.</p></div>
+    <div class="bento">
+      <div class="card tile-card"><span class="letter" aria-hidden="true">F</span><h3>F for Friendship</h3><p>An easy, comfortable bond with plenty of laughter and no romantic script.</p></div>
+      <div class="card tile-card"><span class="letter warm" aria-hidden="true">L</span><h3>L for Love</h3><p>The romantic result: butterflies, attraction and wanting to be close.</p></div>
+      <div class="card tile-card"><span class="letter" aria-hidden="true">A</span><h3>A for Affection</h3><p>Warmth and care that is more than casual, though not necessarily romance.</p></div>
+      <div class="card tile-card"><span class="letter warm" aria-hidden="true">M</span><h3>M for Marriage</h3><p>The long-haul result, suggesting a steady and committed partnership.</p></div>
+      <div class="card tile-card"><span class="letter" aria-hidden="true">E</span><h3>E for Enemy</h3><p>Playful friction. It is a counting result, not a warning about anyone.</p></div>
+      <div class="card tile-card"><span class="letter warm" aria-hidden="true">S</span><h3>S for Siblings</h3><p>A teasing, protective, brother-or-sister kind of connection.</p></div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="fl-how-title">
+    <div class="head"><h2 id="fl-how-title">How to play FLAMES by hand</h2><p>All you need is a pen. The calculator follows exactly these steps.</p></div>
+    <div class="split">
+      <div class="card">
+        <ol class="steps">
+          <li><strong>Write both names.</strong> Ignore spaces, dots and capital letters.</li>
+          <li><strong>Cross out matching letters in pairs.</strong> One letter in the first name cancels one matching letter in the second.</li>
+          <li><strong>Count what is left</strong> across both names.</li>
+          <li><strong>Count around F-L-A-M-E-S</strong> up to that number and strike the letter you land on.</li>
+          <li><strong>Continue from the next letter</strong>, wrapping round, until one remains.</li>
+        </ol>
+      </div>
+      <div class="card example">
+        <h3>Worked example: Priya and Rahul</h3>
+        <p><strong>Cancel:</strong> R and A appear in both names.</p><p class="mono">PRIYA → P I Y<br>RAHUL → H U L</p><p><strong>Count:</strong> 3 + 3 = 6 letters left.</p><p><strong>Eliminate every 6th letter:</strong> <span class="mono">S → F → A → L → E</span> drop out in turn.</p><p><strong>Result: M, Marriage.</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="fl-chart-title">
+    <div class="head"><h2 id="fl-chart-title">FLAMES result chart by letter count</h2><p>Only the number of remaining letters decides the outcome, so you can read your answer straight from this chart.</p></div>
+    <div class="card table-wrap">
+      <table><caption>Results for 1 to 30 remaining letters (0 is treated as Siblings)</caption><thead><tr><th scope="col">Result</th><th scope="col">Remaining letter count</th></tr></thead><tbody><tr><th scope="row">F · Friends</th><td>3, 5, 14, 16, 18, 21, 23</td></tr><tr><th scope="row">L · Love</th><td>10, 19</td></tr><tr><th scope="row">A · Affection</th><td>8, 12, 13, 17, 28, 30</td></tr><tr><th scope="row">M · Marriage</th><td>6, 11, 15, 26</td></tr><tr><th scope="row">E · Enemies</th><td>2, 4, 7, 9, 20, 22, 24, 25</td></tr><tr><th scope="row">S · Siblings</th><td>1, 27, 29</td></tr></tbody></table>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="fl-tips-title">
+    <div class="card">
+      <h2 id="fl-tips-title">Tips for playing</h2>
+      <ul class="tips">
+        <li>Compare full names, first names and nicknames. A different count can give a different result.</li>
+        <li>Agree on one spelling first, especially for names written in English from Kannada, Hindi or Tamil.</li>
+        <li>Use it as an icebreaker, and only enter someone else’s name in a spirit they would enjoy.</li>
+        <li>Real relationships depend on communication and respect, not on letter counts.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="fl-faq-title">
+    <div class="head"><h2 id="fl-faq-title">FLAMES calculator FAQ</h2></div>
+    <div class="faq">
+      <details><summary>How does the FLAMES calculator work?</summary><p>It cancels the letters both names share, counts the letters left, then uses that count to eliminate letters from F, L, A, M, E, S until one remains.</p></details>
+      <details><summary>Is the FLAMES test accurate?</summary><p>No. FLAMES is a letter-counting game with no scientific basis. It cannot predict feelings, compatibility or the future.</p></details>
+      <details><summary>Should I use full names or first names?</summary><p>Either works. Use whichever you like, but stay consistent, because adding a surname changes the letter count and can change the result.</p></details>
+      <details><summary>Does the order of the names matter?</summary><p>No. Swapping the two names leaves the number of remaining letters the same, so the result does not change.</p></details>
+      <details><summary>What if all the letters cancel out?</summary><p>The count is zero, so there is nothing to count with. This calculator treats that case as Siblings.</p></details>
+      <details><summary>Are the names I type saved?</summary><p>The calculator runs in your browser and does not send or store the names. They only leave your device if you choose to share or copy the result.</p></details>
+      <details><summary>Can I use names in Kannada or Hindi?</summary><p>Yes. The calculator compares letters in any script, including combined vowel signs. Write both names in the same script.</p></details>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="fl-more-title">
+    <div class="head"><h2 id="fl-more-title">More free tools</h2></div>
+    <div class="bento related">
+      <a class="card tile-card" href="/name-numerology-calculator/"><h3>Name Numerology Calculator</h3><p>Turn a name into its numerology number.</p></a>
+      <a class="card tile-card" href="/bangalore-electricity-bill-calculator/"><h3>Electricity Bill Calculator</h3><p>Estimate your Bangalore power bill.</p></a>
+      <a class="card tile-card" href="/bangalore-cost-of-living-comparison-calculator/"><h3>Cost of Living Comparison</h3><p>See how Bangalore expenses compare.</p></a>
+    </div>
+  </section>
+
+  <p class="note">FLAMES is a game with no scientific validity. Treat results as entertainment, not relationship advice.</p>
+</article>
+<!-- FL:BODY:END -->
+<!-- FL:SCRIPT:START -->
+
+<!-- FL:SCRIPT:END -->

@@ -1,0 +1,52 @@
+<!--
+title: Bengaluru Meme Generator
+description: Make shareable Bengaluru memes about traffic, the first rain, Namma Metro and filter coffee — with custom captions and PNG download.
+kind: tool
+category: tools
+group: creative
+featured: false
+-->
+<!-- ==========================================================================
+     BANGALORE VIBE — Bengaluru Meme Generator
+     Specification: Bangalore Vibe Light Precision Design System (design.md)
+     Integration: Standalone WordPress Custom HTML embed (global header/footer omitted)
+     ========================================================================== -->
+<!-- Non-blocking Google Fonts Preload -->
+
+
+
+
+
+
+<div class="bv-tool-scope" id="bv-bangalore-meme-generator">
+  <div class="bv-wrap">
+    <header class="bv-hero">
+      <div class="bv-badge">&#128518; Bengaluru Pop Culture &middot; No Watermarks</div>
+      <h1>Bengaluru Meme Generator</h1>
+      <p>Make shareable Bengaluru memes about traffic, the first rain, Namma Metro and filter coffee — with custom captions and PNG download.</p>
+    </header>
+    <div class="bv-studio">
+      <section class="bv-card bv-stack">
+        <div class="bv-card-h"><h2>Meme studio</h2><span class="bv-kicker">100% browser canvas</span></div>
+        <div class="bv-field"><label for="mmTpl">Bengaluru template</label><select id="mmTpl" class="bv-select"><option value="traffic">Bengaluru Traffic</option><option value="rain">First Rain in Bengaluru</option><option value="metro">Namma Metro Rush</option><option value="coffee">Filter Coffee Mood</option><option value="upload">Upload your own image</option></select></div>
+        <div class="bv-field bv-hide" id="mmUploadWrap"><label for="mmFile">Choose image</label><input id="mmFile" class="bv-input" type="file" accept="image/*"></div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="mmTop">Top text</label><input id="mmTop" class="bv-input" type="text" value="WHEN THE SIGNAL TURNS GREEN"></div>
+          <div class="bv-field"><label for="mmBottom">Bottom text</label><input id="mmBottom" class="bv-input" type="text" value="AND AN AUTO CUTS IN FROM THE LEFT"></div>
+        </div>
+        <div class="bv-grid-3">
+          <div class="bv-field"><label for="mmSize">Text size: <span id="mmSizeOut" class="bv-mono">44px</span></label><input id="mmSize" class="bv-range" type="range" min="22" max="76" value="44"></div>
+          <div class="bv-field"><label for="mmColor">Text colour</label><input id="mmColor" class="bv-input" type="color" value="#FFFFFF" style="height:44px;padding:3px"></div>
+          <div class="bv-field"><label for="mmStroke">Outline</label><select id="mmStroke" class="bv-select"><option value="#000000">Black</option><option value="#0E1726">Dark slate</option><option value="#0A7E68">BV green</option><option value="#C84B1A">Copper</option></select></div>
+        </div>
+        <div class="bv-btn-row"><button type="button" class="bv-btn bv-btn-primary" id="mmDownload">Download PNG</button><button type="button" class="bv-btn" id="mmRandom">Random Bengaluru caption</button></div>
+      </section>
+      <section class="bv-panel bv-center">
+        <div class="bv-card-h" style="border-color:var(--slate-line);text-align:left"><h2>Live preview</h2><span class="bv-kicker">800 &times; 600 PNG</span></div>
+        <canvas id="mmCanvas" width="800" height="600" style="width:100%;height:auto;border-radius:var(--r-sm);box-shadow:0 18px 40px rgba(0,0,0,.35)"></canvas>
+        <p style="font-size:.76rem;color:var(--slate-muted);margin-top:.75rem">Made for Bengaluru WhatsApp groups &middot; No uploads, no watermarks.</p>
+      </section>
+    </div>
+    
+  </div>
+</div>

@@ -1,0 +1,54 @@
+<!--
+title: IST Timezone Overlap Finder
+description: Find the exact hours when your Bengaluru team and US, UK, EU or APAC clients are both online — with an automatic daylight-saving-aware timeline.
+kind: tool
+category: tools
+group: productivity
+featured: false
+-->
+<!-- ==========================================================================
+     BANGALORE VIBE — IST Timezone Overlap Finder
+     Specification: Bangalore Vibe Light Precision Design System (design.md)
+     Integration: Standalone WordPress Custom HTML embed (global header/footer omitted)
+     ========================================================================== -->
+<!-- Non-blocking Google Fonts Preload -->
+
+
+
+
+
+
+<div class="bv-tool-scope" id="bv-timezone-overlap-finder">
+  <div class="bv-wrap">
+    <header class="bv-hero">
+      <div class="bv-badge">&#128339; Bengaluru IT &amp; Remote Work &middot; DST-Aware</div>
+      <h1>IST Timezone Overlap Finder</h1>
+      <p>Find the exact hours when your Bengaluru team and US, UK, EU or APAC clients are both online — with an automatic daylight-saving-aware timeline.</p>
+    </header>
+    <div class="bv-studio">
+      <section class="bv-card bv-stack">
+        <div class="bv-card-h"><h2>Your Bengaluru baseline</h2><span class="bv-kicker">IST &middot; UTC+5:30</span></div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="tzStart">Bengaluru workday starts (IST)</label><select id="tzStart" class="bv-select"><option value="9">09:00</option><option value="10">10:00</option><option value="8">08:00</option><option value="11">11:00</option></select></div>
+          <div class="bv-field"><label for="tzEnd">Bengaluru workday ends (IST)</label><select id="tzEnd" class="bv-select"><option value="18">18:00</option><option value="19">19:00</option><option value="20">20:00</option><option value="17">17:00</option></select></div>
+        </div>
+        <div class="bv-card-h" style="margin:1rem 0 .25rem;padding-bottom:.7rem"><h2 style="font-size:1rem">Partner locations</h2><button type="button" class="bv-btn" id="tzAdd">+ Add city</button></div>
+        <div id="tzCities" class="bv-stack"></div>
+        <div class="bv-note">Daylight Saving Time is handled automatically using your browser's IANA time-zone database. Ideal for Bengaluru IT teams coordinating with US, UK, EU and APAC clients.</div>
+      </section>
+      <div class="bv-stack">
+        <section class="bv-panel">
+          <div class="bv-card-h" style="border-color:var(--slate-line)"><h2>Overlapping work hours</h2><span class="bv-kicker" id="tzBestTag">Live</span></div>
+          <div class="bv-stats">
+            <div class="bv-stat"><div class="bv-stat-label">Best meeting window</div><div class="bv-stat-value" id="tzBest" style="font-size:1.05rem">—</div></div>
+            <div class="bv-stat"><div class="bv-stat-label">Cities matched</div><div class="bv-stat-value" id="tzCount">0</div></div>
+          </div>
+          <div id="tzChart"></div>
+          <div class="bv-note" id="tzNote"></div>
+        </section>
+        <section class="bv-card"><div class="bv-card-h"><h2>IST &rarr; local time conversion</h2></div><div class="bv-table-wrap"><table class="bv-table"><thead><tr><th>City</th><th>09:00 IST</th><th>14:00 IST</th><th>18:00 IST</th><th>Overlap window (IST)</th></tr></thead><tbody id="tzTable"></tbody></table></div></section>
+      </div>
+    </div>
+    
+  </div>
+</div>

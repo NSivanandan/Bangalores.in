@@ -1,0 +1,66 @@
+<!--
+title: Startup Runway &amp; Burn Rate Calculator
+description: Model cash runway, monthly burn growth and revenue ramp for a Bengaluru startup — from Indiranagar co-working teams to Koramangala SaaS.
+kind: tool
+category: tools
+group: money
+featured: true
+-->
+<!-- ==========================================================================
+     BANGALORE VIBE — Startup Runway &amp; Burn Rate Calculator
+     Specification: Bangalore Vibe Light Precision Design System (design.md)
+     Integration: Standalone WordPress Custom HTML embed (global header/footer omitted)
+     ========================================================================== -->
+<!-- Non-blocking Google Fonts Preload -->
+
+
+
+
+
+
+<div class="bv-tool-scope" id="bv-startup-runway-calculator">
+  <div class="bv-wrap">
+    <header class="bv-hero">
+      <div class="bv-badge">&#128640; Bengaluru Startup Ecosystem &middot; Privacy-First</div>
+      <h1>Startup Runway &amp; Burn Rate Calculator</h1>
+      <p>Model cash runway, monthly burn growth and revenue ramp for a Bengaluru startup — from Indiranagar co-working teams to Koramangala SaaS.</p>
+    </header>
+    <div class="bv-presets" id="runPresets">
+      <button type="button" class="bv-chip is-active" data-p="saas">Early SaaS &middot; &#8377;1Cr cash</button>
+      <button type="button" class="bv-chip" data-p="d2c">D2C Brand &middot; &#8377;60L cash</button>
+      <button type="button" class="bv-chip" data-p="ai">AI Startup &middot; &#8377;2Cr cash</button>
+    </div>
+    <div class="bv-studio">
+      <section class="bv-card bv-stack">
+        <div class="bv-card-h"><h2>Cash &amp; burn inputs</h2><span class="bv-kicker">Step 1</span></div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="rCash">Cash in bank (&#8377;)</label><input id="rCash" class="bv-input" type="number" min="0" step="100000" value="10000000"></div>
+          <div class="bv-field"><label for="rBurn">Monthly gross burn (&#8377;)</label><input id="rBurn" class="bv-input" type="number" min="10000" step="25000" value="1200000"><small>Salaries + rent + cloud + marketing</small></div>
+        </div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="rBurnG">Burn growth per month (%)</label><input id="rBurnG" class="bv-input" type="number" min="0" max="30" step="0.5" value="2"></div>
+          <div class="bv-field"><label for="rRev">Current monthly revenue (&#8377;)</label><input id="rRev" class="bv-input" type="number" min="0" step="10000" value="200000"></div>
+        </div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="rRevG">Revenue growth per month (%)</label><input id="rRevG" class="bv-input" type="number" min="0" max="50" step="1" value="8"></div>
+          <div class="bv-field"><label for="rMonths">Months to project</label><input id="rMonths" class="bv-input" type="number" min="6" max="48" value="24"></div>
+        </div>
+        <div class="bv-note">Bengaluru startup costs vary sharply by hub — Indiranagar/Koramangala office rents and engineering payroll differ from Whitefield or Electronic City. Model conservative and optimistic hiring plans separately.</div>
+      </section>
+      <div class="bv-stack">
+        <section class="bv-panel">
+          <div class="bv-card-h" style="border-color:var(--slate-line)"><h2>Runway outlook</h2><span class="bv-kicker" id="rTag">Healthy</span></div>
+          <div class="bv-stats">
+            <div class="bv-stat"><div class="bv-stat-label">Cash runway</div><div class="bv-stat-value" id="rMonthsOut">0 mo</div></div>
+            <div class="bv-stat"><div class="bv-stat-label">Cash-out month</div><div class="bv-stat-value" id="rZero">—</div></div>
+            <div class="bv-stat"><div class="bv-stat-label">Break-even</div><div class="bv-stat-value" id="rBe">—</div></div>
+          </div>
+          <div id="rChart"></div>
+          <div class="bv-note" id="rAdvice"></div>
+        </section>
+        <section class="bv-card"><div class="bv-card-h"><h2>Monthly projections</h2></div><div class="bv-table-wrap"><table class="bv-table"><thead><tr><th>Month</th><th>Revenue</th><th>Burn</th><th>Net cash flow</th><th>Cash left</th></tr></thead><tbody id="rTable"></tbody></table></div></section>
+      </div>
+    </div>
+    
+  </div>
+</div>

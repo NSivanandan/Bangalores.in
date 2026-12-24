@@ -1,0 +1,403 @@
+<!--
+title: The Branded Bill Generator — Bangalore Vibe
+description: Create, customize, and export professional PDF invoices instantly in your browser with real-time preview, custom font &amp; background colors, currencies, and.
+kind: tool
+group: bills-tax
+category: tools
+featured: false
+vendor: html2canvas jspdf
+-->
+<!-- ==========================================================================
+     BANGALORE VIBE — THE BRANDED BILL GENERATOR (SHAYNLY CUSTOM COLOR EDITION)
+     Specification: Bangalore Vibe Light Precision Design System (design.md)
+     Integration: Standalone embed (Global site header/footer omitted)
+     Export: html2canvas + jsPDF client-side download with zero white gap
+     ========================================================================== -->
+
+<!-- Non-blocking Google Fonts Preload -->
+<noscript>
+</noscript>
+
+<!-- Client-Side Export Engines: html2canvas & jsPDF -->
+
+
+
+
+
+<!-- Standalone Container Root -->
+<div class="bv-bill-scope" id="branded-bill-root">
+  <div class="bv-bill-wrapper">
+
+    <!-- Hero Cluster -->
+    <header class="bv-hero-cluster">
+      <div class="bv-badge">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"></path></svg>
+        <span>Privacy-First Invoicing Engine • Zero Server Storage</span>
+      </div>
+      <h1>The Branded Bill Generator</h1>
+      <p>Create, customize, and export professional PDF invoices instantly in your browser with real-time preview, custom font &amp; background colors, currencies, and zero fees.</p>
+    </header>
+
+    <!-- Generating Notification -->
+    <div id="pdfLoading">⏳ Generating PDF… Please wait</div>
+
+    <!-- MAIN TWO-COLUMN STUDIO GENERATOR -->
+    <div class="bill-generator">
+
+      <!-- LEFT: Configuration Section -->
+      <section class="config-section">
+        
+        <h2>🎨 Brand Configuration</h2>
+
+        <div class="form-group">
+          <label for="companyName">Company Name</label>
+          <input type="text" id="companyName" placeholder="Enter company name" value="Shaynly">
+        </div>
+
+        <div class="form-group">
+          <label for="logoUpload">Upload Logo (300x100px PNG / JPG)</label>
+          <input type="file" id="logoUpload" accept="image/*">
+        </div>
+
+        <!-- 3-Color Customizer: Accent, Font Color & Background Color -->
+        <div class="color-control-grid">
+          <div class="color-picker-card">
+            <label for="brandColor">Brand Accent</label>
+            <div class="brand-color-wrap">
+              <input type="color" id="brandColor" class="bv-color-input" value="#0A7E68">
+              <span class="brand-color-preview" id="colorPreview">#0A7E68</span>
+            </div>
+          </div>
+
+          <div class="color-picker-card">
+            <label for="fontColor">Font Color</label>
+            <div class="brand-color-wrap">
+              <input type="color" id="fontColor" class="bv-color-input" value="#1E293B">
+              <span class="brand-color-preview" id="fontColorPreview">#1E293B</span>
+            </div>
+          </div>
+
+          <div class="color-picker-card">
+            <label for="bgColor">Background Color</label>
+            <div class="brand-color-wrap">
+              <input type="color" id="bgColor" class="bv-color-input" value="#FFFFFF">
+              <span class="brand-color-preview" id="bgColorPreview">#FFFFFF</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="currency">Currency</label>
+          <select id="currency">
+            <option value="₹" data-decimals="2" selected="">INR (₹)</option>
+            <option value="$" data-decimals="2">USD ($)</option>
+            <option value="€" data-decimals="2">EUR (€)</option>
+            <option value="£" data-decimals="2">GBP (£)</option>
+            <option value="¥" data-decimals="0">JPY (¥)</option>
+            <option value="A$" data-decimals="2">AUD (A$)</option>
+            <option value="C$" data-decimals="2">CAD (C$)</option>
+          </select>
+        </div>
+
+        <h2 style="margin-top: 1rem;">📄 Invoice Details</h2>
+
+        <div class="form-group">
+          <label>Client Information</label>
+          <input type="text" id="clientName" placeholder="Client name" value="Zepto Quick Commerce">
+          <input type="email" id="clientEmail" placeholder="Client email" style="margin-top: 8px;" value="accounts@zepto.in">
+        </div>
+
+        <div class="form-group">
+          <label>Invoice Items</label>
+          <div id="itemsContainer">
+            <div class="invoice-item">
+              <input type="text" placeholder="Description" class="item-desc" value="AI Brand Search Optimization (GEO Sprint)">
+              <input type="number" placeholder="Qty" class="item-qty" min="0" value="1">
+              <input type="number" placeholder="Price" class="item-price" min="0" step="0.01" value="75000">
+              <button type="button" class="btn-remove-item" onclick="removeItem(this)" title="Remove">×</button>
+            </div>
+            <div class="invoice-item">
+              <input type="text" placeholder="Description" class="item-desc" value="Full-Funnel Organic Pipeline Architecture">
+              <input type="number" placeholder="Qty" class="item-qty" min="0" value="1">
+              <input type="number" placeholder="Price" class="item-price" min="0" step="0.01" value="35000">
+              <button type="button" class="btn-remove-item" onclick="removeItem(this)" title="Remove">×</button>
+            </div>
+          </div>
+          <button type="button" id="addItemBtn" onclick="addNewItem()">+ Add Item</button>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+          <div class="form-group">
+            <label for="taxRate">Tax Rate (%)</label>
+            <input type="number" id="taxRate" value="18" min="0">
+          </div>
+          <div class="form-group">
+            <label for="discount">Discount (%)</label>
+            <input type="number" id="discount" value="0" min="0">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="dueDate">Due Date</label>
+          <input type="date" id="dueDate">
+        </div>
+
+        <div class="form-group">
+          <label for="notes">Notes &amp; Payment Terms</label>
+          <textarea id="notes" rows="3" placeholder="Add payment terms or special notes...">Bank Transfer: Shaynly • HDFC Bank • A/C: 01234567890 • IFSC: HDFC0000000 • Email: sivanandan@shaynly.com • Due in 15 days</textarea>
+        </div>
+
+      </section>
+
+      <!-- RIGHT: Live Real-Time Preview Section -->
+      <section class="preview-section">
+        
+        <div class="preview-header-bar">
+          <h2>📋 Invoice Preview</h2>
+          <button type="button" class="btn-preview-toggle" onclick="togglePreviewMode()">🌓 Dark/Light Mode</button>
+        </div>
+
+        <!-- The Exact Preview Element Captured and Downloaded -->
+        <div class="invoice-preview" id="invoicePreview">
+          
+          <div class="invoice-header" id="invoiceHeaderElement">
+            <div>
+              <p id="previewCompanyName">Shaynly</p>
+              <p style="opacity: 0.8; font-size: 0.85rem; margin-top: 4px;">Invoice #<span id="invoiceNumber">001</span></p>
+            </div>
+            <img id="logoPreview" alt="Company Logo" style="display: none;" loading="lazy">
+          </div>
+
+          <div class="client-info">
+            <p><strong>Bill To:</strong> <span id="previewClientName">Zepto Quick Commerce</span></p>
+            <p id="clientEmailRow" style="font-size: 0.85rem; opacity: 0.85;">Client Email: <span id="previewClientEmail">accounts@zepto.in</span></p>
+            <p style="margin-top: 6px;"><strong>Due Date:</strong> <span id="previewDueDate">DD/MM/YYYY</span></p>
+          </div>
+
+          <div class="invoice-items" id="previewItems">
+            <div class="invoice-item-row" id="previewItemHeader" style="font-weight: 700; border-bottom: 2px solid var(--accent);">
+              <span>Description</span>
+              <span>Amount</span>
+            </div>
+            <!-- Dynamic item rows populated via JavaScript -->
+          </div>
+
+          <div class="total-section" id="previewTotalSection">
+            <div>
+              <span>Subtotal:</span>
+              <span id="subtotal" class="u-mono">₹1,10,000.00</span>
+            </div>
+            <div>
+              <span>Tax (<span id="taxPercentage">18</span>%):</span>
+              <span id="taxAmount" class="u-mono">₹19,800.00</span>
+            </div>
+            <div>
+              <span>Discount (<span id="discountPercentage">0</span>%):</span>
+              <span id="discountAmount" class="u-mono">₹0.00</span>
+            </div>
+            <div style="margin-top: 14px; font-size: 1.2em; font-weight: 800;">
+              <span>Total:</span>
+              <span id="previewTotal" class="u-mono">₹1,29,800.00</span>
+            </div>
+          </div>
+
+          <div id="previewNotes">Bank Transfer: Shaynly • HDFC Bank • A/C: 01234567890 • IFSC: HDFC0000000 • Email: sivanandan@shaynly.com • Due in 15 days</div>
+
+        </div>
+
+        <button type="button" class="download-btn" onclick="generatePDF()">
+          <span>💾 Download Invoice</span>
+        </button>
+
+      </section>
+
+    </div>
+
+    <!-- ======================================================================
+         BELOW-THE-FOLD SECTIONS (Exact Original Content & Guide Re-Engineered)
+         ====================================================================== -->
+    <main class="main-container">
+
+      <header class="article-header">
+        <h1>The Ultimate Guide to the Branded Bill Generator</h1>
+        <p class="subtitle">Tired of clunky spreadsheets and unprofessional invoices? Discover a free, powerful tool designed to help you create stunning, branded PDF invoices in seconds, so you can get back to business and get paid faster.</p>
+      </header>
+
+      <section class="bv-rich-section" id="why-it-matters">
+        <h2>🚀 Why a Great Invoice is Your Secret Weapon</h2>
+        <p>Invoicing is the final handshake of a business transaction. It's more than just a request for money—it's a reflection of your brand's professionalism and attention to detail. A poorly designed invoice can create confusion and delay payments, while a great one builds trust and reinforces your value.</p>
+        
+        <div class="benefits-grid">
+          <div class="benefit-card">
+            <h3>⚡ Boost Efficiency</h3>
+            <p>Stop wasting hours on manual calculations and formatting. A dedicated generator automates everything, letting you create and send a perfect invoice in under 60 seconds.</p>
+          </div>
+          <div class="benefit-card">
+            <h3>👔 Enhance Professionalism</h3>
+            <p>Impress your clients with a clean, branded, and error-free bill. This small detail elevates your brand and shows you take every part of your business seriously.</p>
+          </div>
+          <div class="benefit-card">
+            <h3>💰 Accelerate Payments</h3>
+            <p>Clear, professional invoices are easy for clients to understand and process. By providing all necessary information in an organized way, you remove friction and ensure timely settlements.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="bv-rich-section" id="core-features">
+        <h2>⚙️ How the Branded Bill Generator Works</h2>
+        <p>This tool is built on a foundation of simplicity and power. Its core features give you maximum control with minimum effort, all through an intuitive, real-time interface.</p>
+
+        <div style="display: flex; flex-direction: column; gap: 1rem;">
+          <div class="benefit-card">
+            <h3>Real-Time Preview Canvas</h3>
+            <p>The centerpiece of the generator is its live preview. As you type in your company name, add services, or change your brand color, the invoice on your screen updates instantly. This "what you see is what you get" experience ensures there are no surprises.</p>
+          </div>
+          <div class="benefit-card">
+            <h3>Dynamic Calculation Engine</h3>
+            <p>Say goodbye to calculator errors. The tool automatically computes totals for line items, applies your specified tax and discount rates, and calculates the final amount due with mathematical precision.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="bv-rich-section" id="how-to-guide">
+        <h2>👟 Create Your Invoice in 3 Simple Steps</h2>
+        <p>We designed the workflow to be fast, clear, and friction-free. Here's how you go from zero to a downloadable PDF in seconds:</p>
+
+        <div class="guide-container">
+          <div class="guide-step">
+            <div class="step-number">1</div>
+            <div>
+              <h3>Enter Your Details</h3>
+              <p>Fill in your company and client information. This forms the foundational header for your invoice.</p>
+            </div>
+          </div>
+          <div class="guide-step">
+            <div class="step-number">2</div>
+            <div>
+              <h3>Customize &amp; Add Items</h3>
+              <p>Upload your logo, pick an accent color, and add your services or products. Set your currency, tax, and discount.</p>
+            </div>
+          </div>
+          <div class="guide-step">
+            <div class="step-number">3</div>
+            <div>
+              <h3>Download Your PDF</h3>
+              <p>Review the live preview to confirm everything is accurate. Click "Download Invoice" for an instant, vector-crisp PDF.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="bv-rich-section" id="who-is-it-for">
+        <h2>👥 Designed for Modern Professionals</h2>
+        <p>Built specifically to solve invoicing friction faced by independent professionals, tech consultants, and growing agencies.</p>
+
+        <div class="audience-grid">
+          <div class="audience-card">
+            <h3>🎨 Freelancers &amp; Creatives</h3>
+            <p>Whether you're a designer, writer, developer, or consultant, project a polished, professional image that matches the quality of your work.</p>
+          </div>
+          <div class="audience-card">
+            <h3>🏢 Small Business Owners &amp; Agencies</h3>
+            <p>Equip your business with a simple, powerful, and free invoicing solution that saves administrative hours without expensive subscription software.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="bv-rich-section" id="privacy">
+        <div class="privacy-highlight">
+          <div>
+            <h3 style="font-size:1.1rem; color:var(--ink); margin-bottom:0.35rem;">🛡️ Your Privacy is Paramount</h3>
+            <p style="font-size:0.9rem; color:var(--ink-2); line-height:1.6;">The Branded Bill Generator operates with a strict <strong>privacy-first, client-side design</strong>. All data you enter is processed directly inside your web browser. <strong>No information is ever sent to, or stored on, any remote server.</strong> Your financial figures and client data remain 100% private and confidential.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10 Comprehensive Structured FAQs -->
+      <section class="bv-rich-section" id="faq">
+        <h2>❓ Frequently Asked Questions</h2>
+        
+        <div class="faq-container">
+
+          <details class="bv-faq-card" open="">
+            <summary class="bv-faq-summary">Is this invoice generator truly free?</summary>
+            <div class="bv-faq-content">
+              Yes, absolutely. All features, including unlimited PDF downloads and brand customization, are completely free to use. There are no hidden fees, subscriptions, or watermarks.
+            </div>
+          </details>
+
+          <details class="bv-faq-card">
+            <summary class="bv-faq-summary">Will the tool save my invoices for later?</summary>
+            <div class="bv-faq-content">
+              For your security and privacy, the tool does not save any data on our servers. Once you close your browser tab, the session clears. You must download your completed invoice as a PDF to preserve your record.
+            </div>
+          </details>
+
+          <details class="bv-faq-card">
+            <summary class="bv-faq-summary">Can I upload my own company logo?</summary>
+            <div class="bv-faq-content">
+              Yes! You can easily upload your company logo via the file selector. For optimal presentation, we recommend using a high-resolution PNG or JPG file with a transparent background.
+            </div>
+          </details>
+
+          <details class="bv-faq-card">
+            <summary class="bv-faq-summary">Does it work on mobile devices and tablets?</summary>
+            <div class="bv-faq-content">
+              The Branded Bill Generator is fully responsive and designed with a mobile-first approach. You can create, customize, and export professional invoices directly from your smartphone or tablet on the go.
+            </div>
+          </details>
+
+          <details class="bv-faq-card">
+            <summary class="bv-faq-summary">How does the PDF download function work without white gaps?</summary>
+            <div class="bv-faq-content">
+              Clicking "Download Invoice" uses html2canvas to capture the exact bounding dimensions of the live preview canvas. The PDF generator pre-fills the document with your chosen background color and scales the height to match the content precisely, preventing any unpainted white bands.
+            </div>
+          </details>
+
+          <details class="bv-faq-card">
+            <summary class="bv-faq-summary">Can I change the currency to Indian Rupees (₹) or US Dollars ($)?</summary>
+            <div class="bv-faq-content">
+              Yes. Use the Currency dropdown to select INR (₹), USD ($), EUR (€), GBP (£), JPY (¥), AUD (A$), or CAD (C$). The live preview and calculations update instantaneously.
+            </div>
+          </details>
+
+          <details class="bv-faq-card">
+            <summary class="bv-faq-summary">How do I customize the font color and canvas background color?</summary>
+            <div class="bv-faq-content">
+              Use the Brand Configuration section to pick your Brand Accent, Font Color, and Background Color. The live canvas updates instantly to mirror your brand palette.
+            </div>
+          </details>
+
+          <details class="bv-faq-card">
+            <summary class="bv-faq-summary">What does the Dark/Light Mode toggle in the preview do?</summary>
+            <div class="bv-faq-content">
+              The Dark/Light Mode button instantly switches between a deep dark slate theme (#0E1726 background with light font) and a clean paper white theme (#FFFFFF background with dark font).
+            </div>
+          </details>
+
+          <details class="bv-faq-card">
+            <summary class="bv-faq-summary">Can I add custom payment terms and bank details?</summary>
+            <div class="bv-faq-content">
+              Yes. The Notes field at the bottom of the form lets you add bank account numbers, IFSC codes, UPI IDs, wire transfer instructions, or custom milestone terms.
+            </div>
+          </details>
+
+          <details class="bv-faq-card">
+            <summary class="bv-faq-summary">Does this invoice support tax and discount percentages?</summary>
+            <div class="bv-faq-content">
+              Yes. You can enter any customized tax percentage (such as 18% GST or 10% standard VAT) and any discount percentage. The calculation engine will compute line subtotals and display each component itemized on the final invoice.
+            </div>
+          </details>
+
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+</div>
+
+<!-- Structured Schema for 2027 Search Crawlers -->
+
+
+<!-- Vanilla Controller (With html2canvas Zero-White-Gap Fit Engine) -->

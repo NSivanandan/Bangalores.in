@@ -1,0 +1,160 @@
+@layer components {
+.gp-icon {display:inline-flex;align-self:center}
+.gp-icon svg {height:1em;width:1em;top:.125em;position:relative;fill:currentColor}
+.container.grid-container {width:auto}
+@media (max-width:768px) {
+#main {margin-left:0;margin-right:0}
+}
+/* ========== Image Styles ========== */
+.entry-content img,
+.page-header-image-single .attachment-full,
+.featured-image img,
+.archive .post img,
+.grid-item img,
+.post-thumbnail {
+  border-radius: 25px;
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition-blr);
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  background: linear-gradient(145deg, 
+    rgba(255, 255, 255, 0.2) 0%, 
+    rgba(255, 255, 255, 0.1) 100%);
+  box-shadow: 0 15px 35px rgba(58, 90, 64, 0.15),
+              8px 8px 15px rgba(0, 0, 0, 0.05);
+  backdrop-filter: blur(8px);
+  margin: 2rem 0;
+  z-index: 1;
+}
+/* Archive Image Specifics */
+.archive .post img,
+.grid-item img,
+.post-thumbnail {
+  border-radius: 30px;
+  backdrop-filter: blur(46px);
+}
+/* Image Hover Effects */
+.entry-content img:hover,
+.page-header-image-single .attachment-full:hover,
+.featured-image img:hover,
+.archive .post img:hover,
+.grid-item img:hover,
+.post-thumbnail:hover {
+  transform: scale(1.02) rotate(-0.5deg);
+  box-shadow: 0 25px 45px rgba(58, 90, 64, 0.25),
+              12px 12px 25px rgba(0, 0, 0, 0.1);
+}
+.container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: #fff;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+            overflow: hidden;
+        }
+.intro {
+            color: #555;
+            font-size: 1.1rem;
+        }
+.input-section {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+.form-group {
+            margin-bottom: 20px;
+        }
+.result-section {
+            display: none;
+            margin-top: 30px;
+            animation: fadeIn 0.5s ease-in;
+        }
+.result-header {
+            font-size: 1.4rem;
+            color: #333;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+.number-card {
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 5px solid #6c5ce7;
+        }
+.number-title {
+            font-size: 1.2rem;
+            color: #6c5ce7;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+.number-value {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: #6c5ce7;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: bold;
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+.number-meaning {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+.letter-breakdown {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-size: 0.9rem;
+        }
+.letter-breakdown span {
+            display: inline-block;
+            margin-right: 10px;
+            margin-bottom: 5px;
+        }
+.info-section {
+            margin-top: 40px;
+            padding: 25px;
+            border-radius: 10px;
+            background-color: #f0f3ff;
+            border-left: 5px solid #6c5ce7;
+        }
+.name-chart {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+.name-chart th, .name-chart td {
+            border: 1px solid #ddd;
+            padding: 8px 12px;
+            text-align: center;
+        }
+.name-chart th {
+            background-color: #6c5ce7;
+            color: white;
+        }
+.name-chart tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+.disclaimer {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #95a5a6;
+            font-style: italic;
+        }
+@media (max-width: 768px) {
+.container {
+                padding: 20px;
+            }
+}
+}

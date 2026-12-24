@@ -1,0 +1,61 @@
+@layer components {
+.gp-icon {display:inline-flex;align-self:center}
+.gp-icon svg {height:1em;width:1em;top:.125em;position:relative;fill:currentColor}
+@media (max-width:768px) {
+#main {margin-left:0;margin-right:0}
+}
+/* ========== Image Styles ========== */
+.entry-content img,
+.page-header-image-single .attachment-full,
+.featured-image img,
+.archive .post img,
+.grid-item img,
+.post-thumbnail {
+  border-radius: 25px;
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition-blr);
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  background: linear-gradient(145deg, 
+    rgba(255, 255, 255, 0.2) 0%, 
+    rgba(255, 255, 255, 0.1) 100%);
+  box-shadow: 0 15px 35px rgba(58, 90, 64, 0.15),
+              8px 8px 15px rgba(0, 0, 0, 0.05);
+  backdrop-filter: blur(8px);
+  margin: 2rem 0;
+  z-index: 1;
+}
+/* Archive Image Specifics */
+.archive .post img,
+.grid-item img,
+.post-thumbnail {
+  border-radius: 30px;
+  backdrop-filter: blur(46px);
+}
+/* Image Hover Effects */
+.entry-content img:hover,
+.page-header-image-single .attachment-full:hover,
+.featured-image img:hover,
+.archive .post img:hover,
+.grid-item img:hover,
+.post-thumbnail:hover {
+  transform: scale(1.02) rotate(-0.5deg);
+  box-shadow: 0 25px 45px rgba(58, 90, 64, 0.25),
+              12px 12px 25px rgba(0, 0, 0, 0.1);
+}
+.calculator {
+    background-color: #ffffff;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  }
+#result {
+    margin-top: 20px;
+    font-weight: bold;
+  }
+.chart-container {
+    width: 100%;
+    height: 400px;
+    margin-top: 20px;
+  }
+}

@@ -1,0 +1,6 @@
+@layer components {
+#content div.sharedaddy,#main div.sharedaddy,div.sharedaddy {clear:both}
+@media (max-width:768px) {
+#main {margin-left:0;margin-right:0}
+}
+}

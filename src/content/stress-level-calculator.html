@@ -1,0 +1,53 @@
+<!--
+title: Stress Level Calculator for Bengaluru
+description: Reflect on work pressure, finances, sleep and Bengaluru commute time to get a simple stress index and practical, local ways to reset.
+kind: tool
+category: tools
+group: wellness
+featured: false
+-->
+<!-- ==========================================================================
+     BANGALORE VIBE — Stress Level Calculator for Bengaluru
+     Specification: Bangalore Vibe Light Precision Design System (design.md)
+     Integration: Standalone WordPress Custom HTML embed (global header/footer omitted)
+     ========================================================================== -->
+<!-- Non-blocking Google Fonts Preload -->
+
+
+
+
+
+
+<div class="bv-tool-scope" id="bv-stress-level-calculator">
+  <div class="bv-wrap">
+    <header class="bv-hero">
+      <div class="bv-badge">&#129504; Bengaluru Work-Life Wellness &middot; Privacy-First</div>
+      <h1>Stress Level Calculator for Bengaluru</h1>
+      <p>Reflect on work pressure, finances, sleep and Bengaluru commute time to get a simple stress index and practical, local ways to reset.</p>
+    </header>
+    <div class="bv-studio">
+      <section class="bv-card bv-stack">
+        <div class="bv-card-h"><h2>Rate your recent two weeks</h2><span class="bv-kicker">0 = none &middot; 10 = intense</span></div>
+        <div id="stSliders" class="bv-stack"></div>
+        <div class="bv-grid-2" style="margin-top:.5rem">
+          <div class="bv-field"><label for="stSleep">Average sleep / night (hours)</label><input id="stSleep" class="bv-input" type="number" min="3" max="10" step="0.5" value="6.5"></div>
+          <div class="bv-field"><label for="stCommute">Daily Bengaluru commute (minutes)</label><input id="stCommute" class="bv-input" type="number" min="0" max="240" step="10" value="75"></div>
+        </div>
+        <div class="bv-note bv-warn">Educational self-reflection only, not a clinical diagnosis. If stress is affecting your health or sleep persistently, speak with a qualified doctor or counsellor.</div>
+      </section>
+      <div class="bv-stack">
+        <section class="bv-panel">
+          <div class="bv-card-h" style="border-color:var(--slate-line)"><h2>Stress snapshot</h2><span class="bv-kicker" id="stTag">—</span></div>
+          <div class="bv-stats">
+            <div class="bv-stat"><div class="bv-stat-label">Stress index</div><div class="bv-stat-value" id="stScore">0 / 100</div></div>
+            <div class="bv-stat"><div class="bv-stat-label">Biggest driver</div><div class="bv-stat-value" id="stTop" style="font-size:1rem">—</div></div>
+          </div>
+          <div id="stChart"></div>
+          <div class="bv-note" id="stTips"></div>
+        </section>
+        <section class="bv-card"><div class="bv-card-h"><h2>Bengaluru de-stress ideas</h2></div><ul class="bv-list"><li><span class="bv-dot"></span><span>Try a morning walk at Cubbon Park or Lalbagh before ORR traffic builds.</span></li><li><span class="bv-dot"></span><span>Check <a href="/guides/">Bengaluru transit guides</a> to skip peak-hour signal jams.</span></li><li><span class="bv-dot"></span><span>Protect a screen-free wind-down hour — especially during monsoon gloom.</span></li></ul></section>
+      </div>
+    </div>
+    
+  </div>
+</div>

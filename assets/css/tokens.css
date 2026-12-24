@@ -1,0 +1,108 @@
+/* ==========================================================================
+       BANGALORE VIBE — LIGHT PRECISION (Ultra-Fast · Flicker-Free · SEO Ready)
+       @layer reset, tokens, base, layout, components, utilities
+       ========================================================================== */
+
+    @layer reset, tokens, base, layout, components, utilities;
+
+    @layer reset, tokens, base, layout, components, utilities;
+
+@layer tokens {
+      :root {
+        /* Surfaces */
+        --bg-canvas: #F4F6FA;
+        --bg-surface: #FFFFFF;
+        --bg-surface-2: #F7F9FC;
+        --bg-stage: #EDF1F6;
+        --bg-track: rgba(15, 23, 42, 0.055);
+
+        /* Focal Dark Slate (Hero Card & Receipt Ledger) */
+        --slate: #0E1726;
+        --slate-2: #162236;
+        --slate-line: rgba(255, 255, 255, 0.11);
+        --slate-ink: #F8FAFC;
+        --slate-muted: #A6B4C8;
+
+        /* Ink (WCAG AA+) */
+        --ink: #0B1220;
+        --ink-2: #334155;
+        --muted: #4E5F75;
+
+        /* Brand Accents */
+        --accent: #0A7E68;
+        --accent-h: #066150;
+        --accent-s: rgba(10, 126, 104, 0.09);
+        --accent-b: rgba(10, 126, 104, 0.22);
+
+        --copper: #C84B1A;
+        --copper-s: rgba(200, 75, 26, 0.09);
+        --copper-b: rgba(200, 75, 26, 0.20);
+
+        --sky: #0369A1;
+        --sky-s: rgba(3, 105, 161, 0.085);
+        --sky-b: rgba(3, 105, 161, 0.20);
+
+        /* Borders & Status */
+        --line: rgba(15, 23, 42, 0.08);
+        --line-s: rgba(15, 23, 42, 0.14);
+        --scrim: rgba(11, 18, 32, 0.42);
+        --ok-bg: rgba(16, 185, 129, 0.12);
+        --ok-line: rgba(16, 185, 129, 0.34);
+        --ok-ink: #047857;
+        --ok-dark: #34D399;
+        --err-bg: rgba(220, 38, 38, 0.07);
+        --err-line: rgba(220, 38, 38, 0.26);
+        --err-ink: #B91C1C;
+
+        /* Static Multi-Layer Shadows */
+        --sh-xs: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 10px -4px rgba(15, 23, 42, 0.05);
+        --sh-card: 0 1px 2px rgba(15, 23, 42, 0.03), 0 10px 26px -10px rgba(15, 23, 42, 0.075), 0 24px 48px -24px rgba(15, 23, 42, 0.06);
+        --sh-lift: 0 6px 14px -4px rgba(15, 23, 42, 0.07), 0 20px 44px -14px rgba(15, 23, 42, 0.12);
+        --sh-dock: 0 12px 34px -8px rgba(15, 23, 42, 0.14), 0 3px 10px -2px rgba(15, 23, 42, 0.06);
+        --sh-slate: 0 26px 60px -18px rgba(11, 18, 32, 0.34), 0 8px 20px -6px rgba(11, 18, 32, 0.18);
+
+        /* Isometric 4-Tone Palette */
+        --iso-top: #FFFFFF;
+        --iso-left: #E2E8F0;
+        --iso-right: #CBD5E1;
+        --iso-stroke: rgba(15, 23, 42, 0.22);
+        --iso-shadow: rgba(15, 23, 42, 0.11);
+        --iso-e1: #2DD4BF;
+        --iso-e2: #0D9488;
+        --iso-e3: #0B554E;
+        --iso-c1: #FB923C;
+        --iso-c2: #EA580C;
+        --iso-c3: #9A3412;
+        --iso-s1: #334155;
+        --iso-s2: #1E293B;
+        --iso-s3: #0F172A;
+        --iso-glass: rgba(255, 255, 255, 0.56);
+        --iso-gside: rgba(13, 148, 136, 0.13);
+
+        /* Type */
+        --f-display: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        --f-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        --f-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+        /* Fluid Scale */
+        --fs-micro: 0.72rem;
+        --fs-xs: 0.8125rem;
+        --fs-sm: 0.9rem;
+        --fs-base: 1rem;
+        --fs-lg: 1.125rem;
+        --fs-xl: 1.3rem;
+        --fs-2xl: clamp(1.45rem, 2.6vw, 2rem);
+        --fs-3xl: clamp(1.95rem, 4.2vw, 3rem);
+        --fs-hero: clamp(2.3rem, 5.5vw, 4.25rem);
+
+        /* Geometry & Motion */
+        --r-lg: 24px;
+        --r-md: 20px;
+        --r-sm: 14px;
+        --r-xs: 10px;
+        --r-pill: 999px;
+        --max-w: 1220px;
+        --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+    }
+

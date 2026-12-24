@@ -1,0 +1,617 @@
+<!--
+title: Bengaluru Electricity Bill Calculator — Bangalore Vibe
+description: Calculate your accurate BESCOM LT-2(a) bill, track your 200-unit Gruha Jyoti free entitlement buffer, and audit appliance energy usage across Bengaluru.
+kind: tool
+group: bills-tax
+category: tools
+featured: true
+-->
+<!-- ==========================================================================
+     BANGALORE VIBE — BESCOM ELECTRICITY BILL & SUBSIDY ENGINE (2027 PRECISION)
+     Specification: Bangalore Vibe Light Precision Design System (design.md)
+     Integration: Standalone embed (Global site header/footer omitted)
+     Strict Architecture: 100% Static Document Flow (Zero Sticky) • Pure SVG Charts
+     ========================================================================== -->
+
+<!-- Non-blocking Google Fonts Preload -->
+<noscript>
+</noscript>
+
+
+
+<!-- Standalone Container Root -->
+<div class="bv-elec-scope" id="bangalore-electricity-engine">
+  <div class="bv-elec-wrapper">
+
+    <!-- Hero Cluster -->
+    <header class="bv-hero-cluster">
+      <div class="bv-badge">
+        <svg viewBox="0 0 24 24"><path d="M7 2v11h3v9l7-12h-4l4-8z"></path></svg>
+        <span>BESCOM Bangalore Tariff Engine • 2027 KERC Tariff Order</span>
+      </div>
+      <h1>Bengaluru Electricity Bill Calculator</h1>
+      <p>Calculate your accurate BESCOM LT-2(a) bill, track your 200-unit Gruha Jyoti free entitlement buffer, and audit appliance energy usage across Bengaluru.</p>
+    </header>
+
+    <!-- Segmented Mode Controller -->
+    <nav class="bv-segmented-tabs" role="tablist" aria-label="Mode selector">
+      <button type="button" class="bv-tab-btn is-active" id="tabBill" role="tab" aria-selected="true">
+        <span>⚡ Quick Bill &amp; Subsidy</span>
+      </button>
+      <button type="button" class="bv-tab-btn" id="tabAppliance" role="tab" aria-selected="false">
+        <span>🔌 Appliance Audit</span>
+      </button>
+      <button type="button" class="bv-tab-btn" id="tabSplit" role="tab" aria-selected="false">
+        <span>👥 Roommate Splitter</span>
+      </button>
+    </nav>
+
+    <!-- Quick Household Profile Strip -->
+    <section class="bv-quick-strip" aria-label="Household presets">
+      <div class="bv-strip-head">
+        <span>1. Choose Household Benchmark Profile:</span>
+        <span id="activePresetTag" style="color:var(--accent); font-family:var(--f-mono);">1BHK / BACHELOR (135 UNITS)</span>
+      </div>
+      <div class="bv-demo-grid" id="presetGrid">
+        <button type="button" class="bv-demo-card is-active" data-units="135" data-avg="120" data-load="2" data-tag="1BHK / BACHELOR (135 UNITS)">
+          <span class="bv-demo-title">👤 1BHK / Bachelor</span>
+          <span class="bv-demo-desc">135 Units/mo • 2 kW Load (100% Free Bill)</span>
+        </button>
+        <button type="button" class="bv-demo-card" data-units="185" data-avg="170" data-load="3" data-tag="2BHK / COUPLE (185 UNITS)">
+          <span class="bv-demo-title">👥 2BHK / Tech Couple</span>
+          <span class="bv-demo-desc">185 Units/mo • 3 kW Load (1 Inverter AC)</span>
+        </button>
+        <button type="button" class="bv-demo-card" data-units="245" data-avg="210" data-load="4" data-tag="3BHK / FAMILY (245 UNITS)">
+          <span class="bv-demo-title">🏡 3BHK / Family Home</span>
+          <span class="bv-demo-desc">245 Units/mo • 4 kW Load (Exceeds 200U Cap)</span>
+        </button>
+        <button type="button" class="bv-demo-card" data-units="480" data-avg="420" data-load="6" data-tag="VILLA / EV OWNER (480 UNITS)">
+          <span class="bv-demo-title">⚡ Villa / EV Owner</span>
+          <span class="bv-demo-desc">480 Units/mo • 6 kW Load (Three Phase)</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Studio Grid Split: Left Workspace vs Right Dark Slate Ledger -->
+    <div class="bv-studio-layout">
+
+      <!-- LEFT: Workspace Controls -->
+      <div class="bv-workspace">
+        <div id="billModeContainer" class="bv-mode-view">
+
+        <!-- Tariff & Area Selectors -->
+        <div class="bv-dual-selects">
+          <div class="bv-field-group">
+            <label for="tariffCategorySelect">Consumer Connection Category</label>
+            <select class="bv-select" id="tariffCategorySelect">
+              <option value="domestic-urban" selected="">LT-2(a) Domestic Urban (BBMP &amp; Tech Parks)</option>
+              <option value="domestic-rural">LT-2(a) Domestic Rural (Gram Panchayat)</option>
+              <option value="commercial">LT-3 Commercial (Offices, Retail, Startups)</option>
+              <option value="industrial">LT-5 Industrial (Workshops &amp; Tech Units)</option>
+            </select>
+          </div>
+
+          <div class="bv-field-group">
+            <label for="meterPhaseSelect">Sanctioned Load &amp; Phase</label>
+            <select class="bv-select" id="meterPhaseSelect">
+              <option value="single-2" selected="">Single Phase — 2 kW (1BHK / 2BHK Standard)</option>
+              <option value="single-3">Single Phase — 3 kW (2BHK / 3BHK Standard)</option>
+              <option value="single-4">Single Phase — 4 kW (High Appliance Load)</option>
+              <option value="three-6">Three Phase — 6 kW (Villas &amp; Heavy AC)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Monthly Units Consumption Stepper & Slider -->
+        <div class="bv-slider-box">
+          <div class="bv-slider-head">
+            <div>
+              <strong style="font-size:0.875rem; color:var(--ink);">Monthly Billed Electricity Units</strong>
+              <span style="font-size:0.75rem; color:var(--muted); display:block;">Directly type kWh or adjust slider</span>
+            </div>
+            <div class="bv-stepper-wrap">
+              <button type="button" class="bv-btn-step" id="btnStepMinus" aria-label="Decrease units">−</button>
+              <input type="number" class="bv-unit-input-direct" id="unitsDirectInput" min="10" max="700" value="135">
+              <button type="button" class="bv-btn-step" id="btnStepPlus" aria-label="Increase units">+</button>
+            </div>
+          </div>
+          <input type="range" class="bv-slider" id="unitsSlider" min="10" max="700" step="5" value="135">
+        </div>
+
+        <!-- Gruha Jyoti Free Scheme Engine Card -->
+        <div class="bv-subsidy-toggle-box" id="gruhaJyotiBox">
+          <div class="bv-subsidy-head">
+            <div>
+              <strong style="font-size:0.925rem; color:var(--ink); display:block;">Karnataka Gruha Jyoti Subsidy Engine</strong>
+              <span style="font-size:0.78rem; color:var(--muted);">Up to 200 units free for residential Aadhaar-linked meters [12, 13]</span>
+            </div>
+            <label class="bv-toggle-switch" aria-label="Toggle Gruha Jyoti scheme">
+              <input type="checkbox" id="gruhaJyotiToggle" checked="">
+              <span class="bv-toggle-slider"></span>
+            </label>
+          </div>
+
+          <!-- Dynamic Entitlement Rule Helper -->
+          <div class="bv-entitlement-calc-row">
+            <span>Your 12-Month Historical Avg:</span>
+            <input type="number" class="bv-entitlement-input" id="avgUnitsInput" value="120" min="10" max="250">
+            <span style="color:var(--muted);">kWh + 10% =</span>
+            <strong class="u-mono" id="entitlementUnitsLabel" style="color:var(--accent);">132 Units Max Free</strong>
+          </div>
+        </div>
+
+        </div><!-- /billModeContainer -->
+        <!-- Mode 2: Appliance Estimator Container -->
+        <div class="bv-mode-view" id="applianceModeContainer" style="display:none;">
+          <div class="bv-field-group">
+            <label>
+              <span>Appliance Wattage Audit (Hours Run per Day)</span>
+              <span style="font-size:0.75rem; color:var(--accent); font-weight:600;">Live Wattage Engine</span>
+            </label>
+            <div class="bv-appliance-grid">
+              
+              <div class="bv-app-card">
+                <div class="bv-app-info">
+                  <span class="bv-app-name">❄️ Inverter AC (1.5 Ton)</span>
+                  <span class="bv-app-watt">~1,100W • 1.1 kWh/hr</span>
+                </div>
+                <div class="bv-app-counter">
+                  <input type="number" class="bv-app-input" id="appAcHours" min="0" max="24" value="4">
+                  <span style="font-size:0.75rem; color:var(--muted);">hrs</span>
+                </div>
+              </div>
+
+              <div class="bv-app-card">
+                <div class="bv-app-info">
+                  <span class="bv-app-name">🚿 Storage Geyser</span>
+                  <span class="bv-app-watt">~2,000W • 2.0 kWh/hr</span>
+                </div>
+                <div class="bv-app-counter">
+                  <input type="number" class="bv-app-input" id="appGeyserHours" min="0" max="24" value="1">
+                  <span style="font-size:0.75rem; color:var(--muted);">hrs</span>
+                </div>
+              </div>
+
+              <div class="bv-app-card">
+                <div class="bv-app-info">
+                  <span class="bv-app-name">🧊 Refrigerator (260L)</span>
+                  <span class="bv-app-watt">~180W • Cyclic compressor</span>
+                </div>
+                <div class="bv-app-counter">
+                  <input type="number" class="bv-app-input" id="appFridgeHours" min="0" max="24" value="24" readonly="" style="background:var(--bg-track);">
+                  <span style="font-size:0.75rem; color:var(--muted);">hrs</span>
+                </div>
+              </div>
+
+              <div class="bv-app-card">
+                <div class="bv-app-info">
+                  <span class="bv-app-name">🌀 Ceiling Fans (3 Nos)</span>
+                  <span class="bv-app-watt">~180W combined draw</span>
+                </div>
+                <div class="bv-app-counter">
+                  <input type="number" class="bv-app-input" id="appFanHours" min="0" max="24" value="10">
+                  <span style="font-size:0.75rem; color:var(--muted);">hrs</span>
+                </div>
+              </div>
+
+            </div>
+            <button type="button" class="bv-btn bv-btn-ghost" id="btnSyncAppliances" style="margin-top:0.4rem; height:40px; color:var(--ink); border-color:var(--line-s);">
+              ⚡ Calculate &amp; Sync Units into Bill
+            </button>
+          </div>
+        </div>
+
+        <!-- Mode 3: Roommate / Tenant Bill Splitter -->
+        <div class="bv-mode-view" id="splitModeContainer" style="display:none;">
+          <div class="bv-field-group">
+            <label>Roommate / Tenant Split Calculation</label>
+            <div style="background:var(--bg-surface-2); border:1px solid var(--line); border-radius:var(--r-md); padding:1.15rem; display:flex; flex-direction:column; gap:0.85rem;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-size:0.85rem; font-weight:600; color:var(--ink);">Number of Roommates / Flatmates:</span>
+                <input type="number" class="bv-unit-input-direct" id="splitCountInput" min="1" max="10" value="3" style="width:60px; height:36px; background:#fff; border:1px solid var(--line-s); border-radius:var(--r-xs);">
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px dashed var(--line); padding-top:0.75rem;">
+                <span style="font-size:0.85rem; color:var(--muted);">Each Person Pays:</span>
+                <strong class="u-mono" id="splitPerPersonLabel" style="font-size:1.15rem; color:var(--accent);">₹0.00</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ======================================================================
+           RIGHT: FOCAL DARK SLATE BILL AUDIT LEDGER (100% STATIC FLOW)
+           ====================================================================== -->
+      <aside class="bv-ledger-static-wrap" id="ledger-box">
+        <div class="bv-ledger-card">
+          
+          <div class="bv-ledger-top">
+            <div>
+              <span style="font-size:0.875rem; font-weight:800; letter-spacing:0.04em; color:#FFFFFF;">BESCOM BILL AUDIT</span>
+              <span style="display:block; font-size:0.75rem; color:var(--slate-muted);" id="auditCategorySub">LT-2(a) Domestic Urban</span>
+            </div>
+            <span class="bv-tariff-tag" id="auditStatusTag">100% FREE BILL</span>
+          </div>
+
+          <!-- Plain English Subsidy Verdict Card -->
+          <div class="bv-verdict-banner is-subsidized" id="verdictBanner">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0;"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"></path></svg>
+            <div class="bv-verdict-text" id="verdictText">
+              🎉 100% Zero Bill Applied! Consumption is within your Gruha Jyoti entitlement [12, 13].
+            </div>
+          </div>
+
+          <!-- Dual Totals Grid -->
+          <div class="bv-totals-grid">
+            <div class="bv-tot-item">
+              <span class="bv-tot-lbl">Net Amount Payable</span>
+              <span class="bv-tot-amt elec-accent" id="ledgerNetPayable">₹0</span>
+            </div>
+            <div class="bv-tot-item">
+              <span class="bv-tot-lbl">Gross Bill (Before Subsidy)</span>
+              <span class="bv-tot-amt" id="ledgerGrossBill">₹995</span>
+            </div>
+          </div>
+
+          <!-- Visual Element 1: SVG Radial Gruha Jyoti Ceiling Gauge -->
+          <div class="bv-radial-chart-box">
+            <div class="bv-radial-svg-wrap">
+              <svg class="bv-radial-svg" viewBox="0 0 36 36">
+                <path class="bv-radial-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"></path>
+                <path class="bv-radial-fill" id="radialSubsidyFill" stroke-dasharray="100, 100" stroke-dashoffset="32" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"></path>
+              </svg>
+              <div class="bv-radial-center-text" id="radialUnitText">135 U</div>
+            </div>
+            <div class="bv-radial-details">
+              <div class="bv-radial-title">Gruha Jyoti Limit Monitor</div>
+              <div class="bv-radial-desc" id="radialDescText">You are <strong>65 units below</strong> the 200-unit ceiling. Free zero-bill tariff active [12, 13].</div>
+            </div>
+          </div>
+
+          <!-- Visual Element 2: Slab Allocation Proportional Progress -->
+          <div class="bv-svg-chart-wrap">
+            <div class="bv-chart-meta">
+              <span>Slab 1 (0–100 Units @ ₹5.90)</span>
+              <span>Slab 2 (101+ Units @ ₹7.00)</span>
+            </div>
+            <div class="bv-bar-track">
+              <div class="bv-bar-slab1" id="barSlab1" style="width: 74%;"></div>
+              <div class="bv-bar-slab2" id="barSlab2" style="width: 26%;"></div>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:0.72rem; color:var(--slate-muted); font-family:var(--f-mono);">
+              <span id="pctSlab1Label">100 Units</span>
+              <span id="pctSlab2Label">35 Units</span>
+            </div>
+          </div>
+
+          <!-- Annual Subsidy Run-Rate Card -->
+          <div class="bv-annual-projection-card">
+            <span class="bv-annual-tag">Annual Subsidy &amp; Savings Value:</span>
+            <div class="bv-annual-val" id="annualSavingsVal">₹11,940 / yr</div>
+            <div class="bv-annual-desc" id="annualSavingsDesc">
+              Cumulative yearly electricity bill covered by the Karnataka Government under Gruha Jyoti [12, 13].
+            </div>
+          </div>
+
+          <!-- Itemized Breakdown Rows -->
+          <div class="bv-ledger-breakdown" id="ledgerBreakdownRows">
+            <!-- Dynamically populated via JavaScript -->
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="bv-ledger-buttons">
+            <button type="button" class="bv-btn bv-btn-primary" id="btnCopyReport">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"></path></svg>
+              <span>Copy Breakdown</span>
+            </button>
+            <button type="button" class="bv-btn bv-btn-ghost" id="btnResetTool">
+              Reset
+            </button>
+          </div>
+
+        </div>
+      </aside>
+
+    </div>
+
+    <!-- ======================================================================
+         SECTION 1: 2027 BESCOM OFFICIAL TARIFF MATRIX (KERC ORDER)
+         ====================================================================== -->
+    <section class="bv-rich-section">
+      <div class="bv-section-lead">
+        <h2>2027 BESCOM Electricity Tariff Structure (Bengaluru Metropolitan Area)</h2>
+        <p>Official KERC slab rates, monthly fixed charges, fuel adjustment charges (FAC), and state electricity duties.</p>
+      </div>
+
+      <div class="bv-table-container">
+        <table class="bv-matrix-table">
+          <thead>
+            <tr>
+              <th>Consumer Category</th>
+              <th>Consumption Slab</th>
+              <th>Energy Charge (Per Unit / kWh)</th>
+              <th>Fixed Demand Charge</th>
+              <th>Electricity Duty (Tax)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>LT-2(a) Domestic Urban</strong></td>
+              <td>0 to 100 Units<br>Above 100 Units</td>
+              <td class="u-mono">₹5.90 / unit<br>₹7.00 / unit</td>
+              <td class="u-mono">₹110 / kW / month</td>
+              <td>9% on (Energy + Fixed)</td>
+            </tr>
+            <tr>
+              <td><strong>LT-2(a) Domestic Rural</strong></td>
+              <td>0 to 100 Units<br>Above 100 Units</td>
+              <td class="u-mono">₹5.40 / unit<br>₹6.50 / unit</td>
+              <td class="u-mono">₹90 / kW / month</td>
+              <td>9% on (Energy + Fixed)</td>
+            </tr>
+            <tr>
+              <td><strong>LT-3 Commercial</strong></td>
+              <td>Flat Rate (All Units)</td>
+              <td class="u-mono">₹8.50 / unit</td>
+              <td class="u-mono">₹160 / kW / month</td>
+              <td>9% on (Energy + Fixed)</td>
+            </tr>
+            <tr>
+              <td><strong>LT-5 Industrial</strong></td>
+              <td>0 to 500 Units<br>Above 500 Units</td>
+              <td class="u-mono">₹7.10 / unit<br>₹7.90 / unit</td>
+              <td class="u-mono">₹210 / HP / month</td>
+              <td>9% on (Energy + Fixed)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 2: GRUHA JYOTI FORMULA & ENTITLEMENT GUIDE
+         ====================================================================== -->
+    <section class="bv-rich-section">
+      <div class="bv-section-lead">
+        <h2>How the Gruha Jyoti 200-Unit Free Scheme Actually Works (2027 Rules)</h2>
+        <p>Avoid unexpected surprise electricity bills by understanding the exact 10% entitlement calculation rules [12, 13].</p>
+      </div>
+
+      <div class="bv-table-container">
+        <table class="bv-matrix-table">
+          <thead>
+            <tr>
+              <th>Scenario</th>
+              <th>Monthly Usage Condition</th>
+              <th>Subsidy Impact</th>
+              <th>Net Bill Payable</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Within Entitlement</strong></td>
+              <td>Usage ≤ (12-Mo Avg + 10%) &amp; ≤ 200 Units [13]</td>
+              <td>100% of Energy + Fixed + Tax + FAC Subsidized</td>
+              <td class="u-mono" style="color:var(--accent); font-weight:700;">₹0.00 (Zero Bill)</td>
+            </tr>
+            <tr>
+              <td><strong>2. Above Entitlement (≤ 200U)</strong></td>
+              <td>Usage &gt; Entitled Units, but ≤ 200 Units total [13]</td>
+              <td>Subsidized up to entitlement; delta billed at slab rates [13]</td>
+              <td class="u-mono" style="color:var(--copper); font-weight:700;">Pay Only for Extra Units</td>
+            </tr>
+            <tr>
+              <td><strong>3. Exceeds 200 Units</strong></td>
+              <td>Usage &gt; 200 Units (e.g., 201 Units) [13]</td>
+              <td><strong>Entire Subsidy Voided</strong> for that month [13]</td>
+              <td class="u-mono" style="color:var(--err-ink); font-weight:700;">Full Gross Bill Payable</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 3: APPLIANCE POWER CONSUMPTION MATRIX
+         ====================================================================== -->
+    <section class="bv-rich-section">
+      <div class="bv-section-lead">
+        <h2>Bengaluru Appliance Power Draw Matrix: Where Does Your Power Go?</h2>
+        <p>Benchmark typical monthly kWh draws and operating costs for common household electronics in Bengaluru.</p>
+      </div>
+
+      <div class="bv-table-container">
+        <table class="bv-matrix-table">
+          <thead>
+            <tr>
+              <th>Appliance &amp; Capacity</th>
+              <th>Typical Wattage</th>
+              <th>Daily Usage</th>
+              <th>Monthly Units (kWh)</th>
+              <th>Estimated Cost / mo (₹)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Air Conditioner (1.5 Ton 5-Star Inverter)</strong></td>
+              <td class="u-mono">1,100W – 1,400W</td>
+              <td>6 Hours</td>
+              <td class="u-mono">180 – 210 kWh</td>
+              <td class="u-mono">₹1,260 – ₹1,470</td>
+            </tr>
+            <tr>
+              <td><strong>Water Geyser (25 Litre Storage)</strong></td>
+              <td class="u-mono">2,000W</td>
+              <td>1 Hour</td>
+              <td class="u-mono">60 kWh</td>
+              <td class="u-mono">₹420</td>
+            </tr>
+            <tr>
+              <td><strong>Double-Door Refrigerator (260L)</strong></td>
+              <td class="u-mono">180W (Cyclic)</td>
+              <td>24 Hours</td>
+              <td class="u-mono">45 kWh</td>
+              <td class="u-mono">₹315</td>
+            </tr>
+            <tr>
+              <td><strong>BLDC Energy Saving Ceiling Fan</strong></td>
+              <td class="u-mono">28W – 32W</td>
+              <td>12 Hours</td>
+              <td class="u-mono">11 kWh</td>
+              <td class="u-mono">₹77</td>
+            </tr>
+            <tr>
+              <td><strong>Front-Load Washing Machine (with heater)</strong></td>
+              <td class="u-mono">1,500W</td>
+              <td>1 Cycle (1 Hr)</td>
+              <td class="u-mono">35 kWh</td>
+              <td class="u-mono">₹245</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 4: BESCOM LEAK DETECTOR & SAVINGS CHECKLIST
+         ====================================================================== -->
+    <section class="bv-rich-section">
+      <div class="bv-section-lead">
+        <h2>BESCOM Electricity Leak Detector: 4 Steps to Stay Below 200 Units</h2>
+        <p>Actionable changes to keep your household consumption within the 100% free Gruha Jyoti bracket [12, 13].</p>
+      </div>
+
+      <div class="bv-leak-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+          <strong style="font-size:1rem; color:var(--ink);">Select Your Energy Optimizations:</strong>
+          <span style="font-size:0.85rem; font-family:var(--f-mono); font-weight:700; color:var(--accent);">Potential Monthly Reclaim: <span id="leakTotalSaved">₹1,180</span>/mo</span>
+        </div>
+
+        <div class="bv-leak-grid">
+          <label class="bv-leak-item">
+            <input type="checkbox" class="bv-leak-check" data-amt="450" checked="">
+            <div class="bv-leak-content">
+              <span class="bv-leak-title">Set AC to 25°C + Ceiling Fan mode</span>
+              <span class="bv-leak-savings">Saves ~65 units (₹450 / month)</span>
+            </div>
+          </label>
+
+          <label class="bv-leak-item">
+            <input type="checkbox" class="bv-leak-check" data-amt="320" checked="">
+            <div class="bv-leak-content">
+              <span class="bv-leak-title">Geyser Timer Plug (Max 30 min morning runs)</span>
+              <span class="bv-leak-savings">Saves ~45 units (₹320 / month)</span>
+            </div>
+          </label>
+
+          <label class="bv-leak-item">
+            <input type="checkbox" class="bv-leak-check" data-amt="230" checked="">
+            <div class="bv-leak-content">
+              <span class="bv-leak-title">Replace 75W Induction Fans with 28W BLDC Fans</span>
+              <span class="bv-leak-savings">Saves ~32 units (₹230 / month)</span>
+            </div>
+          </label>
+
+          <label class="bv-leak-item">
+            <input type="checkbox" class="bv-leak-check" data-amt="180" checked="">
+            <div class="bv-leak-content">
+              <span class="bv-leak-title">Eliminate Standby Phantom Loads (TV &amp; Consoles)</span>
+              <span class="bv-leak-savings">Saves ~25 units (₹180 / month)</span>
+            </div>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 5: 10 COMPREHENSIVE 2027 BESCOM FAQS (ACCORDIONS + SCHEMA)
+         ====================================================================== -->
+    <section class="bv-rich-section">
+      <div class="bv-section-lead">
+        <h2>Frequently Asked Questions (2027 BESCOM &amp; Gruha Jyoti Guide)</h2>
+        <p>Essential guidance on tariff calculations, tenant subsidy eligibility, and meter transfers.</p>
+      </div>
+
+      <div class="bv-faq-stack">
+
+        <details class="bv-faq-card" open="">
+          <summary class="bv-faq-summary">1. How is the BESCOM electricity bill calculated in Bengaluru?</summary>
+          <div class="bv-faq-content">
+            A BESCOM electricity bill includes four core components: (1) <strong>Energy Charges</strong> calculated across tiered consumption slabs (e.g., ₹5.90 for first 100 units, ₹7.00 thereafter for LT-2a domestic urban), (2) <strong>Fixed Charges</strong> billed per kW of sanctioned load (₹110/kW), (3) <strong>Fuel Adjustment Charges (FAC)</strong> which vary quarterly (around ₹0.25 to ₹0.40 per unit), and (4) <strong>Karnataka State Electricity Duty</strong> at 9% levied on the total energy plus fixed charges.
+          </div>
+        </details>
+
+        <details class="bv-faq-card">
+          <summary class="bv-faq-summary">2. How does the Karnataka Gruha Jyoti Scheme work in 2027?</summary>
+          <div class="bv-faq-content">
+            The Gruha Jyoti Scheme provides up to <strong>200 units of free residential electricity</strong> per month to registered domestic households in Karnataka [12, 13]. Your personalized entitlement is calculated as your previous 12-month average monthly consumption plus a 10% buffer, capped at 200 units [13]. If your monthly usage remains under your entitlement, your net bill is ₹0 [13]. If you exceed your entitlement but stay below 200 units, you only pay for the extra units [13]. If you exceed 200 units, the full gross bill is payable without subsidy [13].
+          </div>
+        </details>
+
+        <details class="bv-faq-card">
+          <summary class="bv-faq-summary">3. Can tenants living in rented apartments in Bengaluru claim Gruha Jyoti?</summary>
+          <div class="bv-faq-content">
+            Yes. Tenants can apply on the Seva Sindhu portal by linking their Aadhaar card, rental agreement, and the BESCOM Account ID (Consumer ID) of the rented meter [14, 15]. Each consumer can link their Aadhaar to only one residential electric meter across Karnataka [14, 15].
+          </div>
+        </details>
+
+        <details class="bv-faq-card">
+          <summary class="bv-faq-summary">4. What happens if my electricity consumption exceeds 200 units in a month?</summary>
+          <div class="bv-faq-content">
+            If your consumption exceeds 200 units (even by 1 unit, e.g., 201 units), you forfeit the entire Gruha Jyoti subsidy for that billing cycle [13]. The entire bill is computed on standard commercial/domestic slab rates including full fixed charges, energy charges, taxes, and FAC [13].
+          </div>
+        </details>
+
+        <details class="bv-faq-card">
+          <summary class="bv-faq-summary">5. What is the difference between single-phase and three-phase meters?</summary>
+          <div class="bv-faq-content">
+            Single-phase connections are standard for apartments and independent houses with sanctioned loads up to 4 kW. Three-phase meters are mandatory for sanctioned loads of 5 kW and above, typically required for homes with multiple split air conditioners, high-power water heaters, EV chargers, or commercial elevators.
+          </div>
+        </details>
+
+        <details class="bv-faq-card">
+          <summary class="bv-faq-summary">6. What is Fuel Adjustment Charge (FAC) on my BESCOM bill?</summary>
+          <div class="bv-faq-content">
+            FAC is a dynamic surcharge approved by the Karnataka Electricity Regulatory Commission (KERC) to account for fluctuations in coal and renewable power purchase costs incurred by distribution companies. It typically ranges from 20 to 45 paise per unit consumed.
+          </div>
+        </details>
+
+        <details class="bv-faq-card">
+          <summary class="bv-faq-summary">7. How can I pay my BESCOM bill online without late fees?</summary>
+          <div class="bv-faq-content">
+            BESCOM bills can be paid online via the official BESCOM portal (bescom.karnataka.gov.in), the BESCOM Mithra mobile app, or BBPS-enabled payment apps (Google Pay, PhonePe, Paytm, CRED). Online payments made within 15 days of bill generation avoid the 1% to 1.5% late payment interest surcharge.
+          </div>
+        </details>
+
+        <details class="bv-faq-card">
+          <summary class="bv-faq-summary">8. How much does running an air conditioner add to a Bengaluru electricity bill?</summary>
+          <div class="bv-faq-content">
+            A 1.5-ton 5-star inverter AC running for 6 hours nightly at 24°C consumes approximately 6 to 7 units per day (~180 to 210 units per month). At standard domestic tariffs of ₹7.00/unit, this adds roughly <strong>₹1,260 to ₹1,470</strong> to your monthly bill and can push an otherwise subsidized household over the 200-unit free threshold.
+          </div>
+        </details>
+
+        <details class="bv-faq-card">
+          <summary class="bv-faq-summary">9. What are the commercial electricity rates (LT-3) in Bengaluru?</summary>
+          <div class="bv-faq-content">
+            Commercial spaces (shops, IT agency offices, cafes, clinics) operate under the LT-3 tariff. In 2027, commercial rates average ₹8.50 per unit plus fixed demand charges of ₹160 per kW per month, along with a 9% electricity tax. Commercial connections are not eligible for Gruha Jyoti subsidies.
+          </div>
+        </details>
+
+        <details class="bv-faq-card">
+          <summary class="bv-faq-summary">10. How can I transfer a BESCOM electric meter to my name after buying a property?</summary>
+          <div class="bv-faq-content">
+            Meter name transfer requires submitting Form 1 on the BESCOM portal along with a copy of the registered Sale Deed, latest Khata certificate (e-Khata / A-Khata), recent electricity bill receipt, and an indemnity bond. An inspection fee of ₹100 plus security deposit transfer processing is completed within 7 to 14 working days.
+          </div>
+        </details>
+
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<!-- Structured Schema for 2027 Search Crawlers (WebApplication + 10 Full FAQs) -->
+
+
+<!-- Vanilla Controller -->

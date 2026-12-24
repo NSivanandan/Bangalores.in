@@ -1,0 +1,61 @@
+<!--
+title: Loan Prepayment Calculator
+description: See how an extra monthly payment or a lump-sum prepayment can cut years and lakhs off your Bengaluru home loan.
+kind: tool
+category: tools
+group: money
+featured: false
+-->
+<!-- ==========================================================================
+     BANGALORE VIBE — Loan Prepayment Calculator
+     Specification: Bangalore Vibe Light Precision Design System (design.md)
+     Integration: Standalone WordPress Custom HTML embed (global header/footer omitted)
+     ========================================================================== -->
+<!-- Non-blocking Google Fonts Preload -->
+
+
+
+
+
+
+<div class="bv-tool-scope" id="bv-loan-prepayment-calculator">
+  <div class="bv-wrap">
+    <header class="bv-hero">
+      <div class="bv-badge">&#128200; Save on Home Loan Interest &middot; Privacy-First</div>
+      <h1>Loan Prepayment Calculator</h1>
+      <p>See how an extra monthly payment or a lump-sum prepayment can cut years and lakhs off your Bengaluru home loan.</p>
+    </header>
+    <div class="bv-studio">
+      <section class="bv-card bv-stack">
+        <div class="bv-card-h"><h2>Existing loan details</h2><span class="bv-kicker">Step 1</span></div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="preAmt">Outstanding principal (&#8377;)</label><input id="preAmt" class="bv-input" type="number" min="50000" step="50000" value="6000000"></div>
+          <div class="bv-field"><label for="preRate">Interest rate (p.a. %)</label><input id="preRate" class="bv-input" type="number" min="1" max="25" step="0.05" value="8.45"></div>
+        </div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="preYrs">Remaining tenure (years)</label><input id="preYrs" class="bv-input" type="number" min="1" max="30" value="20"></div>
+          <div class="bv-field"><label for="preExtra">Extra monthly prepayment (&#8377;)</label><input id="preExtra" class="bv-input" type="number" min="0" step="1000" value="10000"></div>
+        </div>
+        <div class="bv-field"><label for="preLump">One-time lump sum after 12 months (&#8377;)</label><input id="preLump" class="bv-input" type="number" min="0" step="10000" value="0"><small>Annual bonus / property sale proceeds can be used here</small></div>
+        <div class="bv-note">Most Indian banks allow part-prepayment without penalty on floating-rate home loans. Check your lender's terms before prepaying, and compare with potential investment returns.</div>
+      </section>
+      <div class="bv-stack">
+        <section class="bv-panel">
+          <div class="bv-card-h" style="border-color:var(--slate-line)"><h2>Prepayment impact</h2><span class="bv-kicker">Live result</span></div>
+          <div class="bv-stats">
+            <div class="bv-stat"><div class="bv-stat-label">Interest saved</div><div class="bv-stat-value" id="preSave" style="color:#34D399">&#8377;0</div></div>
+            <div class="bv-stat"><div class="bv-stat-label">Time saved</div><div class="bv-stat-value" id="preTime">0 mo</div></div>
+            <div class="bv-stat"><div class="bv-stat-label">New payoff</div><div class="bv-stat-value" id="preNewYrs">0 yrs</div></div>
+          </div>
+          <div id="preChart"></div>
+          <div class="bv-note" id="preSummary"></div>
+        </section>
+        <section class="bv-card">
+          <div class="bv-card-h"><h2>Year-by-year comparison</h2></div>
+          <div class="bv-table-wrap"><table class="bv-table"><thead><tr><th>Year</th><th>Without prepay (balance)</th><th>With prepay (balance)</th><th>Extra paid</th></tr></thead><tbody id="preTable"></tbody></table></div>
+        </section>
+      </div>
+    </div>
+    
+  </div>
+</div>

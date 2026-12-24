@@ -1,0 +1,659 @@
+<!--
+title: Bengaluru Cost of Living Calculator — Bangalore Vibe
+description: Compare real monthly budgets across Bengaluru's tech corridors vs. Mumbai, Delhi-NCR, Hyderabad, Pune, Dubai, and global hubs with live purchasing-power.
+kind: tool
+group: money
+category: tools
+featured: true
+-->
+<!-- ==========================================================================
+     BANGALORE VIBE — COST OF LIVING COMPARISON ENGINE (2027 PRECISION EDITION)
+     Specification: Bangalore Vibe Light Precision Design System (design.md)
+     Integration: Standalone embed (Global site header/footer omitted)
+     Strict Architecture: 100% Static Document Flow (Zero Sticky) • Rich SVG Visuals
+     ========================================================================== -->
+
+<!-- Non-blocking Google Fonts -->
+<noscript>
+</noscript>
+
+
+
+<!-- Standalone Container Root -->
+<div class="bv-col-scope" id="bangalore-cost-of-living">
+  <div class="bv-col-wrapper">
+
+    <!-- Hero Cluster -->
+    <header class="bv-hero-cluster">
+      <div class="bv-badge">
+        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"></path></svg>
+        <span>Bengaluru Living Cost Engine • 2027 Micro-Market Edition</span>
+      </div>
+      <h1>Bengaluru Cost of Living Calculator</h1>
+      <p>Compare real monthly budgets across Bengaluru's tech corridors vs. Mumbai, Delhi-NCR, Hyderabad, Pune, Dubai, and global hubs with live purchasing-power parity.</p>
+    </header>
+
+    <!-- Interactive Segmented View Controller -->
+    <nav class="bv-segmented-tabs" role="tablist" data-keys="self" aria-label="Tool mode selector">
+      <button type="button" class="bv-tab-btn is-active" id="tabQuick" role="tab" aria-selected="true" aria-controls="panelQuick" tabindex="0">
+        <span>⚡ Quick Compare</span>
+      </button>
+      <button type="button" class="bv-tab-btn" id="tabItemized" role="tab" aria-selected="false" aria-controls="panelItemized" tabindex="-1">
+        <span>⚙️ Deep Sliders</span>
+      </button>
+      <button type="button" class="bv-tab-btn" id="tabCtc" role="tab" aria-selected="false" aria-controls="panelCtc" tabindex="-1">
+        <span>💼 CTC Parity</span>
+      </button>
+    </nav>
+
+    <!-- Top City & Lifestyle Quick Select Rail -->
+    <section class="bv-quick-strip" id="panelQuick" role="tabpanel" aria-labelledby="tabQuick" aria-label="City and profile presets">
+      <div class="bv-strip-head">
+        <span>1. Select City to Compare with Bengaluru:</span>
+        <span id="activeCityCode" style="color:var(--copper); font-family:var(--f-mono);">MH-01 (MUMBAI)</span>
+      </div>
+      <div class="bv-pills-scroll" id="citySelectorRail" role="radiogroup">
+        <button type="button" class="bv-city-pill is-active" data-city="mumbai">Mumbai</button>
+        <button type="button" class="bv-city-pill" data-city="delhi">Delhi-NCR (Gurgaon)</button>
+        <button type="button" class="bv-city-pill" data-city="hyderabad">Hyderabad (HITEC)</button>
+        <button type="button" class="bv-city-pill" data-city="pune">Pune (Hinjawadi)</button>
+        <button type="button" class="bv-city-pill" data-city="chennai">Chennai (OMR)</button>
+        <button type="button" class="bv-city-pill" data-city="dubai">Dubai (AED eq.)</button>
+        <button type="button" class="bv-city-pill" data-city="sfbay">SF Bay Area (USD eq.)</button>
+      </div>
+
+      <div class="bv-strip-head" style="margin-top:0.5rem; border-top:1px dashed var(--line); padding-top:0.75rem;">
+        <span>2. Choose Household Demographic:</span>
+      </div>
+      <div class="bv-demo-grid" id="demoSelectorGrid">
+        <button type="button" class="bv-demo-card is-active" data-profile="bachelor">
+          <span class="bv-demo-title">👤 Single Techie</span>
+          <span class="bv-demo-desc">1BHK / Studio, Smartcard Metro, Weekend Socials</span>
+        </button>
+        <button type="button" class="bv-demo-card" data-profile="couple">
+          <span class="bv-demo-title">👥 Tech Couple</span>
+          <span class="bv-demo-desc">Gated 2BHK, Cook + Maid, Dual Commute</span>
+        </button>
+        <button type="button" class="bv-demo-card" data-profile="family">
+          <span class="bv-demo-title">🏡 Family of 3</span>
+          <span class="bv-demo-desc">Spacious 3BHK, Schooling, Car Fuel, Full Utilities</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Studio Grid Split: Left Workspace vs Right Slate Expense Audit -->
+    <div class="bv-studio-layout">
+
+      <!-- LEFT: Workspace Controls -->
+      <main class="bv-workspace">
+
+        <!-- Bengaluru Neighborhood Micro-Market Modifier -->
+        <div class="bv-neighborhood-bar">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="font-size:0.875rem; color:var(--ink);">Bengaluru Micro-Market Adjustment:</strong>
+            <span style="font-size:0.75rem; color:var(--accent); font-weight:600;">Calibrated for 2027</span>
+          </div>
+          <div class="bv-nb-select-wrap">
+            <select class="bv-select" id="blrNeighborhoodSelect" aria-label="Select Bengaluru Tech Corridor">
+              <option value="orr" selected="">Outer Ring Road / Bellandur / Marathahalli (Standard)</option>
+              <option value="prime">Indiranagar / Koramangala / CBD (+28% Rent &amp; Dining)</option>
+              <option value="hsr">HSR Layout / Sarjapur Road (+12% Startup Hub)</option>
+              <option value="whitefield">Whitefield / Kadugodi (Metro Linked, Stable)</option>
+              <option value="ecity">Electronic City Phase 1 &amp; 2 (-18% Budget Corridor)</option>
+              <option value="north">Hebbal / Yelahanka / Airport Expressway (Emerging)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Category Sliders Stack -->
+        <div class="bv-category-stack" id="catSliderContainer" role="tabpanel" aria-labelledby="tabItemized">
+
+          <!-- Category 1: Housing -->
+          <div class="bv-cat-card">
+            <div class="bv-cat-head">
+              <span class="bv-cat-title">🏠 Housing &amp; Monthly Rent</span>
+              <span class="bv-cat-diff-tag is-cheaper" id="diffTagRent">Bengaluru -41%</span>
+            </div>
+            <div class="bv-dual-slider-grid">
+              <div class="bv-single-col">
+                <div class="bv-col-meta">
+                  <span>Bengaluru (Selected Area)</span>
+                  <span class="bv-val-display" id="valBlrRent">₹26,000</span>
+                </div>
+                <input type="range" class="bv-slider" id="sliderBlrRent" min="10000" max="180000" step="1000" value="26000">
+              </div>
+              <div class="bv-single-col">
+                <div class="bv-col-meta">
+                  <span id="labelTgtRent">Mumbai Equivalent</span>
+                  <span class="bv-val-display" id="valTgtRent">₹44,000</span>
+                </div>
+                <input type="range" class="bv-slider is-target" id="sliderTgtRent" min="10000" max="250000" step="1000" value="44000">
+              </div>
+            </div>
+          </div>
+
+          <!-- Category 2: Food & Groceries -->
+          <div class="bv-cat-card">
+            <div class="bv-cat-head">
+              <span class="bv-cat-title">🛒 Groceries, Quick-Commerce &amp; Milk</span>
+              <span class="bv-cat-diff-tag is-cheaper" id="diffTagGroceries">Bengaluru -17%</span>
+            </div>
+            <div class="bv-dual-slider-grid">
+              <div class="bv-single-col">
+                <div class="bv-col-meta">
+                  <span>Bengaluru</span>
+                  <span class="bv-val-display" id="valBlrGroceries">₹9,500</span>
+                </div>
+                <input type="range" class="bv-slider" id="sliderBlrGroceries" min="3000" max="45000" step="500" value="9500">
+              </div>
+              <div class="bv-single-col">
+                <div class="bv-col-meta">
+                  <span id="labelTgtGroceries">Mumbai</span>
+                  <span class="bv-val-display" id="valTgtGroceries">₹11,500</span>
+                </div>
+                <input type="range" class="bv-slider is-target" id="sliderTgtGroceries" min="3000" max="60000" step="500" value="11500">
+              </div>
+            </div>
+          </div>
+
+          <!-- Category 3: Commute & Transit -->
+          <div class="bv-cat-card">
+            <div class="bv-cat-head">
+              <span class="bv-cat-title">🚇 Commute (Namma Metro, Cabs &amp; Fuel)</span>
+              <span class="bv-cat-diff-tag is-cheaper" id="diffTagTransit">Bengaluru -18%</span>
+            </div>
+            <div class="bv-dual-slider-grid">
+              <div class="bv-single-col">
+                <div class="bv-col-meta">
+                  <span>Bengaluru</span>
+                  <span class="bv-val-display" id="valBlrTransit">₹4,500</span>
+                </div>
+                <input type="range" class="bv-slider" id="sliderBlrTransit" min="1500" max="30000" step="500" value="4500">
+              </div>
+              <div class="bv-single-col">
+                <div class="bv-col-meta">
+                  <span id="labelTgtTransit">Mumbai</span>
+                  <span class="bv-val-display" id="valTgtTransit">₹5,500</span>
+                </div>
+                <input type="range" class="bv-slider is-target" id="sliderTgtTransit" min="1500" max="35000" step="500" value="5500">
+              </div>
+            </div>
+          </div>
+
+          <!-- Category 4: Utilities -->
+          <div class="bv-cat-card">
+            <div class="bv-cat-head">
+              <span class="bv-cat-title">⚡ Utilities (BESCOM, Cauvery Stage V, 1Gbps)</span>
+              <span class="bv-cat-diff-tag is-cheaper" id="diffTagUtilities">Bengaluru -9%</span>
+            </div>
+            <div class="bv-dual-slider-grid">
+              <div class="bv-single-col">
+                <div class="bv-col-meta">
+                  <span>Bengaluru</span>
+                  <span class="bv-val-display" id="valBlrUtilities">₹3,800</span>
+                </div>
+                <input type="range" class="bv-slider" id="sliderBlrUtilities" min="1000" max="25000" step="200" value="3800">
+              </div>
+              <div class="bv-single-col">
+                <div class="bv-col-meta">
+                  <span id="labelTgtUtilities">Mumbai</span>
+                  <span class="bv-val-display" id="valTgtUtilities">₹4,200</span>
+                </div>
+                <input type="range" class="bv-slider is-target" id="sliderTgtUtilities" min="1000" max="30000" step="200" value="4200">
+              </div>
+            </div>
+          </div>
+
+          <!-- Category 5: Dining & Weekend Living -->
+          <div class="bv-cat-card">
+            <div class="bv-cat-head">
+              <span class="bv-cat-title">☕ Breweries, Dining &amp; Weekend Life</span>
+              <span class="bv-cat-diff-tag is-cheaper" id="diffTagLifestyle">Bengaluru -21%</span>
+            </div>
+            <div class="bv-dual-slider-grid">
+              <div class="bv-single-col">
+                <div class="bv-col-meta">
+                  <span>Bengaluru</span>
+                  <span class="bv-val-display" id="valBlrLifestyle">₹7,500</span>
+                </div>
+                <input type="range" class="bv-slider" id="sliderBlrLifestyle" min="2000" max="50000" step="500" value="7500">
+              </div>
+              <div class="bv-single-col">
+                <div class="bv-col-meta">
+                  <span id="labelTgtLifestyle">Mumbai</span>
+                  <span class="bv-val-display" id="valTgtLifestyle">₹9,500</span>
+                </div>
+                <input type="range" class="bv-slider is-target" id="sliderTgtLifestyle" min="2000" max="60000" step="500" value="9500">
+              </div>
+            </div>
+          </div>
+
+          <!-- Category 6: Domestic Services -->
+          <div class="bv-cat-card">
+            <div class="bv-cat-head">
+              <span class="bv-cat-title">🧹 Maid, Cook &amp; Society Maintenance</span>
+              <span class="bv-cat-diff-tag is-cheaper" id="diffTagServices">Bengaluru -22%</span>
+            </div>
+            <div class="bv-dual-slider-grid">
+              <div class="bv-single-col">
+                <div class="bv-col-meta">
+                  <span>Bengaluru</span>
+                  <span class="bv-val-display" id="valBlrServices">₹4,500</span>
+                </div>
+                <input type="range" class="bv-slider" id="sliderBlrServices" min="1000" max="35000" step="500" value="4500">
+              </div>
+              <div class="bv-single-col">
+                <div class="bv-col-meta">
+                  <span id="labelTgtServices">Mumbai</span>
+                  <span class="bv-val-display" id="valTgtServices">₹5,800</span>
+                </div>
+                <input type="range" class="bv-slider is-target" id="sliderTgtServices" min="1000" max="45000" step="500" value="5800">
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Relocation Salary Breakeven (CTC Parity Engine) -->
+        <div class="bv-ctc-box" id="ctcSection">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+            <div>
+              <strong style="font-size:1rem; color:var(--ink);">💼 Salary Parity Calculator (CTC Breakeven)</strong>
+              <p style="font-size:0.8rem; color:var(--muted);">What salary in Bengaluru matches your standard of living?</p>
+            </div>
+            <span style="font-size:0.75rem; background:#FFFFFF; border:1px solid var(--accent-b); color:var(--accent); padding:0.25rem 0.65rem; border-radius:var(--r-pill); font-weight:700;">Zero Lifestyle Compromise</span>
+          </div>
+
+          <div class="bv-ctc-inputs-row">
+            <div class="bv-field-unit">
+              <label for="currentCtcInput">Your Current Gross Annual CTC in <span id="labelCtcCity">Mumbai</span>:</label>
+              <div class="bv-input-wrap">
+                <span>₹</span>
+                <input type="number" id="currentCtcInput" value="2400000" step="50000">
+              </div>
+            </div>
+            <div class="bv-field-unit">
+              <label>Equivalent Needed CTC in Bengaluru:</label>
+              <div class="u-mono" id="neededCtcResult" style="font-size:1.45rem; font-weight:800; color:var(--accent); line-height:44px;">
+                ₹16,63,000
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </main>
+
+      <!-- ======================================================================
+           RIGHT: ENHANCED PERSONALIZED MONTHLY EXPENSE AUDIT AREA
+           100% Static Document Flow (No Sticky) • SVG Radial Gauges & SIP Projections
+           ====================================================================== -->
+      <aside class="bv-ledger-static-wrap" id="ledger-box">
+        <div class="bv-ledger-card">
+          
+          <div class="bv-ledger-top">
+            <div>
+              <span style="font-size:0.875rem; font-weight:800; letter-spacing:0.04em; color:#FFFFFF;">MONTHLY EXPENSE AUDIT</span>
+              <span style="display:block; font-size:0.75rem; color:var(--slate-muted);" id="auditProfileSub">Personalized for Single Techie</span>
+            </div>
+            <span class="bv-profile-badge" id="auditCityCode">MH-01</span>
+          </div>
+
+          <!-- Plain English Verdict Card -->
+          <div class="bv-verdict-banner is-cheaper" id="verdictBanner">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0;"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"></path></svg>
+            <div class="bv-verdict-text" id="verdictText">
+              Mumbai is approximately 44.3% more expensive than Bengaluru for this setup.
+            </div>
+          </div>
+
+          <!-- Total Figures Summary -->
+          <div class="bv-totals-grid">
+            <div class="bv-tot-item">
+              <span class="bv-tot-lbl">Bengaluru Total</span>
+              <span class="bv-tot-amt blr-accent" id="ledgerBlrTotal">₹55,800</span>
+            </div>
+            <div class="bv-tot-item">
+              <span class="bv-tot-lbl" id="ledgerTgtLabel">Mumbai Total</span>
+              <span class="bv-tot-amt" id="ledgerTgtTotal">₹80,500</span>
+            </div>
+          </div>
+
+          <!-- NEW VISUAL 1: Interactive SVG Radial Dial for Housing-to-Income Stress -->
+          <div class="bv-radial-chart-box">
+            <div class="bv-radial-svg-wrap">
+              <svg class="bv-radial-svg" viewBox="0 0 36 36">
+                <path class="bv-radial-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"></path>
+                <path class="bv-radial-fill" id="radialRentFill" stroke-dasharray="100, 100" stroke-dashoffset="53" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"></path>
+              </svg>
+              <div class="bv-radial-center-text" id="radialPctLabel">47%</div>
+            </div>
+            <div class="bv-radial-details">
+              <div class="bv-radial-title">Housing Stress Gauge</div>
+              <div class="bv-radial-desc" id="radialDescText">Rent accounts for 47% of total Bengaluru monthly outlay (Healthy tech ratio: &lt;50%).</div>
+            </div>
+          </div>
+
+          <!-- NEW VISUAL 2: Proportional Vector Balance Visualizer -->
+          <div class="bv-svg-chart-wrap">
+            <div class="bv-chart-meta">
+              <span>Bengaluru Basket Share</span>
+              <span id="chartTgtShare">Mumbai Basket Share</span>
+            </div>
+            <div class="bv-bar-track">
+              <div class="bv-bar-blr" id="barBlrShare" style="width: 41%;"></div>
+              <div class="bv-bar-tgt" id="barTgtShare" style="width: 59%;"></div>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:0.72rem; color:var(--slate-muted); font-family:var(--f-mono);">
+              <span id="pctBlrLabel">41% Bengaluru Share</span>
+              <span id="pctTgtLabel">59% Total Basket</span>
+            </div>
+          </div>
+
+          <!-- NEW PERSONALIZED WEALTH CALLOUT: 5-Year Compounding Wealth Difference -->
+          <div class="bv-wealth-projection-card">
+            <span class="bv-wealth-tag">Personal Wealth Differential:</span>
+            <div class="bv-wealth-value" id="monthlySavingsVal">+₹24,700 / mo</div>
+            <div class="bv-wealth-note" id="wealthProjectionNote">
+              Investing this monthly relocation surplus in an index SIP at 12% CAGR yields approximately <strong>₹19.8 Lakhs in 5 years</strong>.
+            </div>
+          </div>
+
+          <!-- Itemized Breakdown Lines with Proportional Dual Bars -->
+          <div class="bv-ledger-breakdown" id="ledgerBreakdownRows">
+            <!-- Dynamically populated via script -->
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="bv-ledger-buttons">
+            <button type="button" class="bv-btn bv-btn-primary" id="btnCopyReport">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"></path></svg>
+              <span>Copy Breakdown</span>
+            </button>
+            <button type="button" class="bv-btn bv-btn-ghost" id="btnResetTool">
+              Reset
+            </button>
+          </div>
+
+        </div>
+      </aside>
+
+    </div>
+
+    <!-- ======================================================================
+         SECTION 1: 2027 BENGALURU LOCALITY RENTAL STRATA MATRIX
+         ====================================================================== -->
+    <section class="bv-rich-section">
+      <div class="bv-section-lead">
+        <h2>2027 Bengaluru Micro-Market Rental &amp; Locality Matrix</h2>
+        <p>Benchmark your expected housing expenditure by IT cluster, transit access, and deposit standards.</p>
+      </div>
+
+      <div class="bv-table-container">
+        <table class="bv-matrix-table">
+          <thead>
+            <tr>
+              <th>Locality &amp; Zone</th>
+              <th>Tier</th>
+              <th>Avg. 1BHK Rent</th>
+              <th>Avg. 2BHK Rent</th>
+              <th>Security Deposit</th>
+              <th>Key Metro / Transit Link</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Outer Ring Road (Bellandur, Marathahalli)</strong></td>
+              <td><span class="bv-badge-locality tag-it">Tech Epicenter</span></td>
+              <td class="u-mono">₹24,000 – ₹28,000</td>
+              <td class="u-mono">₹42,000 – ₹54,000</td>
+              <td>3–4 Months [1]</td>
+              <td>ORR Blue Line Metro &amp; BMTC Vajra Feeder [6, 7]</td>
+            </tr>
+            <tr>
+              <td><strong>Indiranagar &amp; Koramangala</strong></td>
+              <td><span class="bv-badge-locality tag-prime">Prime / Lifestyle</span></td>
+              <td class="u-mono">₹30,000 – ₹38,000</td>
+              <td class="u-mono">₹55,000 – ₹72,000</td>
+              <td>4–5 Months</td>
+              <td>Purple Line (Swami Vivekananda / Indiranagar) [8]</td>
+            </tr>
+            <tr>
+              <td><strong>HSR Layout &amp; Sarjapur Road</strong></td>
+              <td><span class="bv-badge-locality tag-it">Startup Corridor</span></td>
+              <td class="u-mono">₹22,000 – ₹27,000</td>
+              <td class="u-mono">₹38,000 – ₹48,000</td>
+              <td>3–4 Months [1]</td>
+              <td>Silk Board Interchange / Yellow Line [3, 9]</td>
+            </tr>
+            <tr>
+              <td><strong>Whitefield (ITPB, Kadugodi, Hope Farm)</strong></td>
+              <td><span class="bv-badge-locality tag-it">Integrated Tech</span></td>
+              <td class="u-mono">₹18,000 – ₹24,000</td>
+              <td class="u-mono">₹32,000 – ₹44,000</td>
+              <td>3–4 Months [1]</td>
+              <td>Whitefield (Kadugodi) Purple Line Metro [10, 11]</td>
+            </tr>
+            <tr>
+              <td><strong>Electronic City (Phases 1 &amp; 2)</strong></td>
+              <td><span class="bv-badge-locality tag-budget">Affordable Tech</span></td>
+              <td class="u-mono">₹14,000 – ₹18,000</td>
+              <td class="u-mono">₹24,000 – ₹32,000</td>
+              <td>2–3 Months</td>
+              <td>Yellow Line Elevated Metro (Bommasandra) [3, 4]</td>
+            </tr>
+            <tr>
+              <td><strong>North Bengaluru (Hebbal, Thanisandra)</strong></td>
+              <td><span class="bv-badge-locality tag-prime">Airport Belt</span></td>
+              <td class="u-mono">₹19,000 – ₹25,000</td>
+              <td class="u-mono">₹34,000 – ₹46,000</td>
+              <td>3–4 Months</td>
+              <td>Airport Blue Line &amp; Outer Ring Expressway [6]</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 2: RELOCATION PLAYBOOK (6 ACTIONABLE HACKS FOR 2027)
+         ====================================================================== -->
+    <section class="bv-rich-section">
+      <div class="bv-section-lead">
+        <h2>Bengaluru Relocation Playbook: 6 Pro Cost Hacks for 2027</h2>
+        <p>Proven operational tactics to maximize your retained savings and sidestep common newcomer budget traps.</p>
+      </div>
+
+      <div class="bv-hacks-grid">
+        <div class="bv-hack-card">
+          <span class="bv-hack-num">01</span>
+          <h3>Lock 3-Month Security Deposits</h3>
+          <p>Never accept outdated 10-month rental deposit demands. Cite standard Karnataka RERA model agreements and institutional brokerage contracts to cap deposits at 3 to 4 months of monthly rent [1].</p>
+        </div>
+
+        <div class="bv-hack-card">
+          <span class="bv-hack-num">02</span>
+          <h3>Verify Cauvery Stage V Connections</h3>
+          <p>Before signing an agreement, verify whether the apartment society has an active BWSSB Cauvery Stage V connection [2]. Tanker-dependent societies frequently bill ₹4,000 to ₹7,000/month in fluctuating water surcharges.</p>
+        </div>
+
+        <div class="bv-hack-card">
+          <span class="bv-hack-num">03</span>
+          <h3>Adopt Namma Metro Smart Passes</h3>
+          <p>Bypass auto surge charges of ₹120–₹180 for 3 km trips. Utilizing Namma Metro smartcards with feeder buses slashes monthly commute expenditure by over ₹5,000 while insulating you from traffic jams [3, 4].</p>
+        </div>
+
+        <div class="bv-hack-card">
+          <span class="bv-hack-num">04</span>
+          <h3>Leverage Hyper-Local Cook Collectives</h3>
+          <p>Instead of hiring an individual private cook for ₹9,000/month, join apartment floor collectives where dedicated cooks serve 3–4 adjacent flats for ₹3,500–₹4,500 per household.</p>
+        </div>
+
+        <div class="bv-hack-card">
+          <span class="bv-hack-num">05</span>
+          <h3>Audit BESCOM Slab Tariff Tariffs</h3>
+          <p>Ensure your rental unit has a dedicated LT-2(a) domestic BESCOM digital meter. Avoid flat-rate sub-meter arrangements from landlords that often mark up kilowatt-hour power rates by 25% to 40%.</p>
+        </div>
+
+        <div class="bv-hack-card">
+          <span class="bv-hack-num">06</span>
+          <h3>Balance Quick-Commerce Usage</h3>
+          <p>Quick-commerce delivery fees, surges, and handling costs add ₹2,000–₹3,500 to monthly grocery bills. Pair weekly wholesale bulk delivery (DMart Ready, BigBasket) with 10-minute apps reserved strictly for emergencies.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 3: INTERACTIVE MONTHLY LEAK DETECTOR & SAVINGS SWITCHER
+         ====================================================================== -->
+    <section class="bv-rich-section">
+      <div class="bv-section-lead">
+        <h2>Interactive Expense Leak Detector &amp; Monthly Optimizer</h2>
+        <p>Toggle these proven lifestyle switches to discover how much money you can immediately reclaim every month in Bengaluru.</p>
+      </div>
+
+      <div class="bv-leak-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+          <strong style="font-size:1rem; color:var(--ink);">Select Your Relocation Optimizations:</strong>
+          <span style="font-size:0.85rem; font-family:var(--f-mono); font-weight:700; color:var(--accent);">Potential Monthly Reclaim: <span id="leakTotalSaved">₹14,500</span>/mo</span>
+        </div>
+
+        <div class="bv-leak-grid" id="leakCheckboxGrid">
+          <label class="bv-leak-item">
+            <input type="checkbox" class="bv-leak-check" data-amt="5200" checked="">
+            <div class="bv-leak-content">
+              <span class="bv-leak-title">Switch daily cab surges to Metro Smartcard</span>
+              <span class="bv-leak-savings">Saves ~₹5,200 / month</span>
+            </div>
+          </label>
+
+          <label class="bv-leak-item">
+            <input type="checkbox" class="bv-leak-check" data-amt="3800" checked="">
+            <div class="bv-leak-content">
+              <span class="bv-leak-title">Choose Cauvery piped society over tanker water</span>
+              <span class="bv-leak-savings">Saves ~₹3,800 / month</span>
+            </div>
+          </label>
+
+          <label class="bv-leak-item">
+            <input type="checkbox" class="bv-leak-check" data-amt="3500" checked="">
+            <div class="bv-leak-content">
+              <span class="bv-leak-title">Cook + Meal prep over daily food ordering</span>
+              <span class="bv-leak-savings">Saves ~₹3,500 / month</span>
+            </div>
+          </label>
+
+          <label class="bv-leak-item">
+            <input type="checkbox" class="bv-leak-check" data-amt="2000" checked="">
+            <div class="bv-leak-content">
+              <span class="bv-leak-title">Wholesale grocery buying over quick-commerce</span>
+              <span class="bv-leak-savings">Saves ~₹2,000 / month</span>
+            </div>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 4: 10 COMPREHENSIVE 2027 FAQS (ACCORDIONS + JSON-LD SCHEMA)
+         ====================================================================== -->
+    <section class="bv-rich-section">
+      <div class="bv-section-lead">
+        <h2>Frequently Asked Questions (2027 Living Guide)</h2>
+        <p>In-depth insights into rental realities, commute patterns, household wages, and city-to-city comparisons.</p>
+      </div>
+
+      <div class="bv-faq-stack">
+
+        <!-- FAQ 1 -->
+        <details class="bv-faq-card" open="">
+          <summary class="bv-faq-summary">1. What is the average monthly cost of living in Bengaluru for a single person / bachelor in 2027?</summary>
+          <div class="bv-faq-content">
+            For a single working professional sharing a 2BHK or occupying an independent 1BHK in major tech hubs (Outer Ring Road, Whitefield, or Electronic City), the total monthly outlay ranges from <strong>₹42,000 to ₹58,000</strong>. This estimate covers rent (₹20,000–₹26,000), groceries and quick-commerce (₹8,000–₹10,000), Metro and rideshare commutes (₹4,000–₹5,000), BESCOM electricity and high-speed fiber (₹3,500), weekend dining/breweries (₹6,000–₹8,000), and shared maid/cook services (₹4,000).
+          </div>
+        </details>
+
+        <!-- FAQ 2 -->
+        <details class="bv-faq-card">
+          <summary class="bv-faq-summary">2. How does Bengaluru's cost of living compare to Mumbai in 2027?</summary>
+          <div class="bv-faq-content">
+            Mumbai remains <strong>35% to 48% more expensive</strong> than Bengaluru overall. While everyday groceries and local transport (Mumbai Suburban Railway / BEST) are affordable, residential real estate costs per square foot in Mumbai are more than double. In Bengaluru, ₹45,000/month rents a modern 2BHK in a full-amenity gated community near tech parks, whereas an equivalent apartment in Bandra, BKC, or Powai commands ₹75,000 to ₹1,10,000/month.
+          </div>
+        </details>
+
+        <!-- FAQ 3 -->
+        <details class="bv-faq-card">
+          <summary class="bv-faq-summary">3. Is Hyderabad cheaper to live in than Bengaluru for IT professionals?</summary>
+          <div class="bv-faq-content">
+            Yes, Hyderabad is approximately <strong>8% to 15% cheaper</strong> than Bengaluru. The primary driver of this disparity is residential housing in IT corridors: renting in HITEC City, Gachibowli, or Financial District typically costs 12% to 20% less than equivalent housing in Indiranagar, Koramangala, or Bellandur. However, utilities, high-speed fiber broadband, branded groceries, and private schooling costs are virtually identical between both cities.
+          </div>
+        </details>
+
+        <!-- FAQ 4 -->
+        <details class="bv-faq-card">
+          <summary class="bv-faq-summary">4. How much annual gross salary (CTC) is required for a family of 3 to live comfortably in Bengaluru?</summary>
+          <div class="bv-faq-content">
+            A family of three (two adults and one school-going child) requires a combined household gross income of <strong>₹20,00,000 to ₹25,00,000 CTC</strong> (equivalent to a net in-hand of ₹1,20,000 to ₹1,55,000 per month). This supports a 3BHK gated apartment rental (₹55,000–₹68,000), international/CBSE school tuition and transport (₹15,000–₹22,000/month amortized), full-time domestic cook and maid services (₹12,000–₹15,000), car fuel and weekend recreation, while preserving a healthy 20% savings buffer.
+          </div>
+        </details>
+
+        <!-- FAQ 5 -->
+        <details class="bv-faq-card">
+          <summary class="bv-faq-summary">5. What are the typical house rental security deposit norms across Bengaluru in 2027?</summary>
+          <div class="bv-faq-content">
+            Bengaluru's infamous historic 10-month security deposit expectation has largely transitioned down to <strong>3 to 5 months of rent</strong> [1]. Standardized institutional leasing contracts, tenant advocacy under Karnataka RERA model agreements, and modern rental platforms have codified this shift across tech corridors such as Sarjapur Road, Whitefield, and Bellandur, substantially lowering the initial capital barrier for relocating tech workers [1].
+          </div>
+        </details>
+
+        <!-- FAQ 6 -->
+        <details class="bv-faq-card">
+          <summary class="bv-faq-summary">6. How have Cauvery Stage V and tanker regulations impacted monthly maintenance bills?</summary>
+          <div class="bv-faq-content">
+            The operational commissioning of Cauvery Stage V water supply across 110 peripheral civic wards has substantially mitigated the chronic summer water tanker crisis [2]. In 2023–2024, high-rises along Sarjapur and Varthur routinely billed residents ₹5,000 to ₹8,000 monthly for commercial water tankers. With piped BWSSB connections now active, society maintenance charges have stabilized to standard facility upkeep rates (typically ₹3.50 to ₹4.50 per sq. ft.).
+          </div>
+        </details>
+
+        <!-- FAQ 7 -->
+        <details class="bv-faq-card">
+          <summary class="bv-faq-summary">7. Which neighborhoods in Bengaluru offer the best balance between rent and tech corridor proximity?</summary>
+          <div class="bv-faq-content">
+            <strong>Electronic City (Phases 1 &amp; 2):</strong> Most affordable tech hub; 1BHKs average ₹14,000–₹18,000, connected by the elevated expressway and Namma Metro Yellow Line.<br>
+            <strong>Whitefield &amp; Kadugodi:</strong> Excellent family amenities and Purple Line Metro connectivity; 2BHKs range from ₹32,000–₹42,000.<br>
+            <strong>HSR Layout (Sectors 1–7):</strong> Startup epicenter with top food culture; mid-to-high rents (2BHKs ₹38,000–₹52,000).<br>
+            <strong>Hebbal &amp; Thanisandra (North Bengaluru):</strong> Fast-growing corridor near Manyata Tech Park and Airport Road; offers newer construction with competitive per-square-foot pricing.
+          </div>
+        </details>
+
+        <!-- FAQ 8 -->
+        <details class="bv-faq-card">
+          <summary class="bv-faq-summary">8. How much does a working tech couple spend on dining, groceries, and nightlife in Bengaluru?</summary>
+          <div class="bv-faq-content">
+            A working dual-income couple typically expends <strong>₹28,000 to ₹36,000 per month</strong> across food and social living. This includes ₹14,000–₹18,000 on fresh groceries and 10-minute quick-commerce deliveries (Blinkit, Zepto, Instamart), and ₹14,000–₹18,000 on weekend dining, specialty third-wave coffee shops, craft microbreweries in Indiranagar/Koramangala, and periodic food delivery orders (Swiggy/Zomato).
+          </div>
+        </details>
+
+        <!-- FAQ 9 -->
+        <details class="bv-faq-card">
+          <summary class="bv-faq-summary">9. Does using the expanded Namma Metro network significantly lower monthly transportation costs?</summary>
+          <div class="bv-faq-content">
+            Yes. Daily commuters switching from app-based auto-rickshaws or cabs (Ola/Uber) to Namma Metro save between <strong>₹4,500 and ₹8,000 per month</strong>, while cutting peak-hour travel times by 40% to 60%. With full integration of the Purple Line, Green Line, Yellow Line (Silk Board–Bommasandra), and Phase 2 Pink Line corridors, a monthly smartcard pass typically costs only ₹1,800 to ₹2,400 for comprehensive cross-city commuting [3, 4, 5].
+          </div>
+        </details>
+
+        <!-- FAQ 10 -->
+        <details class="bv-faq-card">
+          <summary class="bv-faq-summary">10. What is the difference between living in Electronic City vs. Indiranagar or Koramangala?</summary>
+          <div class="bv-faq-content">
+            Living in prime cultural hubs like Indiranagar or Koramangala commands a <strong>30% to 45% premium</strong> over Electronic City. A 2BHK in Indiranagar commands ₹45,000 to ₹65,000/month due to unmatched walkability, legacy tree-lined avenues, boutique retail, and premier dining. In contrast, an equivalent 2BHK in Electronic City rents for ₹24,000 to ₹34,000/month, making it ideal for cost-conscious engineers working in surrounding campus parks who prioritize spacious living over nightlife proximity.
+          </div>
+        </details>
+
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<!-- Structured Schema for 2027 Search Crawlers (WebApplication + 10 Full FAQs) -->
+
+
+<!-- Vanilla Controller -->
