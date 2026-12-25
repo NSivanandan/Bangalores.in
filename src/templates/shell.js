@@ -158,6 +158,15 @@ export function navbar(activeHref, catalog = []) {
 
 function footer(activeHref) {
   const isActive = href => href === activeHref || (href !== '/' && activeHref.startsWith(href));
+  const toolCategories = SITE.toolGroups.filter(g => g.id !== 'all');
+  const importantPages = [
+    { label: 'About us', href: '/about-us/' },
+    { label: 'Author', href: SITE.authorCanonical },
+    { label: 'Services', href: '/services/' },
+    { label: 'Contact us', href: '/contact-us/' },
+    { label: 'Privacy policy', href: '/privacy-policy/' },
+    { label: 'Terms and conditions', href: '/terms-conditions/' }
+  ];
   return `<footer class="site-footer">
     <div class="wrap">
       <div class="footer-card">
@@ -169,23 +178,25 @@ function footer(activeHref) {
           <div>
             <div class="footer-head">Explore</div>
             <ul class="footer-links">
-              ${SITE.nav.slice(0, 3).map(n => `<li><a href="${n.href}"${isActive(n.href) ? ' aria-current="page"' : ''}>${esc(n.label)}</a></li>`).join('')}
+              ${toolCategories.map(c => `<li><a href="${categoryHref(c.id)}"${isActive(categoryHref(c.id)) ? ' aria-current="page"' : ''}>${esc(c.label)}</a></li>`).join('')}
             </ul>
           </div>
           <div>
             <div class="footer-head">More</div>
             <ul class="footer-links">
-              ${SITE.nav.slice(3).map(n => `<li><a href="${n.href}"${isActive(n.href) ? ' aria-current="page"' : ''}>${esc(n.label)}</a></li>`).join('')}
-              <li><a href="/archive/">Full archive</a></li>
-              <li><a href="/guides/">City guides</a></li>
-              <li><a href="mailto:${SITE.contactEmail}">Contact us</a></li>
+              ${importantPages.map(n => `<li><a href="${n.href}"${isActive(n.href) ? ' aria-current="page"' : ''}>${esc(n.label)}</a></li>`).join('')}
               <li><a href="#top">Back to top ↑</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="footer-head">Connect</div>
+            <ul class="footer-links footer-socials">
+              ${SITE.authorProfiles.map(p => `<li><a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(p.label)} — ${esc(p.handle)}">${esc(p.label)}</a></li>`).join('')}
             </ul>
           </div>
         </div>
         <div class="footer-bottom">
-          <span>© <span id="year-copy">2026</span> ${SITE.name} · Part of <a href="https://shaynly.com" rel="noopener">${SITE.org}</a></span>
-          <span class="mono">Semantic HTML5 · Zero bloat</span>
+          <span>© 2027 ${SITE.name} · Part of <a href="https://shaynly.com/" rel="noopener">${SITE.org}</a></span>
         </div>
       </div>
     </div>

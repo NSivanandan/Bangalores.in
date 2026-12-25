@@ -586,12 +586,16 @@
       .footer-card { background: var(--bg-surface); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--sh-card); padding: 1.75rem; }
       @media (min-width: 768px) { .footer-card { padding: 2.25rem 2.5rem; } }
       .footer-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
-      @media (min-width: 720px) { .footer-grid { grid-template-columns: minmax(0, 1.5fr) repeat(2, minmax(0, 1fr)); } }
+      @media (min-width: 720px) { .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+      @media (min-width: 1024px) { .footer-grid { grid-template-columns: minmax(0, 1.25fr) repeat(3, minmax(0, 1fr)); gap: 2rem; } }
       .footer-head { font-size: var(--fs-xs); font-weight: 700; color: var(--ink); margin-bottom: 0.7rem; }
       .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.35rem; }
       .footer-links a { font-size: var(--fs-sm); color: var(--muted); min-height: 32px; display: inline-flex; align-items: center; }
       .footer-links a:hover { color: var(--accent); }
-      .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid var(--line); font-size: var(--fs-xs); color: var(--muted); }
+      .footer-socials a { font-size: var(--fs-xs); }
+      .footer-bottom { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid var(--line); font-size: var(--fs-xs); color: var(--muted); }
+      .footer-bottom a { color: var(--accent); text-decoration: none; font-weight: 600; }
+      .footer-bottom a:hover { text-decoration: underline; }
 
       /* Toast & Native Dialogs */
       .toast {

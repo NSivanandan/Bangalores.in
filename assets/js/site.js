@@ -83,8 +83,6 @@
   };
   tickIST();
   if (ist) setInterval(tickIST, 30000);
-  const year = $('#year-copy');
-  if (year) year.textContent = new Date().getFullYear();
 
   /* Arrow-key navigation for tablists */
   const bindTablistKeys = (box, sel) => box?.addEventListener('keydown', e => {
