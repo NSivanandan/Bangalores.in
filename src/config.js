@@ -90,13 +90,13 @@ export const SITE = {
   heroSub: 'Zero-bloat Bengaluru utilities served from the edge. Estimate BESCOM bills, calculate BBMP property tax, compare living costs, benchmark salaries and model property ROI on any device — free, instant and private.',
   nav: [
     { label: 'Home', href: '/' },
-    { label: 'Tool Categories', href: '/tools/', menu: 'tools' },
+    { label: 'Tools', href: '/tools/', menu: 'tools' },
     { label: 'Articles', href: '/articles/', menu: 'articles' },
     { label: 'About', href: '/about-us/' }
   ],
   dock: [
     { label: 'Home', href: '/', icon: 'home' },
-    { label: 'Categories', href: '/tools/', icon: 'categories' },
+    { label: 'Tools', href: '/tools/', icon: 'categories' },
     { label: 'Articles', href: '/articles/', icon: 'guide' },
     { label: 'About', href: '/about-us/', icon: 'about' }
   ],

@@ -40,7 +40,7 @@ function toolCatalog(tools) {
       <h2 id="catalog-heading" class="section-label__title"><span class="section-label__num">02</span>All Tools</h2>
       <div class="row-end" style="gap:0.85rem;">
         <span class="mono" id="tool-count" aria-live="polite">${tools.length} tools</span>
-        <a href="/tools/" class="tile-link">Tool categories →</a>
+        <a href="/tools/" class="tile-link">Browse tools →</a>
       </div>
     </div>
     <div class="tool-catalog">

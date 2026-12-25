@@ -28,9 +28,9 @@ export function renderCategory({ kind, categoryId, catalog }) {
   else if (isArticles) items = catalog.filter(p => p.kind === 'guide');
   else if (cat !== 'all') items = catalog.filter(p => p.category === cat);
 
-  const heading = isTools ? 'Tool Categories' : isArticles ? 'Articles' : cat !== 'all' ? categoryLabel(cat) : 'Full Archive';
+  const heading = isTools ? 'Tools' : isArticles ? 'Articles' : cat !== 'all' ? categoryLabel(cat) : 'Full Archive';
   const intro = isTools
-    ? `All ${items.length} free Bengaluru calculators and live utilities, organized by category.`
+    ? `All ${items.length} free Bengaluru calculators and live utilities, organized into ${SITE.toolGroups.length - 1} categories.`
     : isArticles
       ? 'Neighborhood deep-dives, heritage walks, city history and practical guides to living in Bengaluru.'
       : cat !== 'all'

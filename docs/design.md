@@ -152,10 +152,10 @@ body::before {
 
 1. **Sticky Pill Navbar (`.nav-capsule`)**
    - Max-width `1060px`, centered, `border-radius: 999px`, solid `#FFFFFF`.
-   - Houses Brand + isometric emblem, sliding pill navigation indicator (`.sliding-pill` synced via `ResizeObserver`), `Tool Categories` and `Articles` category dropdowns, `Search (⌘K)` trigger, and mobile drawer trigger.
+   - Houses Brand + isometric emblem, sliding pill navigation indicator (`.sliding-pill` synced via `ResizeObserver`), `Tools` (5 categories + all tool links) and `Articles` dropdowns, `Search (⌘K)` trigger, and mobile drawer trigger.
    - Bottom-edge `2px` scroll progress bar (`transform: scaleX(...)`).
 2. **Floating Bottom Dock (`.floating-dock`)**
-   - Fixed at `bottom: max(12px, env(safe-area-inset-bottom))` for one-thumb mobile switching (`Home`, `Categories`, `Articles`, `About`).
+   - Fixed at `bottom: max(12px, env(safe-area-inset-bottom))` for one-thumb mobile switching (`Home`, `Tools`, `Articles`, `About`).
    - Animated dark pill indicator (`.dock-indicator`) slides smoothly under the active tab.
 3. **Hero Stack (`.hero-stage`)**
    - Rotated back plate (`rotate(-3.5deg)`) behind the primary dark slate card (`.hero-main-card`) with a subtle gradient border (`background-clip: padding-box, border-box`).
