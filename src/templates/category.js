@@ -1,27 +1,55 @@
 import { esc, adSlot } from './shell.js';
 import { SITE } from '../config.js';
-import { archiveCard, breadcrumb } from './cards.js';
+import { archiveCard, breadcrumb, categoryLabel, categoryHref } from './cards.js';
+
+function categoryTiles(catalog) {
+  const groups = SITE.toolGroups.filter(g => g.id !== 'all');
+  return `<div class="cat-tiles" aria-label="Browse tools by category">
+    ${groups.map(g => {
+      const count = catalog.filter(p => p.kind === 'tool' && p.category === g.id).length;
+      return `<a class="cat-tile" href="${categoryHref(g.id)}">
+        <span class="mono cat-tile__count">${count} ${count === 1 ? 'tool' : 'tools'}</span>
+        <strong>${esc(g.label)}</strong>
+        <span class="cat-tile__blurb">${esc(g.blurb || '')}</span>
+        <span class="tile-link">Browse category →</span>
+      </a>`;
+    }).join('')}
+  </div>`;
+}
 
 export function renderCategory({ kind, categoryId, catalog }) {
   const isTools = kind === 'tools';
+  const isArticles = kind === 'articles' || kind === 'guides';
   const isArchive = kind === 'archive';
   const valid = new Set(SITE.categories.map(c => c.id));
   const cat = valid.has(categoryId) ? categoryId : 'all';
   let items = catalog;
   if (isTools) items = catalog.filter(p => p.kind === 'tool');
-  else if (kind === 'guides') items = catalog.filter(p => p.kind === 'guide');
+  else if (isArticles) items = catalog.filter(p => p.kind === 'guide');
   else if (cat !== 'all') items = catalog.filter(p => p.category === cat);
 
-  const heading = isTools ? 'Tools & Calculators' : kind === 'guides' ? 'Guides & Stories' : 'Full Archive';
-  const intro = isTools ? 'Live, dependency-free Bengaluru calculators — tariff slabs, tax, salaries, budgets and more.'
-    : kind === 'guides' ? 'Neighborhood deep-dives, heritage walks, city history and practical guides to living in Bengaluru.'
-    : 'Every calculator, guide and page on Bangalore Vibe in one filterable index.';
-  const baseHref = '/' + kind + '/';
+  const heading = isTools ? 'Tool Categories' : isArticles ? 'Articles' : cat !== 'all' ? categoryLabel(cat) : 'Full Archive';
+  const intro = isTools
+    ? `All ${items.length} free Bengaluru calculators and live utilities, organized by category.`
+    : isArticles
+      ? 'Neighborhood deep-dives, heritage walks, city history and practical guides to living in Bengaluru.'
+      : cat !== 'all'
+        ? `Browse every tool and article filed under ${categoryLabel(cat)} on ${SITE.name}.`
+        : 'Every calculator, article and page on Bangalore Vibe in one filterable index.';
+  const baseHref = '/' + (kind === 'guides' ? 'guides' : kind === 'archive' ? 'archive' : kind) + '/';
 
-  const chips = isArchive ? `<div class="filter-chips" role="group" aria-label="Filter archive by topic">
-    ${SITE.categories.map(c => `<a href="${c.id === 'all' ? baseHref : '/archive/category-' + c.id + '/'}"
+  const articleCategories = SITE.categories.filter(c => c.id !== 'all' && !SITE.toolGroups.some(g => g.id === c.id));
+  const chips = isArchive
+    ? `<div class="filter-chips" role="group" aria-label="Filter archive by category">
+    ${SITE.categories.map(c => `<a href="${c.id === 'all' ? baseHref : categoryHref(c.id)}"
       class="filter-chip${cat === c.id ? ' is-active' : ''}"${cat === c.id ? ' aria-current="true"' : ''}>${esc(c.label)}</a>`).join('')}
-  </div>` : '';
+  </div>`
+    : isArticles
+      ? `<div class="filter-chips" role="group" aria-label="Filter articles by category">
+    <a href="${baseHref}" class="filter-chip is-active" aria-current="true">All articles</a>
+    ${articleCategories.filter(c => c.id !== 'about').map(c => `<a href="${categoryHref(c.id)}" class="filter-chip">${esc(c.label)}</a>`).join('')}
+  </div>`
+      : '';
 
   return `<div class="wrap">
     <div class="bv-page-crumb">${breadcrumb([{ label: 'Home', href: '/' }, { label: heading }])}</div>
@@ -39,6 +67,7 @@ export function renderCategory({ kind, categoryId, catalog }) {
       <p class="hero-sub" style="margin:0; max-width:60ch;">${esc(intro)}</p>
     </div>
     ${adSlot('homeTop', { minHeight: 120, label: 'Advertisement' })}
+    ${isTools ? categoryTiles(catalog) : ''}
     ${chips}
     <div class="archive-grid" style="margin-top:1.5rem;">
       ${items.map((p, i) => archiveCard(p, i)).join('')}

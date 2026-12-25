@@ -1,5 +1,5 @@
 import { esc, adSlot } from './shell.js';
-import { breadcrumb, kindLabel, isoCover } from './cards.js';
+import { breadcrumb, kindLabel, isoCover, categoryLabel, categoryHref } from './cards.js';
 import { SITE } from '../config.js';
 
 /** Convert extracted standalone content into a clean fragment for the shared shell. */
@@ -19,12 +19,17 @@ export function renderDetail({ page, catalog }) {
   const href = '/' + page.slug + '/';
   const crumbs = [
     { label: 'Home', href: '/' },
-    { label: isTool ? 'Tools' : page.kind === 'page' ? 'About' : 'Guides', href: isTool ? '/tools/' : page.kind === 'page' ? '/about-us/' : '/guides/' },
+    { label: isTool ? categoryLabel(page.category) : page.kind === 'page' ? 'About' : 'Articles',
+      href: isTool ? categoryHref(page.category) : page.kind === 'page' ? '/about-us/' : '/articles/' },
     { label: page.shortTitle }
   ];
-  const related = catalog
-    .filter(p => p.slug !== page.slug && (p.category === page.category || p.kind === page.kind))
-    .slice(0, 3);
+  /* Suggest same-category tools first (or same-category articles), then fill up
+     to three with other items of the same kind so the grid never looks sparse. */
+  const sameKind = catalog.filter(p => p.slug !== page.slug && p.kind === page.kind);
+  const related = [
+    ...sameKind.filter(p => p.category === page.category),
+    ...sameKind.filter(p => p.category !== page.category)
+  ].slice(0, 3);
 
   return `<div class="wrap bv-content-shell">
     <div class="bv-page-crumb">${breadcrumb(crumbs)}</div>
@@ -43,7 +48,7 @@ export function renderDetail({ page, catalog }) {
     ${adSlot('articleMid', { minHeight: 250, label: 'Advertisement' })}
     ${related.length ? `<section class="section-gap" aria-labelledby="related-heading">
       <div class="section-label"><h2 id="related-heading" class="section-label__title"><span class="section-label__num">→</span>Related on ${SITE.name}</h2>
-        <a href="/archive/" class="tile-link">Full archive →</a></div>
+        <a href="${categoryHref(page.category)}" class="tile-link">More in ${esc(categoryLabel(page.category))} →</a></div>
       <div class="related-grid">
         ${related.map(p => `<a class="related-card" href="/${p.slug}/">
           <span class="chip${p.kind === 'tool' ? '' : ' chip--copper'}">${esc(kindLabel(p))}</span>

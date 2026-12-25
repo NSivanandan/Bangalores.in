@@ -2,6 +2,25 @@
  * Single source of truth for site-wide configuration.
  * Edit here to change navigation, dock, contact details, or featured content.
  */
+const TOOL_GROUPS = [
+  { id: 'bills-tax', label: 'Bills & Tax', blurb: 'BESCOM tariffs, BBMP property tax and GST-ready bills.' },
+  { id: 'money', label: 'Money & Career', blurb: 'Salaries, budgets, investments, loans and financial planning.' },
+  { id: 'property', label: 'Property', blurb: 'Home loans, rent vs buy and real-estate ROI.' },
+  { id: 'creative', label: 'Design & Creative', blurb: 'Cards, QR codes, palettes, memes and signatures.' },
+  { id: 'fun', label: 'Fun & Quizzes', blurb: 'Daisy oracle, flames, love languages and numerology.' },
+  { id: 'wellness', label: 'Health & Fitness', blurb: 'BMI, BMR/TDEE, dosha, stress, sleep and running pace.' },
+  { id: 'productivity', label: 'Work & Dev', blurb: 'SEO checklists, timers, flashcards, habits and converters.' },
+  { id: 'business', label: 'Business & Ops', blurb: 'Pricing, inventory, marketing ROI, payroll and growth.' }
+];
+
+const ARTICLE_CATEGORIES = [
+  { id: 'history', label: 'History', blurb: 'Heritage sites, palace mysteries and Bengaluru’s past.' },
+  { id: 'civic', label: 'Civic', blurb: 'Metro, startups, markets and city life.' },
+  { id: 'culture', label: 'Culture', blurb: 'Food markets, nightlife and local traditions.' },
+  { id: 'lifestyle', label: 'Lifestyle', blurb: 'Neighborhoods and living in Bengaluru.' },
+  { id: 'about', label: 'About', blurb: 'About Bangalore Vibe, Shaynly and contact details.' }
+];
+
 export const SITE = {
   name: 'Bangalore Vibe',
   org: 'Shaynly',
@@ -69,26 +88,22 @@ export const SITE = {
   heroSub: 'Zero-bloat Bengaluru utilities served from the edge. Estimate BESCOM bills, calculate BBMP property tax, compare living costs, benchmark salaries and model property ROI on any device — free, instant and private.',
   nav: [
     { label: 'Home', href: '/' },
-    { label: 'Tools', href: '/tools/' },
-    { label: 'Guides', href: '/guides/' },
-    { label: 'Archive', href: '/archive/' },
+    { label: 'Tool Categories', href: '/tools/', menu: 'tools' },
+    { label: 'Articles', href: '/articles/', menu: 'articles' },
     { label: 'About', href: '/about-us/' }
   ],
   dock: [
     { label: 'Home', href: '/', icon: 'home' },
-    { label: 'Tools', href: '/tools/', icon: 'tool' },
-    { label: 'Guides', href: '/guides/', icon: 'guide' },
-    { label: 'Archive', href: '/archive/', icon: 'archive' },
+    { label: 'Categories', href: '/tools/', icon: 'categories' },
+    { label: 'Articles', href: '/articles/', icon: 'guide' },
     { label: 'About', href: '/about-us/', icon: 'about' }
   ],
+  /* Every tool gets its own `category:` matching a tool group; articles use the
+     article categories below. Category archive pages are built for each id. */
   categories: [
     { id: 'all', label: 'All' },
-    { id: 'tools', label: 'Tools' },
-    { id: 'history', label: 'History' },
-    { id: 'civic', label: 'Civic' },
-    { id: 'culture', label: 'Culture' },
-    { id: 'lifestyle', label: 'Lifestyle' },
-    { id: 'about', label: 'About' }
+    ...TOOL_GROUPS,
+    ...ARTICLE_CATEGORIES
   ],
   /* Tools highlighted in the home bento. Add any new tool slug here to promote it. */
   featuredSlugs: [
@@ -119,16 +134,10 @@ export const SITE = {
     html2canvas: '/assets/vendor/html2canvas.min.js',
     jspdf: '/assets/vendor/jspdf.umd.min.js'
   },
-  /* Groups used by the home tool catalog filter. Assign `group:` in src/content/<slug>.html. */
+  /* Tool categories — `group:` and `category:` in src/content/<slug>.html match
+     these ids, so filters, archive pages and related tools stay in sync. */
   toolGroups: [
     { id: 'all', label: 'All tools' },
-    { id: 'bills-tax', label: 'Bills & Tax' },
-    { id: 'money', label: 'Money & Career' },
-    { id: 'property', label: 'Property' },
-    { id: 'creative', label: 'Design & Creative' },
-    { id: 'fun', label: 'Fun & Quizzes' },
-    { id: 'wellness', label: 'Health & Fitness' },
-    { id: 'productivity', label: 'Work & Dev' },
-    { id: 'business', label: 'Business & Ops' }
-  ]
+    ...TOOL_GROUPS
+  ],
 };

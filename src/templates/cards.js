@@ -1,4 +1,5 @@
 import { esc } from './shell.js';
+import { SITE } from '../config.js';
 
 /** Isometric 4-tone inline SVG cover (design.md §2). */
 export function isoCover(tone = 'teal', variant = 0) {
@@ -18,9 +19,15 @@ export function isoCover(tone = 'teal', variant = 0) {
   </svg>`;
 }
 
-const TONE_BY_CAT = { tools: 'teal', history: 'copper', civic: 'sky', culture: 'copper', lifestyle: 'slate', about: 'teal' };
-const LABEL_BY_CAT = { tools: 'Tool', history: 'History', civic: 'Civic', culture: 'Culture', lifestyle: 'Lifestyle', about: 'About' };
-export const kindLabel = p => LABEL_BY_CAT[p.category] || (p.kind === 'tool' ? 'Tool' : p.kind === 'page' ? 'About' : 'Guide');
+const TONE_BY_CAT = {
+  'bills-tax': 'teal', money: 'sky', property: 'slate', creative: 'copper',
+  fun: 'copper', wellness: 'teal', productivity: 'sky', business: 'slate',
+  history: 'copper', civic: 'sky', culture: 'copper', lifestyle: 'slate', about: 'teal'
+};
+const LABEL_BY_CAT = Object.fromEntries(SITE.categories.map(c => [c.id, c.label]));
+export const categoryLabel = id => LABEL_BY_CAT[id] || id;
+export const categoryHref = id => `/archive/category-${id}/`;
+export const kindLabel = p => (p.kind === 'tool' ? categoryLabel(p.category) : LABEL_BY_CAT[p.category] || (p.kind === 'page' ? 'About' : 'Guide'));
 
 /** Reusable archive card (design.md §5 / §6 category template). */
 export function archiveCard(page, index = 0) {
@@ -36,7 +43,7 @@ export function archiveCard(page, index = 0) {
       <h3><a href="${href}" class="stretched">${esc(shortTitle(page.title))}</a></h3>
       <p>${esc(page.description)}</p>
     </div>
-    <div class="a-foot"><span class="mono">${page.kind === 'tool' ? 'Interactive' : 'Guide'}</span><span>${esc(page.category)}</span></div></div>
+    <div class="a-foot"><span class="mono">${page.kind === 'tool' ? 'Interactive' : 'Article'}</span><span>${esc(categoryLabel(page.category))}</span></div></div>
   </article>`;
 }
 

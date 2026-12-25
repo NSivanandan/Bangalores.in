@@ -3,15 +3,19 @@ import { esc, adSlot } from './shell.js';
 import { archiveCard, shortTitle, isoCover } from './cards.js';
 
 const GROUP_LABEL = id => (SITE.toolGroups.find(g => g.id === id) || {}).label || 'Tool';
+const BOLT = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path></svg>';
 const ICON_BY_GROUP = {
-  'bills-tax': '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path></svg>',
+  'bills-tax': BOLT,
   money: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>',
   property: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 10v10h14V10"></path></svg>',
   creative: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18"></path></svg>',
-  fun: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"></path></svg>'
+  fun: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"></path></svg>',
+  wellness: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="2 12 6 12 9 5 13 19 16 12 22 12"></polyline></svg>',
+  productivity: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15 14"></polyline></svg>',
+  business: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>'
 };
-const TONE_BY_GROUP = { 'bills-tax': 'teal', money: 'sky', property: 'slate', creative: 'copper', fun: 'copper' };
-const ICON_CLASS = { 'bills-tax': '', money: 'tile-icon--sky', property: 'tile-icon--neutral', creative: 'tile-icon--copper', fun: 'tile-icon--copper' };
+const TONE_BY_GROUP = { 'bills-tax': 'teal', money: 'sky', property: 'slate', creative: 'copper', fun: 'copper', wellness: 'teal', productivity: 'sky', business: 'slate' };
+const ICON_CLASS = { 'bills-tax': '', money: 'tile-icon--sky', property: 'tile-icon--neutral', creative: 'tile-icon--copper', fun: 'tile-icon--copper', wellness: '', productivity: 'tile-icon--sky', business: 'tile-icon--neutral' };
 
 /** Data-driven featured bento: add slugs to SITE.featuredSlugs to promote new tools. */
 function featuredTile(tool, index) {
@@ -37,7 +41,10 @@ function toolCatalog(tools) {
   return `<section class="section-gap" id="tool-catalog" aria-labelledby="catalog-heading">
     <div class="section-label">
       <h2 id="catalog-heading" class="section-label__title"><span class="section-label__num">02</span>All Tools</h2>
-      <span class="mono" id="tool-count" aria-live="polite">${tools.length} tools</span>
+      <div class="row-end" style="gap:0.85rem;">
+        <span class="mono" id="tool-count" aria-live="polite">${tools.length} tools</span>
+        <a href="/tools/" class="tile-link">Tool categories →</a>
+      </div>
     </div>
     <div class="tool-catalog">
       <div class="archive-bar">
@@ -137,7 +144,7 @@ export function renderHome(catalog) {
         <p class="tile-copy">New calculators and live utilities are added regularly. Have a civic math problem or a tool idea you would like to see here? Tell us what would help.</p>
         <div class="btn-row" style="margin-top:1.15rem;">
           <a href="/contact-us/" class="btn btn-glass btn--compact">Suggest a tool →</a>
-          <a href="/guides/" class="btn btn-glass btn--compact">City guides</a>
+          <a href="/articles/" class="btn btn-glass btn--compact">Articles</a>
         </div>
       </div><div class="detail-banner__art" aria-hidden="true">${isoCover('teal', 1)}</div></div>
     </section>

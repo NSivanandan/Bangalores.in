@@ -17,6 +17,8 @@ dist/         safe preview output (`npm run build`)
 
 **Single source of truth:** `src/content/` holds only page-specific markup, scoped CSS (`@layer components`) and app JS. Shared chrome, metadata, canonical/OG/Twitter tags, JSON-LD `@graph`, navigation, footer, dock and dialogs come from `src/templates/`. Nothing in `src/content/` repeats the design system CSS.
 
+**Categories & navigation:** every tool declares `group:` and `category:` matching one of the eight `SITE.toolGroups` ids in `src/config.js`; articles use the remaining `SITE.categories` ids. `/tools/` shows all tool categories, `/articles/` lists articles, and `/archive/category-<id>/` is the canonical category archive. The top menu and bottom dock use `Tool Categories` and `Articles`; the "Related on Bangalore Vibe" section on each detail page suggests same-category items first.
+
 ## Commands
 
 ```bash
@@ -61,7 +63,7 @@ The search dialog (`⌘K` / `Ctrl+K`) and `assets/js/search-index.js` are genera
 - Colors, shadows, type scale and radii: `assets/css/tokens.css` (`@layer tokens`)
 - Reset, base typography, layout: `assets/css/base.css`
 - Shared components: `assets/css/components.css`
-- Nav, dock, tool groups, featured tools, author social profiles, contact email, canonical origin: `src/config.js`
+- Nav, dock, tool categories, article categories, featured tools, author social profiles, contact email, canonical origin: `src/config.js`
 - Design specification and accessibility/SEO checklist: `design.md`
 
 ## Deploy

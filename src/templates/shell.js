@@ -26,11 +26,17 @@ const FAVICON = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' vi
 
 const DOCK_ICONS = {
   home: '<path d="M3 10.5 12 3l9 7.5"></path><path d="M5 10v10h14V10"></path>',
-  tool: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>',
+  categories: '<rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect>',
   guide: '<path d="M12 2 2 7l10 5 10-5-10-5Z"></path><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline>',
-  archive: '<rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect>',
   about: '<circle cx="12" cy="12" r="9"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line>'
 };
+
+const categoryHref = id => `/archive/category-${id}/`;
+const TOOL_CAT_IDS = new Set(SITE.toolGroups.filter(g => g.id !== 'all').map(g => g.id));
+const ARTICLE_CAT_IDS = new Set(SITE.categories.filter(c => c.id !== 'all' && !TOOL_CAT_IDS.has(c.id)).map(c => c.id));
+const navCategories = menu => menu === 'tools'
+  ? SITE.toolGroups.filter(g => g.id !== 'all').map(g => ({ id: g.id, label: g.label }))
+  : SITE.categories.filter(c => ARTICLE_CAT_IDS.has(c.id));
 
 function graphJsonLd(page, href) {
   const full = SITE.canonicalOrigin + href;
@@ -76,14 +82,37 @@ function graphJsonLd(page, href) {
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
 }
 
+function navDropdown(n) {
+  const cats = navCategories(n.menu);
+  const allLabel = n.menu === 'tools' ? 'Browse all tools' : 'Browse all articles';
+  return `<div class="nav-dropdown" id="nav-drop-${esc(n.menu)}" role="menu" aria-label="${esc(n.label)}">
+    <a href="${n.href}" class="nav-drop-all" role="menuitem">${allLabel} →</a>
+    <div class="nav-drop-grid">
+      ${cats.map(c => `<a href="${categoryHref(c.id)}" class="nav-drop-link" role="menuitem">${esc(c.label)}</a>`).join('')}
+    </div>
+  </div>`;
+}
+
 export function navbar(activeHref) {
-  const isActive = href => href === activeHref || (href !== '/' && activeHref.startsWith(href));
+  const catMatch = activeHref.match(/^\/archive\/category-([a-z0-9-]+)\/$/);
+  const activeCat = catMatch ? catMatch[1] : '';
+  const isActive = n => {
+    if (n.href === activeHref) return true;
+    if (n.href === '/') return false;
+    if (activeHref.startsWith(n.href)) return true;
+    if (n.menu === 'tools' && TOOL_CAT_IDS.has(activeCat)) return true;
+    if (n.menu === 'articles' && (activeHref === '/guides/' || ARTICLE_CAT_IDS.has(activeCat))) return true;
+    return false;
+  };
   return `<div class="nav-wrap" id="top">
     <header class="nav-capsule">
       <a href="/" class="brand" aria-label="${SITE.name} home">${BRAND_SVG()}<span>${SITE.name}</span></a>
       <nav class="nav-pills" id="top-nav-pills" aria-label="Primary navigation">
         <span class="sliding-pill" id="nav-indicator" aria-hidden="true"></span>
-        ${SITE.nav.map(n => `<a href="${n.href}" class="nav-pill"${isActive(n.href) ? ' aria-current="page"' : ''}>${esc(n.label)}</a>`).join('')}
+        ${SITE.nav.map(n => `<div class="nav-item">
+          <a href="${n.href}" class="nav-pill"${isActive(n) ? ' aria-current="page"' : ''}${n.menu ? ' aria-haspopup="true" aria-expanded="false" aria-controls="nav-drop-' + esc(n.menu) + '"' : ''}>${esc(n.label)}${n.menu ? '<svg class="nav-caret" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>' : ''}</a>
+          ${n.menu ? navDropdown(n) : ''}
+        </div>`).join('')}
       </nav>
       <div class="nav-actions">
         <button type="button" class="icon-pill" id="open-cmd" aria-label="Search tools and guides">
@@ -119,6 +148,8 @@ function footer(activeHref) {
             <div class="footer-head">More</div>
             <ul class="footer-links">
               ${SITE.nav.slice(3).map(n => `<li><a href="${n.href}"${isActive(n.href) ? ' aria-current="page"' : ''}>${esc(n.label)}</a></li>`).join('')}
+              <li><a href="/archive/">Full archive</a></li>
+              <li><a href="/guides/">City guides</a></li>
               <li><a href="mailto:${SITE.contactEmail}">Contact us</a></li>
               <li><a href="#top">Back to top ↑</a></li>
             </ul>
@@ -157,9 +188,13 @@ const DIALOGS = `<div id="toast" class="toast" role="status" aria-live="polite">
 <dialog id="menu-dialog" class="sheet-dialog" aria-label="Navigation menu">
   <div class="row-between"><strong style="font-family:var(--f-display); font-size:1.1rem;">Navigate</strong>
     <button type="button" class="icon-pill" id="close-menu" aria-label="Close menu">✕</button></div>
-  <ul class="sheet-nav">
-    ${SITE.nav.map(n => `<li><a href="${n.href}" class="sheet-link"><span>${esc(n.label)}</span><span>→</span></a></li>`).join('')}
-  </ul>
+  ${SITE.nav.map(n => n.menu ? `<div class="sheet-group">
+    <a href="${n.href}" class="sheet-link"><span>${esc(n.label)}</span><span>→</span></a>
+    <div class="sheet-subgrid" aria-label="${esc(n.label)} list">
+      ${navCategories(n.menu).map(c => `<a href="${categoryHref(c.id)}" class="sheet-sub">${esc(c.label)}</a>`).join('')}
+    </div>
+  </div>` : `<ul class="sheet-nav"><li><a href="${n.href}" class="sheet-link"><span>${esc(n.label)}</span><span>→</span></a></li></ul>`).join('')}
+  <ul class="sheet-nav"><li><a href="/archive/" class="sheet-link"><span>Full archive</span><span>→</span></a></li></ul>
 </dialog>`;
 
 export function documentShell({ page, href, bodyHtml, pageCss = '', pageJs = '', vendor = [] }) {

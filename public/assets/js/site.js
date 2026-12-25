@@ -128,7 +128,8 @@
       label.textContent = e.title;
       const meta = document.createElement('span');
       meta.className = 'cmd-result__meta';
-      meta.textContent = e.kind === 'tool' ? 'Tool' : e.kind === 'page' ? 'About' : 'Guide';
+      meta.textContent = e.kind === 'tool' ? (e.categoryLabel || 'Tool')
+        : e.kind === 'page' ? 'About' : (e.categoryLabel || 'Article');
       a.append(label, meta);
       li.appendChild(a);
       cmdList.appendChild(li);
@@ -154,6 +155,19 @@
       e.preventDefault();
       if (cmdDlg?.open) cmdDlg.close(); else openCmd();
     }
+  });
+
+  /* Desktop Tool Categories / Articles dropdown state */
+  $$('.nav-item').filter(el => el.querySelector('.nav-dropdown')).forEach(item => {
+    const link = item.querySelector('.nav-pill');
+    const setOpen = v => { item.classList.toggle('is-open', v); link?.setAttribute('aria-expanded', String(v)); };
+    item.addEventListener('mouseenter', () => setOpen(true));
+    item.addEventListener('mouseleave', () => setOpen(false));
+    item.addEventListener('focusin', () => setOpen(true));
+    item.addEventListener('focusout', e => { if (!item.contains(e.relatedTarget)) setOpen(false); });
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') document.activeElement?.blur?.();
   });
 
   /* Archive Grid / List view toggle */

@@ -55,7 +55,29 @@
 </svg><span>Bangalore Vibe</span></a>
       <nav class="nav-pills" id="top-nav-pills" aria-label="Primary navigation">
         <span class="sliding-pill" id="nav-indicator" aria-hidden="true"></span>
-        <a href="/" class="nav-pill">Home</a><a href="/tools/" class="nav-pill">Tools</a><a href="/guides/" class="nav-pill" aria-current="page">Guides</a><a href="/archive/" class="nav-pill">Archive</a><a href="/about-us/" class="nav-pill">About</a>
+        <div class="nav-item">
+          <a href="/" class="nav-pill">Home</a>
+          
+        </div><div class="nav-item">
+          <a href="/tools/" class="nav-pill" aria-haspopup="true" aria-expanded="false" aria-controls="nav-drop-tools">Tool Categories<svg class="nav-caret" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></a>
+          <div class="nav-dropdown" id="nav-drop-tools" role="menu" aria-label="Tool Categories">
+    <a href="/tools/" class="nav-drop-all" role="menuitem">Browse all tools →</a>
+    <div class="nav-drop-grid">
+      <a href="/archive/category-bills-tax/" class="nav-drop-link" role="menuitem">Bills &amp; Tax</a><a href="/archive/category-money/" class="nav-drop-link" role="menuitem">Money &amp; Career</a><a href="/archive/category-property/" class="nav-drop-link" role="menuitem">Property</a><a href="/archive/category-creative/" class="nav-drop-link" role="menuitem">Design &amp; Creative</a><a href="/archive/category-fun/" class="nav-drop-link" role="menuitem">Fun &amp; Quizzes</a><a href="/archive/category-wellness/" class="nav-drop-link" role="menuitem">Health &amp; Fitness</a><a href="/archive/category-productivity/" class="nav-drop-link" role="menuitem">Work &amp; Dev</a><a href="/archive/category-business/" class="nav-drop-link" role="menuitem">Business &amp; Ops</a>
+    </div>
+  </div>
+        </div><div class="nav-item">
+          <a href="/articles/" class="nav-pill" aria-current="page" aria-haspopup="true" aria-expanded="false" aria-controls="nav-drop-articles">Articles<svg class="nav-caret" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></a>
+          <div class="nav-dropdown" id="nav-drop-articles" role="menu" aria-label="Articles">
+    <a href="/articles/" class="nav-drop-all" role="menuitem">Browse all articles →</a>
+    <div class="nav-drop-grid">
+      <a href="/archive/category-history/" class="nav-drop-link" role="menuitem">History</a><a href="/archive/category-civic/" class="nav-drop-link" role="menuitem">Civic</a><a href="/archive/category-culture/" class="nav-drop-link" role="menuitem">Culture</a><a href="/archive/category-lifestyle/" class="nav-drop-link" role="menuitem">Lifestyle</a><a href="/archive/category-about/" class="nav-drop-link" role="menuitem">About</a>
+    </div>
+  </div>
+        </div><div class="nav-item">
+          <a href="/about-us/" class="nav-pill">About</a>
+          
+        </div>
       </nav>
       <div class="nav-actions">
         <button type="button" class="icon-pill" id="open-cmd" aria-label="Search tools and guides">
@@ -71,7 +93,7 @@
   </div>
   <main id="main" class="main-area bv-page-main">
     <div class="wrap">
-    <div class="bv-page-crumb"><nav aria-label="Breadcrumb"><ol class="breadcrumbs"><li><a href="/">Home</a></li><li aria-current="page">Guides &amp; Stories</li></ol></nav></div>
+    <div class="bv-page-crumb"><nav aria-label="Breadcrumb"><ol class="breadcrumbs"><li><a href="/">Home</a></li><li aria-current="page">Articles</li></ol></nav></div>
     <div class="cat-head">
       <div class="archive-bar">
         <span class="chip"><span class="status-dot" aria-hidden="true"></span><span>20 Entries</span></span>
@@ -82,11 +104,15 @@
           </div>
         </div>
       </div>
-      <h1 class="hero-h1" style="font-size:clamp(2rem,5vw,3.1rem); margin:0.85rem 0 0.5rem;">Guides &amp; Stories</h1>
+      <h1 class="hero-h1" style="font-size:clamp(2rem,5vw,3.1rem); margin:0.85rem 0 0.5rem;">Articles</h1>
       <p class="hero-sub" style="margin:0; max-width:60ch;">Neighborhood deep-dives, heritage walks, city history and practical guides to living in Bengaluru.</p>
     </div>
     
     
+    <div class="filter-chips" role="group" aria-label="Filter articles by category">
+    <a href="/guides/" class="filter-chip is-active" aria-current="true">All articles</a>
+    <a href="/archive/category-history/" class="filter-chip">History</a><a href="/archive/category-civic/" class="filter-chip">Civic</a><a href="/archive/category-culture/" class="filter-chip">Culture</a><a href="/archive/category-lifestyle/" class="filter-chip">Lifestyle</a>
+  </div>
     <div class="archive-grid" style="margin-top:1.5rem;">
       <article class="a-card" data-cat="civic">
     <div class="a-cover">
@@ -103,7 +129,7 @@
       <h3><a href="/agri-innovation-grand-challenge/" class="stretched">Karnataka &amp; C-CAMP Agri Innovation Grand Challenge III: 10 Winners, ₹50L Grants &amp; 2027 Roadmap</a></h3>
       <p>Updated 2027 guide to Karnataka and C-CAMP’s Agri Innovation Grand Challenge III: 10 selected startups, ₹15 Cr CoE budget, up to ₹50L grants, and 2026–2027.</p>
     </div>
-    <div class="a-foot"><span class="mono">Guide</span><span>civic</span></div></div>
+    <div class="a-foot"><span class="mono">Article</span><span>Civic</span></div></div>
   </article><article class="a-card" data-cat="history">
     <div class="a-cover" data-glow="copper">
       <span class="a-open-chip">Open →</span>
@@ -119,7 +145,7 @@
       <h3><a href="/architectural-marvels-and-royal-mysteries-the-untold-story-of-bangalore-palace/" class="stretched">Bangalore Palace Guide (2027): History, ₹3,000 Cr TDR Case, Tickets &amp; Metro</a></h3>
       <p>Complete 2027 guide to Bangalore Palace: 1874–1887 Tudor Revival architecture, Wadiyar royal history, Supreme Court ₹3,011 Cr TDR road-widening stay, ticket.</p>
     </div>
-    <div class="a-foot"><span class="mono">Guide</span><span>history</span></div></div>
+    <div class="a-foot"><span class="mono">Article</span><span>History</span></div></div>
   </article><article class="a-card" data-cat="civic">
     <div class="a-cover">
       <span class="a-open-chip">Open →</span>
@@ -135,7 +161,7 @@
       <h3><a href="/bangalore-metro-hits-profitability-the-journey-from-red-to-black/" class="stretched">Namma Metro Profitability (2027 Deep Dive): Costs, Fare Slabs, Peer Metros &amp; TOD</a></h3>
       <p>Deep-dive 2027 analysis of Namma Metro’s finances: ₹207.88 Cr operating surplus, cost &amp; solar economics, ₹10–₹90 fare slabs, peer metro comparison, TOD FAR.</p>
     </div>
-    <div class="a-foot"><span class="mono">Guide</span><span>civic</span></div></div>
+    <div class="a-foot"><span class="mono">Article</span><span>Civic</span></div></div>
   </article><article class="a-card" data-cat="history">
     <div class="a-cover" data-glow="copper">
       <span class="a-open-chip">Open →</span>
@@ -151,7 +177,7 @@
       <h3><a href="/bangalores-rich-history-and-heritage-sites/" class="stretched">Bangalore’s Rich History &amp; Heritage Sites (2027 Guide): 890 CE to Vidhana Soudha Tours</a></h3>
       <p>Complete 2027 guide to Bengaluru’s history and heritage sites: 890 CE Begur inscription, 1537–1791 Forts &amp; Tipu Palace, Lalbagh, Bangalore Palace, Bull.</p>
     </div>
-    <div class="a-foot"><span class="mono">Guide</span><span>history</span></div></div>
+    <div class="a-foot"><span class="mono">Article</span><span>History</span></div></div>
   </article><article class="a-card" data-cat="culture">
     <div class="a-cover" data-glow="copper">
       <span class="a-open-chip">Open →</span>
@@ -167,7 +193,7 @@
       <h3><a href="/bengaluru-beyond-the-tech-haze-unraveling-mysteries-you-didnt-expect/" class="stretched">Bengaluru Beyond the Tech Haze (2027 Guide): Temples, Street Food, Art &amp; Lakes</a></h3>
       <p>Explore Bengaluru beyond IT parks (2027 guide): Gavi Gangadhareshwara solar alignment, Bull Temple, CTR &amp; V.V. Puram food trails, MAP &amp; NGMA museums.</p>
     </div>
-    <div class="a-foot"><span class="mono">Guide</span><span>culture</span></div></div>
+    <div class="a-foot"><span class="mono">Article</span><span>Culture</span></div></div>
   </article><article class="a-card" data-cat="civic">
     <div class="a-cover">
       <span class="a-open-chip">Open →</span>
@@ -183,7 +209,7 @@
       <h3><a href="/bengaluru-top-10-ai-startups-in-2025/" class="stretched">Bengaluru’s Top 10 AI Startups (2027 Update): Sarvam AI, Krutrim, Pixxel &amp; More</a></h3>
       <p>Updated 2027 guide to Bengaluru’s top 10 real AI startups—Sarvam AI, Krutrim, Gnani.ai, Yellow.ai, Observe.AI, Murf AI, Composio, Pixxel, Niramai, and.</p>
     </div>
-    <div class="a-foot"><span class="mono">Guide</span><span>civic</span></div></div>
+    <div class="a-foot"><span class="mono">Article</span><span>Civic</span></div></div>
   </article><article class="a-card" data-cat="culture">
     <div class="a-cover" data-glow="copper">
       <span class="a-open-chip">Open →</span>
@@ -199,7 +225,7 @@
       <h3><a href="/beyond-daylight-dive-into-bangalores-thriving-nighttime-food-markets/" class="stretched">Bangalore’s Nighttime Food Markets (2027 Guide): V.V. Puram, Mosque Rd &amp; 1 AM Hubs</a></h3>
       <p>2027 guide to Bengaluru’s nighttime food markets: V.V. Puram Food Street (Thindi Beedi), Frazer Town &amp; Shivajinagar grills, Indiranagar/Koramangala 1 AM.</p>
     </div>
-    <div class="a-foot"><span class="mono">Guide</span><span>culture</span></div></div>
+    <div class="a-foot"><span class="mono">Article</span><span>Culture</span></div></div>
   </article><article class="a-card" data-cat="civic">
     <div class="a-cover">
       <span class="a-open-chip">Open →</span>
@@ -215,7 +241,7 @@
       <h3><a href="/btm-layout-the-vibrant-hub-of-south-bangalore/" class="stretched">BTM Layout, Bengaluru (2027 Guide): Yellow Line Metro, Stages 1–4, Rents &amp; Food</a></h3>
       <p>Updated 2027 guide to BTM Layout, South Bengaluru: live Yellow Line Metro access, Stages 1, 2 &amp; 4 comparison, ₹24k–₹38k 2 BHK rents, 16th Main food scene.</p>
     </div>
-    <div class="a-foot"><span class="mono">Guide</span><span>civic</span></div></div>
+    <div class="a-foot"><span class="mono">Article</span><span>Civic</span></div></div>
   </article><article class="a-card" data-cat="history">
     <div class="a-cover" data-glow="copper">
       <span class="a-open-chip">Open →</span>
@@ -231,7 +257,7 @@
       <h3><a href="/bytarayanapura-a-blend-of-history-and-modern-living/" class="stretched">Bytarayanapura, Bengaluru: History, Metro &amp; Living Guide (2027)</a></h3>
       <p>Often overshadowed by its bustling neighbor BTM Layout, Bytarayanapura in South Bengaluru offers a rare balance of centuries-old temple heritage, quieter.</p>
     </div>
-    <div class="a-foot"><span class="mono">Guide</span><span>history</span></div></div>
+    <div class="a-foot"><span class="mono">Article</span><span>History</span></div></div>
   </article><article class="a-card" data-cat="civic">
     <div class="a-cover">
       <span class="a-open-chip">Open →</span>
@@ -247,7 +273,7 @@
       <h3><a href="/discover-bengalurus-best-kept-secret-ragi-kana-market-turning-seven/" class="stretched">Ragi Kana Sunday Market, Gottigere: 2027 Timings, Metro &amp; Guide</a></h3>
       <p>Tucked inside an 18-acre school campus off Bannerghatta Road, Ragi Kana (ರಾಗಿ ಕಣ) transforms every Sunday into a zero-middleman rural santhe—uniting.</p>
     </div>
-    <div class="a-foot"><span class="mono">Guide</span><span>civic</span></div></div>
+    <div class="a-foot"><span class="mono">Article</span><span>Civic</span></div></div>
   </article><article class="a-card" data-cat="lifestyle">
     <div class="a-cover">
       <span class="a-open-chip">Open →</span>
@@ -263,7 +289,7 @@
       <h3><a href="/discover-karnataka-bengaluru-a-journey-through-indias-garden-city/" class="stretched">Discover Karnataka Bengaluru: India&#39;s Garden City Guide (2027)</a></h3>
       <p>Perched ~920 metres above sea level on the Deccan Plateau, Bengaluru pairs 16th-century Kempe Gowda heritage and 3-billion-year-old geological wonders with.</p>
     </div>
-    <div class="a-foot"><span class="mono">Guide</span><span>lifestyle</span></div></div>
+    <div class="a-foot"><span class="mono">Article</span><span>Lifestyle</span></div></div>
   </article><article class="a-card" data-cat="lifestyle">
     <div class="a-cover">
       <span class="a-open-chip">Open →</span>
@@ -279,7 +305,7 @@
       <h3><a href="/discovering-hebbal-why-its-bangalores-top-neighborhood-for-working-professionals/" class="stretched">Discovering Hebbal, Bengaluru: 2027 Guide for Working Professionals</a></h3>
       <p>Sitting at the strategic junction of Bellary Road (NH44) and the Outer Ring Road, Hebbal pairs lakeside calm and Kempegowda International Airport access with.</p>
     </div>
-    <div class="a-foot"><span class="mono">Guide</span><span>lifestyle</span></div></div>
+    <div class="a-foot"><span class="mono">Article</span><span>Lifestyle</span></div></div>
   </article><article class="a-card" data-cat="lifestyle">
     <div class="a-cover">
       <span class="a-open-chip">Open →</span>
@@ -295,7 +321,7 @@
       <h3><a href="/domlur-the-rising-tech-hub-of-bangalore-is-it-the-new-silicon-valley/" class="stretched">Domlur, Bengaluru: The Rising Central Tech Hub (2027 Guide)</a></h3>
       <p>Wedged between Indiranagar and Koramangala along the Inner Ring Road, Domlur blends 10th-century Chola heritage and golf-course greenery with Embassy Golf.</p>
     </div>
-    <div class="a-foot"><span class="mono">Guide</span><span>lifestyle</span></div></div>
+    <div class="a-foot"><span class="mono">Article</span><span>Lifestyle</span></div></div>
   </article><article class="a-card" data-cat="lifestyle">
     <div class="a-cover">
       <span class="a-open-chip">Open →</span>
@@ -311,7 +337,7 @@
       <h3><a href="/electronic-city-bangalore/" class="stretched">Electronic City, Bengaluru: 2027 Guide to India&#39;s Premier Tech Hub</a></h3>
       <p>Founded in 1978 by R.K. Baliga and governed today by ELCITA, Electronic City (E-City) is a self-contained powerhouse of 200+ IT enterprises, 150,000+ daily.</p>
     </div>
-    <div class="a-foot"><span class="mono">Guide</span><span>lifestyle</span></div></div>
+    <div class="a-foot"><span class="mono">Article</span><span>Lifestyle</span></div></div>
   </article><article class="a-card" data-cat="history">
     <div class="a-cover" data-glow="copper">
       <span class="a-open-chip">Open →</span>
@@ -327,7 +353,7 @@
       <h3><a href="/experience-divinity-in-the-wilderness-of-male-mahadeshwara-hills-mm-hills/" class="stretched">Male Mahadeshwara Hills (MM Hills): 2027 Temple, Trek &amp; Wildlife Guide</a></h3>
       <p>Surrounded by seven sacred ranges and 77 forested hills in Chamarajanagar district, Male Mahadeshwara Hills (MM Hills) unites a 15th-century Shaiva.</p>
     </div>
-    <div class="a-foot"><span class="mono">Guide</span><span>history</span></div></div>
+    <div class="a-foot"><span class="mono">Article</span><span>History</span></div></div>
   </article><article class="a-card" data-cat="history">
     <div class="a-cover" data-glow="copper">
       <span class="a-open-chip">Open →</span>
@@ -343,7 +369,7 @@
       <h3><a href="/exploring-bangalores-geography-and-nearby-locations/" class="stretched">Exploring Bengaluru&#39;s Geography &amp; Nearby Locations (2027 Guide)</a></h3>
       <p>Perched ~920 metres above sea level on the Mysore Plateau, Bengaluru’s ridge topography gives the city its famously temperate climate—and puts hill stations.</p>
     </div>
-    <div class="a-foot"><span class="mono">Guide</span><span>history</span></div></div>
+    <div class="a-foot"><span class="mono">Article</span><span>History</span></div></div>
   </article><article class="a-card" data-cat="history">
     <div class="a-cover" data-glow="copper">
       <span class="a-open-chip">Open →</span>
@@ -359,7 +385,7 @@
       <h3><a href="/exploring-the-historic-and-interesting-facts-about-indiranagar-bangalore/" class="stretched">Indiranagar, Bengaluru: History, 100 Feet Road &amp; 2027 Living Guide</a></h3>
       <p>Named after former Prime Minister Indira Gandhi in the late 1970s and shaped by 1980s BDA planning, Indiranagar has evolved from quiet agricultural villages.</p>
     </div>
-    <div class="a-foot"><span class="mono">Guide</span><span>history</span></div></div>
+    <div class="a-foot"><span class="mono">Article</span><span>History</span></div></div>
   </article><article class="a-card" data-cat="civic">
     <div class="a-cover">
       <span class="a-open-chip">Open →</span>
@@ -375,7 +401,7 @@
       <h3><a href="/top-10-digital-marketing-agencies-in-bangalore-india/" class="stretched">Top 10 Digital Marketing Agencies in Bangalore, India</a></h3>
       <p>Bangalore&#39;s startup and enterprise ecosystem relies heavily on specialized digital marketing partners across technical SEO, paid acquisition, B2B demand.</p>
     </div>
-    <div class="a-foot"><span class="mono">Guide</span><span>civic</span></div></div>
+    <div class="a-foot"><span class="mono">Article</span><span>Civic</span></div></div>
   </article><article class="a-card" data-cat="lifestyle">
     <div class="a-cover">
       <span class="a-open-chip">Open →</span>
@@ -391,7 +417,7 @@
       <h3><a href="/top-5-fast-developing-areas-in-bangalore/" class="stretched">Top 5 Fast Developing Areas In Bangalore</a></h3>
       <p>Beyond the saturated core, Bangalore is rapidly expanding, creating new epicenters of growth, opportunity, and modern living. This is your definitive.</p>
     </div>
-    <div class="a-foot"><span class="mono">Guide</span><span>lifestyle</span></div></div>
+    <div class="a-foot"><span class="mono">Article</span><span>Lifestyle</span></div></div>
   </article><article class="a-card" data-cat="civic">
     <div class="a-cover">
       <span class="a-open-chip">Open →</span>
@@ -407,7 +433,7 @@
       <h3><a href="/what-is-a-sufficient-salary-in-bangalore/" class="stretched">What is a sufficient salary in Bangalore? The Definitive Financial Codex</a></h3>
       <p>Explore what salary is sufficient to live comfortably in Bengaluru across housing, food, transport, and lifestyle budgets.</p>
     </div>
-    <div class="a-foot"><span class="mono">Guide</span><span>civic</span></div></div>
+    <div class="a-foot"><span class="mono">Article</span><span>Civic</span></div></div>
   </article>
     </div>
     
@@ -429,13 +455,15 @@
           <div>
             <div class="footer-head">Explore</div>
             <ul class="footer-links">
-              <li><a href="/">Home</a></li><li><a href="/tools/">Tools</a></li><li><a href="/guides/" aria-current="page">Guides</a></li>
+              <li><a href="/">Home</a></li><li><a href="/tools/">Tool Categories</a></li><li><a href="/articles/">Articles</a></li>
             </ul>
           </div>
           <div>
             <div class="footer-head">More</div>
             <ul class="footer-links">
-              <li><a href="/archive/">Archive</a></li><li><a href="/about-us/">About</a></li>
+              <li><a href="/about-us/">About</a></li>
+              <li><a href="/archive/">Full archive</a></li>
+              <li><a href="/guides/">City guides</a></li>
               <li><a href="mailto:contact@bangalores.in">Contact us</a></li>
               <li><a href="#top">Back to top ↑</a></li>
             </ul>
@@ -454,12 +482,10 @@
       <a class="dock-btn" role="tab" href="/" aria-selected="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 10v10h14V10"></path></svg>
         <span>Home</span></a><a class="dock-btn" role="tab" href="/tools/" aria-selected="false">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
-        <span>Tools</span></a><a class="dock-btn" role="tab" href="/guides/" aria-selected="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5Z"></path><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
-        <span>Guides</span></a><a class="dock-btn" role="tab" href="/archive/" aria-selected="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
-        <span>Archive</span></a><a class="dock-btn" role="tab" href="/about-us/" aria-selected="false">
+        <span>Categories</span></a><a class="dock-btn" role="tab" href="/articles/" aria-selected="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5Z"></path><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+        <span>Articles</span></a><a class="dock-btn" role="tab" href="/about-us/" aria-selected="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
         <span>About</span></a>
     </div>
@@ -476,9 +502,18 @@
 <dialog id="menu-dialog" class="sheet-dialog" aria-label="Navigation menu">
   <div class="row-between"><strong style="font-family:var(--f-display); font-size:1.1rem;">Navigate</strong>
     <button type="button" class="icon-pill" id="close-menu" aria-label="Close menu">✕</button></div>
-  <ul class="sheet-nav">
-    <li><a href="/" class="sheet-link"><span>Home</span><span>→</span></a></li><li><a href="/tools/" class="sheet-link"><span>Tools</span><span>→</span></a></li><li><a href="/guides/" class="sheet-link"><span>Guides</span><span>→</span></a></li><li><a href="/archive/" class="sheet-link"><span>Archive</span><span>→</span></a></li><li><a href="/about-us/" class="sheet-link"><span>About</span><span>→</span></a></li>
-  </ul>
+  <ul class="sheet-nav"><li><a href="/" class="sheet-link"><span>Home</span><span>→</span></a></li></ul><div class="sheet-group">
+    <a href="/tools/" class="sheet-link"><span>Tool Categories</span><span>→</span></a>
+    <div class="sheet-subgrid" aria-label="Tool Categories list">
+      <a href="/archive/category-bills-tax/" class="sheet-sub">Bills &amp; Tax</a><a href="/archive/category-money/" class="sheet-sub">Money &amp; Career</a><a href="/archive/category-property/" class="sheet-sub">Property</a><a href="/archive/category-creative/" class="sheet-sub">Design &amp; Creative</a><a href="/archive/category-fun/" class="sheet-sub">Fun &amp; Quizzes</a><a href="/archive/category-wellness/" class="sheet-sub">Health &amp; Fitness</a><a href="/archive/category-productivity/" class="sheet-sub">Work &amp; Dev</a><a href="/archive/category-business/" class="sheet-sub">Business &amp; Ops</a>
+    </div>
+  </div><div class="sheet-group">
+    <a href="/articles/" class="sheet-link"><span>Articles</span><span>→</span></a>
+    <div class="sheet-subgrid" aria-label="Articles list">
+      <a href="/archive/category-history/" class="sheet-sub">History</a><a href="/archive/category-civic/" class="sheet-sub">Civic</a><a href="/archive/category-culture/" class="sheet-sub">Culture</a><a href="/archive/category-lifestyle/" class="sheet-sub">Lifestyle</a><a href="/archive/category-about/" class="sheet-sub">About</a>
+    </div>
+  </div><ul class="sheet-nav"><li><a href="/about-us/" class="sheet-link"><span>About</span><span>→</span></a></li></ul>
+  <ul class="sheet-nav"><li><a href="/archive/" class="sheet-link"><span>Full archive</span><span>→</span></a></li></ul>
 </dialog>
   <script src="/assets/js/search-index.js"></script>
   <script src="/assets/js/site.js"></script>
