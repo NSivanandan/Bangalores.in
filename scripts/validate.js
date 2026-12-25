@@ -118,6 +118,23 @@ for (const f of files) {
     err(`${rel}: inline event handler ${m[0].trim()}`);
     break;
   }
+
+  // Footer: exactly 3 columns; Contact Us: only LinkedIn + WhatsApp, no other modes
+  const footerGrid = markup.match(/<div class="footer-grid">([\s\S]*?)<\/div>\s*<div class="footer-bottom">/i);
+  if (footerGrid) {
+    const cols = (footerGrid[1].match(/^          <div>/gm) || []).length;
+    if (cols !== 3) err(`${rel}: footer-grid has ${cols} columns (expected 3)`);
+    const socials = footerGrid[1].match(/<div class="footer-socials"[^>]*>([\s\S]*?)<\/div>/i)?.[1] || '';
+    if ((socials.match(/<a\b/g) || []).length !== SITE.authorProfiles.length)
+      err(`${rel}: footer socials count differs from SITE.authorProfiles`);
+  }
+  if (rel === 'contact-us/index.html') {
+    const body = markup.match(/<article class="detail-body">([\s\S]*)<\/article>/i)?.[1] || '';
+    const links = [...body.matchAll(/<a\b[^>]*href="([^"]+)"/gi)].map(m => m[1]);
+    if (links.length !== 2 || !links.includes(SITE.contactLinkedIn) || !links.includes(SITE.contactWhatsAppUrl))
+      err(`contact-us: expected only LinkedIn (${SITE.contactLinkedIn}) and WhatsApp (${SITE.contactWhatsAppUrl}), found ${JSON.stringify(links)}`);
+    if (/mailto:|<form\b/i.test(body)) err('contact-us: email/form contact mode not allowed');
+  }
 }
 // AdSense / Cloudflare / SEO artifacts
 const sitemap = fs.readFileSync(path.join(OUT, 'sitemap.xml'), 'utf8');

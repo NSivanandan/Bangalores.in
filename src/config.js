@@ -23,6 +23,19 @@ const ARTICLE_CATEGORIES = [
   { id: 'about', label: 'About', blurb: 'About Bangalore Vibe, Shaynly and contact details.' }
 ];
 
+const AUTHOR_PROFILES = [
+  { id: 'linkedin', label: 'LinkedIn', handle: 'in/sivanandan-n-shaynly', url: 'https://www.linkedin.com/in/sivanandan-n-shaynly/' },
+  { id: 'github', label: 'GitHub', handle: '@NSivanandan', url: 'https://github.com/NSivanandan' },
+  { id: 'website', label: 'Shaynly', handle: 'shaynly.com', url: 'https://shaynly.com' },
+  { id: 'facebook', label: 'Facebook', handle: 'Bangalores.in', url: 'https://www.facebook.com/Bangalores.in/' },
+  { id: 'instagram', label: 'Instagram', handle: '@shaynly_bb', url: 'https://www.instagram.com/shaynly_bb/' },
+  { id: 'youtube', label: 'YouTube', handle: '@shaynly', url: 'https://www.youtube.com/@shaynly' },
+  { id: 'slideshare', label: 'SlideShare', handle: 'SivanandanN1', url: 'https://www.slideshare.net/SivanandanN1' },
+  { id: 'quora', label: 'Quora', handle: 'shaynly.quora.com', url: 'https://shaynly.quora.com/' },
+  { id: 'pinterest', label: 'Pinterest', handle: 'Shaynly_Business_Marketing', url: 'https://in.pinterest.com/Shaynly_Business_Marketing/' }
+];
+const DIRECT_LINKEDIN = AUTHOR_PROFILES.find(p => p.id === 'linkedin').url;
+
 export const SITE = {
   name: 'Bangalore Vibe',
   org: 'Shaynly',
@@ -56,17 +69,11 @@ export const SITE = {
   authorLocation: 'Bengaluru, India',
   authorCanonical: '/author/sivanandan-n/',
   authorAlias: '/author/bangalores-in/',
-  authorProfiles: [
-    { id: 'linkedin', label: 'LinkedIn', handle: 'in/sivanandan-n-shaynly', url: 'https://www.linkedin.com/in/sivanandan-n-shaynly/' },
-    { id: 'github', label: 'GitHub', handle: '@NSivanandan', url: 'https://github.com/NSivanandan' },
-    { id: 'website', label: 'Shaynly', handle: 'shaynly.com', url: 'https://shaynly.com' },
-    { id: 'facebook', label: 'Facebook', handle: 'Bangalores.in', url: 'https://www.facebook.com/Bangalores.in/' },
-    { id: 'instagram', label: 'Instagram', handle: '@shaynly_bb', url: 'https://www.instagram.com/shaynly_bb/' },
-    { id: 'youtube', label: 'YouTube', handle: '@shaynly', url: 'https://www.youtube.com/@shaynly' },
-    { id: 'slideshare', label: 'SlideShare', handle: 'SivanandanN1', url: 'https://www.slideshare.net/SivanandanN1' },
-    { id: 'quora', label: 'Quora', handle: 'shaynly.quora.com', url: 'https://shaynly.quora.com/' },
-    { id: 'pinterest', label: 'Pinterest', handle: 'Shaynly_Business_Marketing', url: 'https://in.pinterest.com/Shaynly_Business_Marketing/' }
-  ],
+  /* The only two direct contact channels shown on /contact-us/. */
+  contactLinkedIn: DIRECT_LINKEDIN,
+  contactWhatsApp: '+919894446685',
+  contactWhatsAppUrl: 'https://wa.me/919894446685',
+  authorProfiles: AUTHOR_PROFILES,
   authorExpertise: [
     'AI-Native Growth Systems', 'SEO · AEO · GEO', 'Lean Six Sigma',
     'Healthcare & B2B Marketing', 'Brand Strategy', 'Predictive Analytics',

@@ -187,6 +187,10 @@ function footer(activeHref) {
           <div>
             <a href="/" class="brand">${BRAND_SVG(24)}<span>${SITE.name}</span></a>
             <p style="font-size:var(--fs-sm); max-width:34ch; margin:0.65rem 0 0;">Sharp, light-theme civic utilities and city guides for Bengaluru.</p>
+            <div class="footer-head" style="margin-top:1.35rem;">Connect</div>
+            <div class="footer-socials" role="group" aria-label="Social media profiles">
+              ${SITE.authorProfiles.map(p => `<a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" title="${esc(p.label)} — ${esc(p.handle)}" aria-label="${esc(p.label)}: ${esc(p.handle)}">${profileIcon(p.id)}</a>`).join('')}
+            </div>
           </div>
           <div>
             <div class="footer-head">Explore</div>
@@ -200,12 +204,6 @@ function footer(activeHref) {
               ${importantPages.map(n => `<li><a href="${n.href}"${isActive(n.href) ? ' aria-current="page"' : ''}>${esc(n.label)}</a></li>`).join('')}
               <li><a href="#top">Back to top ↑</a></li>
             </ul>
-          </div>
-          <div>
-            <div class="footer-head">Connect</div>
-            <div class="footer-socials" role="group" aria-label="Social media profiles">
-              ${SITE.authorProfiles.map(p => `<a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" title="${esc(p.label)} — ${esc(p.handle)}" aria-label="${esc(p.label)}: ${esc(p.handle)}">${profileIcon(p.id)}</a>`).join('')}
-            </div>
           </div>
         </div>
         <div class="footer-bottom">
