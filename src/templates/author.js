@@ -22,7 +22,6 @@ export function renderAuthor({ page, catalog }) {
   return `<div class="wrap author-page">
     <div class="bv-page-crumb">${breadcrumb([{ label: 'Home', href: '/' }, { label: 'About', href: '/about-us/' }, { label: SITE.author }])}</div>
 
-    <!-- Standalone author hero -->
     <header class="author-hero">
       <div class="author-hero__main">
         <div class="author-identity">
@@ -52,7 +51,6 @@ export function renderAuthor({ page, catalog }) {
       </aside>
     </header>
 
-    <!-- Bio + aligned principles rail -->
     <section class="author-section" aria-labelledby="author-about-heading">
       ${sectionHead('01', `About ${SITE.author}`, '<a href="/about-us/" class="tile-link">About the site →</a>').replace('<h2 class="author-section__title">', '<h2 id="author-about-heading" class="author-section__title">')}
       <div class="author-layout">
@@ -71,13 +69,11 @@ export function renderAuthor({ page, catalog }) {
       </div>
     </section>
 
-    <!-- Expertise -->
     <section class="author-section" aria-labelledby="author-expertise-heading">
       ${sectionHead('02', 'Expertise & Focus', '<span class="mono author-section__meta">What he works on</span>').replace('<h2 class="author-section__title">', '<h2 id="author-expertise-heading" class="author-section__title">')}
       <div class="author-expertise-row">${SITE.authorExpertise.map(t => `<span class="author-expertise-chip">${esc(t)}</span>`).join('')}</div>
     </section>
 
-    <!-- Experience & Education -->
     <section class="author-section" aria-labelledby="author-career-heading">
       ${sectionHead('03', 'Experience & Education', '<span class="mono author-section__meta">Career snapshot</span>').replace('<h2 class="author-section__title">', '<h2 id="author-career-heading" class="author-section__title">')}
       <div class="author-layout">
@@ -96,7 +92,6 @@ export function renderAuthor({ page, catalog }) {
       </div>
     </section>
 
-    <!-- Verified social profiles -->
     <section class="author-section" aria-labelledby="author-social-heading">
       ${sectionHead('04', 'Social Profiles', '<span class="mono author-section__meta">Verified public profiles</span>').replace('<h2 class="author-section__title">', '<h2 id="author-social-heading" class="author-section__title">')}
       <div class="author-profile-grid">
@@ -108,7 +103,6 @@ export function renderAuthor({ page, catalog }) {
       </div>
     </section>
 
-    <!-- Recommendations -->
     <section class="author-section" aria-labelledby="author-quotes-heading">
       ${sectionHead('05', 'What People Say', '<span class="mono author-section__meta">LinkedIn recommendations</span>').replace('<h2 class="author-section__title">', '<h2 id="author-quotes-heading" class="author-section__title">')}
       <div class="author-quote-grid">
@@ -119,7 +113,6 @@ export function renderAuthor({ page, catalog }) {
       </div>
     </section>
 
-    <!-- Selected projects & contact -->
     <section class="author-section" aria-labelledby="author-projects-heading">
       ${sectionHead('06', 'Projects & Work', '<a href="/archive/" class="tile-link">Full archive →</a>').replace('<h2 class="author-section__title">', '<h2 id="author-projects-heading" class="author-section__title">')}
       <div class="author-project-grid">

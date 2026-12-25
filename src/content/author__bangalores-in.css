@@ -1,7 +1,0 @@
-@layer components {
-.gp-icon {display:inline-flex;align-self:center}
-.gp-icon svg {height:1em;width:1em;top:.125em;position:relative;fill:currentColor}
-@media (max-width:768px) {
-#main {margin-left:0;margin-right:0}
-}
-}

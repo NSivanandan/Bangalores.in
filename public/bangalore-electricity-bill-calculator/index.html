@@ -1013,23 +1013,10 @@
     </div>
     
     <article class="detail-body">
-      <!-- ==========================================================================
-     BANGALORE VIBE — BESCOM ELECTRICITY BILL & SUBSIDY ENGINE (2027 PRECISION)
-     Specification: Bangalore Vibe Light Precision Design System (design.md)
-     Integration: Standalone embed (Global site header/footer omitted)
-     Strict Architecture: 100% Static Document Flow (Zero Sticky) • Pure SVG Charts
-     ========================================================================== -->
-
-<!-- Non-blocking Google Fonts Preload -->
-
-
-
-
-<!-- Standalone Container Root -->
-<div class="bv-elec-scope" id="bangalore-electricity-engine">
+      <div class="bv-elec-scope" id="bangalore-electricity-engine">
   <div class="bv-elec-wrapper">
 
-    <!-- Hero Cluster -->
+    
     <header class="bv-hero-cluster">
       <div class="bv-badge">
         <svg viewBox="0 0 24 24"><path d="M7 2v11h3v9l7-12h-4l4-8z"></path></svg>
@@ -1038,7 +1025,7 @@
       
     </header>
 
-    <!-- Segmented Mode Controller -->
+    
     <nav class="bv-segmented-tabs" role="tablist" aria-label="Mode selector">
       <button type="button" class="bv-tab-btn is-active" id="tabBill" role="tab" aria-selected="true">
         <span>⚡ Quick Bill &amp; Subsidy</span>
@@ -1051,7 +1038,7 @@
       </button>
     </nav>
 
-    <!-- Quick Household Profile Strip -->
+    
     <section class="bv-quick-strip" aria-label="Household presets">
       <div class="bv-strip-head">
         <span>1. Choose Household Benchmark Profile:</span>
@@ -1077,14 +1064,14 @@
       </div>
     </section>
 
-    <!-- Studio Grid Split: Left Workspace vs Right Dark Slate Ledger -->
+    
     <div class="bv-studio-layout">
 
-      <!-- LEFT: Workspace Controls -->
+      
       <div class="bv-workspace">
         <div id="billModeContainer" class="bv-mode-view">
 
-        <!-- Tariff & Area Selectors -->
+        
         <div class="bv-dual-selects">
           <div class="bv-field-group">
             <label for="tariffCategorySelect">Consumer Connection Category</label>
@@ -1107,7 +1094,7 @@
           </div>
         </div>
 
-        <!-- Monthly Units Consumption Stepper & Slider -->
+        
         <div class="bv-slider-box">
           <div class="bv-slider-head">
             <div>
@@ -1123,7 +1110,7 @@
           <input aria-label="Units Slider" type="range" class="bv-slider" id="unitsSlider" min="10" max="700" step="5" value="135">
         </div>
 
-        <!-- Gruha Jyoti Free Scheme Engine Card -->
+        
         <div class="bv-subsidy-toggle-box" id="gruhaJyotiBox">
           <div class="bv-subsidy-head">
             <div>
@@ -1136,7 +1123,7 @@
             </label>
           </div>
 
-          <!-- Dynamic Entitlement Rule Helper -->
+          
           <div class="bv-entitlement-calc-row">
             <span>Your 12-Month Historical Avg:</span>
             <input aria-label="Avg Units Input" type="number" class="bv-entitlement-input" id="avgUnitsInput" value="120" min="10" max="250">
@@ -1145,8 +1132,8 @@
           </div>
         </div>
 
-        </div><!-- /billModeContainer -->
-        <!-- Mode 2: Appliance Estimator Container -->
+        </div>
+        
         <div class="bv-mode-view" id="applianceModeContainer" style="display:none;">
           <div class="bv-field-group">
             <label>
@@ -1206,7 +1193,7 @@
           </div>
         </div>
 
-        <!-- Mode 3: Roommate / Tenant Bill Splitter -->
+        
         <div class="bv-mode-view" id="splitModeContainer" style="display:none;">
           <div class="bv-field-group">
             <label>Roommate / Tenant Split Calculation</label>
@@ -1225,9 +1212,7 @@
 
       </div>
 
-      <!-- ======================================================================
-           RIGHT: FOCAL DARK SLATE BILL AUDIT LEDGER (100% STATIC FLOW)
-           ====================================================================== -->
+      
       <aside class="bv-ledger-static-wrap" id="ledger-box">
         <div class="bv-ledger-card">
           
@@ -1239,7 +1224,7 @@
             <span class="bv-tariff-tag" id="auditStatusTag">100% FREE BILL</span>
           </div>
 
-          <!-- Plain English Subsidy Verdict Card -->
+          
           <div class="bv-verdict-banner is-subsidized" id="verdictBanner">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0;"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"></path></svg>
             <div class="bv-verdict-text" id="verdictText">
@@ -1247,7 +1232,7 @@
             </div>
           </div>
 
-          <!-- Dual Totals Grid -->
+          
           <div class="bv-totals-grid">
             <div class="bv-tot-item">
               <span class="bv-tot-lbl">Net Amount Payable</span>
@@ -1259,7 +1244,7 @@
             </div>
           </div>
 
-          <!-- Visual Element 1: SVG Radial Gruha Jyoti Ceiling Gauge -->
+          
           <div class="bv-radial-chart-box">
             <div class="bv-radial-svg-wrap">
               <svg class="bv-radial-svg" viewBox="0 0 36 36">
@@ -1274,7 +1259,7 @@
             </div>
           </div>
 
-          <!-- Visual Element 2: Slab Allocation Proportional Progress -->
+          
           <div class="bv-svg-chart-wrap">
             <div class="bv-chart-meta">
               <span>Slab 1 (0–100 Units @ ₹5.90)</span>
@@ -1290,7 +1275,7 @@
             </div>
           </div>
 
-          <!-- Annual Subsidy Run-Rate Card -->
+          
           <div class="bv-annual-projection-card">
             <span class="bv-annual-tag">Annual Subsidy &amp; Savings Value:</span>
             <div class="bv-annual-val" id="annualSavingsVal">₹11,940 / yr</div>
@@ -1299,12 +1284,12 @@
             </div>
           </div>
 
-          <!-- Itemized Breakdown Rows -->
+          
           <div class="bv-ledger-breakdown" id="ledgerBreakdownRows">
-            <!-- Dynamically populated via JavaScript -->
+            
           </div>
 
-          <!-- Action Buttons -->
+          
           <div class="bv-ledger-buttons">
             <button type="button" class="bv-btn bv-btn-primary" id="btnCopyReport">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"></path></svg>
@@ -1320,9 +1305,7 @@
 
     </div>
 
-    <!-- ======================================================================
-         SECTION 1: 2027 BESCOM OFFICIAL TARIFF MATRIX (KERC ORDER)
-         ====================================================================== -->
+    
     <section class="bv-rich-section">
       <div class="bv-section-lead">
         <h2>2027 BESCOM Electricity Tariff Structure (Bengaluru Metropolitan Area)</h2>
@@ -1374,9 +1357,7 @@
       </div>
     </section>
 
-    <!-- ======================================================================
-         SECTION 2: GRUHA JYOTI FORMULA & ENTITLEMENT GUIDE
-         ====================================================================== -->
+    
     <section class="bv-rich-section">
       <div class="bv-section-lead">
         <h2>How the Gruha Jyoti 200-Unit Free Scheme Actually Works (2027 Rules)</h2>
@@ -1417,9 +1398,7 @@
       </div>
     </section>
 
-    <!-- ======================================================================
-         SECTION 3: APPLIANCE POWER CONSUMPTION MATRIX
-         ====================================================================== -->
+    
     <section class="bv-rich-section">
       <div class="bv-section-lead">
         <h2>Bengaluru Appliance Power Draw Matrix: Where Does Your Power Go?</h2>
@@ -1478,9 +1457,7 @@
       </div>
     </section>
 
-    <!-- ======================================================================
-         SECTION 4: BESCOM LEAK DETECTOR & SAVINGS CHECKLIST
-         ====================================================================== -->
+    
     <section class="bv-rich-section">
       <div class="bv-section-lead">
         <h2>BESCOM Electricity Leak Detector: 4 Steps to Stay Below 200 Units</h2>
@@ -1529,9 +1506,7 @@
       </div>
     </section>
 
-    <!-- ======================================================================
-         SECTION 5: 10 COMPREHENSIVE 2027 BESCOM FAQS (ACCORDIONS + SCHEMA)
-         ====================================================================== -->
+    
     <section class="bv-rich-section">
       <div class="bv-section-lead">
         <h2>Frequently Asked Questions (2027 BESCOM &amp; Gruha Jyoti Guide)</h2>
@@ -1615,11 +1590,6 @@
 
   </div>
 </div>
-
-<!-- Structured Schema for 2027 Search Crawlers (WebApplication + 10 Full FAQs) -->
-
-
-<!-- Vanilla Controller -->
     </article>
     
     <section class="section-gap" aria-labelledby="related-heading">

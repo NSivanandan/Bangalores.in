@@ -63,8 +63,6 @@ export const SITE = {
   description: 'Fast, free Bengaluru civic calculators and live tools — BESCOM bills, BBMP property tax, cost of living, salaries, ROI and more. Instant, private, zero sign-up.',
   author: 'Sivanandan N',
   canonicalOrigin: 'https://bangalores.in',
-  contactEmail: 'contact@bangalores.in',
-  partnerEmail: 'contact@shaynly.com',
   authorRole: 'Founder, Shaynly · Creator of Bangalore Vibe',
   authorLocation: 'Bengaluru, India',
   authorCanonical: '/author/sivanandan-n/',

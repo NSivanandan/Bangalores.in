@@ -154,6 +154,22 @@ All findings were fixed at their root cause (not patched page-by-page), then val
 - 2027-dated editorial titles and the 6–18 tool spread across the 5 categories are intentional content/taxonomy choices left unchanged; review annually for factual accuracy.
 - AdSense approval / real-user Core Web Vitals (CrUX) cannot be measured from this sandbox; code-side requirements are verified.
 
+## File Management & Cloudflare Public-Payload Audit
+
+A follow-up audit of repository structure and the deployable `public/` directory produced these changes:
+
+| Area | Action | Result |
+|---|---|---|
+| Orphan source file | Removed `src/content/author__bangalores-in.css` (legacy alias has no HTML fragment; `_redirects` redirects it) | 0 orphan scoped `.css`/`.js` files; validator now enforces this |
+| Internal HTML comments | `normalizeFragment()` strips all HTML comments from imported fragments; removed section comments from `src/templates/home.js` and `src/templates/author.js` | **0** HTML comments in `public/`; removed `design.md`, `WordPress integration`, `Specification:` and `THEME BODY INSERT` internal notes from 50+ published pages |
+| Internal source paths | Neutralised `public/assets/js/search-index.js` header (`/* Bangalore Vibe — public search index */`) | **0** occurrences of `src/content`, `scripts/build.js`, `docs/audit.md` or `design.md` in `public/` |
+| Contact channel leaks | Replaced the last 3 `mailto:` site links (`about-us`, `privacy-policy`, `bangalore-digital-marketing-cost-calculator`) with direct LinkedIn + WhatsApp; removed unused `contactEmail`/`partnerEmail` from `src/config.js` | **0** site `mailto:` links in static public markup; only LinkedIn + WhatsApp contact channels remain |
+| Demo/sample privacy | Replaced a real-looking email and bank/IFSC sample in `branded-bill-generator` and `visiting-card-maker` with obvious placeholders (`hello@example.com`, `00000000000`, `you@example.com`) | Only fictional sample data remains in tool demos |
+| Cloudflare artifacts | `_headers` (CSP + security + cache), `_redirects` (author alias + `/guides/` 301), branded `404.html`, `robots.txt`, `sitemap.xml` (98 URLs), `ads.txt` | Verified locally with `_headers` enforcement and 404 status; no hidden/dot files in `public/` |
+| Validator / docs | Added public-payload hygiene checks (hidden files, internal markers, HTML comments, `mailto:` links, orphan source assets); updated `README.md` deploy/hygiene notes | `npm run check` + `build:publish` + `validate:publish` **ALL CHECKS PASSED** |
+
+**Intentionally public (required):** `google-site-verification` meta, AdSense `ca-pub-4453876229797223` loader + `ads.txt`, the author's published LinkedIn/WhatsApp channels, `Person` JSON-LD `sameAs` profiles, and attribution/testimonial copy on the author page. Internal files (`src/`, `scripts/`, `docs/`, `assets/`, `dist/`, `README.md`, `.git`) are not in `public/` and therefore are never served by Cloudflare Pages.
+
 ## Limitations
 
 - AdSense dashboard verification / Auto Ads approval and real-user Core Web Vitals (CrUX) cannot be verified from this sandbox; code-side prerequisites are confirmed.

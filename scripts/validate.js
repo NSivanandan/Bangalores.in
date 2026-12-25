@@ -213,6 +213,38 @@ for (const js of fs.readdirSync(path.join(OUT, 'assets/js')).filter(f => f.endsW
   try { new vm.Script(fs.readFileSync(path.join(OUT, 'assets/js', js), 'utf8'), { filename: js }); }
   catch (e) { err(`assets/js/${js}: ${e.message.split('\n')[0]}`); }
 }
+/* Public payload hygiene: Cloudflare publishes ONLY public/ — ensure no
+   source paths, internal docs/notes, hidden files or email contact routes leak. */
+const publicFiles = [];
+(function walkPub(d) {
+  for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+    const f = path.join(d, e.name);
+    if (e.name.startsWith('.')) err(`public payload contains hidden file/dir: ${path.relative(OUT, f)}`);
+    if (e.isDirectory()) walkPub(f); else publicFiles.push(f);
+  }
+})(OUT);
+const INTERNAL = /src\/content\/|scripts\/build\.js|docs\/(?:audit|design)\.md|THEME BODY INSERT|Integration: Standalone|Specification: Bangalore Vibe|arena\/[0-9a-f]{6,}|127\.0\.0\.1|localhost:4173/i;
+const textExt = /\.(?:html|css|js|xml|txt)$|(?:^|\/)(?:_headers|_redirects|ads\.txt)$/i;
+for (const f of publicFiles) {
+  const rel = path.relative(OUT, f);
+  if (/^\.(?:env|git|DS_Store)|(?:^|\/)\.env|\.map$|\.bak$|~$/.test(rel)) err(`internal/backup artifact in public/: ${rel}`);
+  if (!textExt.test(rel)) continue;
+  const body = fs.readFileSync(f, 'utf8');
+  if (INTERNAL.test(body)) err(`${rel}: internal path/note exposed in public payload`);
+  if (rel.endsWith('.html')) {
+    const markupOnly = body.replace(/<script(?:\s[^>]*)?>[\s\S]*?<\/script>/gi, '')
+      .replace(/<style(?:\s[^>]*)?>[\s\S]*?<\/style>/gi, '');
+    if (/href="mailto:/i.test(markupOnly)) err(`${rel}: direct email contact link in public markup`);
+    if (/<!--[\s\S]*?-->/.test(body)) err(`${rel}: HTML comment in public output (import/internal note)`);
+  }
+}
+/* Source-tree hygiene: every scoped content CSS/JS must have a matching HTML fragment */
+for (const f of fs.readdirSync(path.join(ROOT, 'src/content'))) {
+  if (!/\.(?:css|js)$/.test(f)) continue;
+  if (!fs.existsSync(path.join(ROOT, 'src/content', f.replace(/\.(?:css|js)$/, '.html'))))
+    err(`src/content/${f}: orphan scoped asset with no matching .html fragment`);
+}
+
 console.log(`Checked ${files.length} HTML files, ${linkCount} local refs, ${scriptCount} inline scripts.`);
 console.log(errors === 0 ? 'ALL CHECKS PASSED' : `${errors} FAILURES`);
 process.exit(errors ? 1 : 0);

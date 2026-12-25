@@ -87,7 +87,8 @@ export function normalizeFragment(html, { shortTitle = '', description = '' } = 
     .replace(/<a[^>]*class="[^"]*bv-skip-link[^"]*"[^>]*>[\s\S]*?<\/a>/gi, '')
     .replace(/<nav\b[^>]*aria-label="Breadcrumb"[^>]*>[\s\S]*?<\/nav>/gi, '')
     .replace(/<noscript>\s*<\/noscript>/gi, '')
-    .replace(/<!--[\s\S]*?-->/g, m => m.includes('THEME BODY INSERT') ? '' : m)
+    // Remove all imported HTML comments (internal import/spec notes, editor markers)
+    .replace(/<!--[\s\S]*?-->/g, '')
     .trim();
 
   // Drop only the leading H1 (and its immediately adjacent duplicate intro paragraph)

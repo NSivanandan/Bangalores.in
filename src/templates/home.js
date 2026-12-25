@@ -97,7 +97,6 @@ export function renderHome(catalog) {
   const quickLinks = featured.slice(0, 4);
 
   return `<div class="wrap">
-    <!-- Tool-first hero -->
     <div class="split-hero">
       <div>
         <span class="chip"><span class="status-dot" aria-hidden="true"></span><span>Fast · Free · Bengaluru Tools</span></span>
@@ -117,7 +116,6 @@ export function renderHome(catalog) {
       ${heroStage(tools.length)}
     </div>
 
-    <!-- Popular tool quick links -->
     <div class="trust-strip" aria-label="Popular tools">
       <span class="trust-dot"></span>
       ${quickLinks.map(p => `<a class="trust-link" href="/${p.slug}/">${esc(shortTitle(p.title))}</a><span class="trust-dot"></span>`).join('')}
@@ -125,7 +123,6 @@ export function renderHome(catalog) {
 
     ${adSlot('homeTop', { minHeight: 120, label: 'Advertisement' })}
 
-    <!-- 01 Featured tools -->
     <section class="section-gap" aria-labelledby="featured-heading">
       <div class="section-label">
         <h2 id="featured-heading" class="section-label__title"><span class="section-label__num">01</span>Featured Tools</h2>
@@ -138,7 +135,6 @@ export function renderHome(catalog) {
 
     ${toolCatalog(tools)}
 
-    <!-- Growth / scaling CTA -->
     <section class="section-gap" aria-labelledby="more-tools-heading">
       <div class="bento-tile bento-tile--dispatch"><div>
         <span class="chip"><span class="status-dot" aria-hidden="true"></span><span>More tools on the way</span></span>

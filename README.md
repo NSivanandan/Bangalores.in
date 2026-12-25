@@ -63,17 +63,19 @@ The search dialog (`⌘K` / `Ctrl+K`) and `assets/js/search-index.js` are genera
 - Colors, shadows, type scale and radii: `assets/css/tokens.css` (`@layer tokens`)
 - Reset, base typography, layout: `assets/css/base.css`
 - Shared components: `assets/css/components.css`
-- Nav, dock, tool categories, article categories, featured tools, author social profiles, contact email, canonical origin: `src/config.js`
-- Design specification and accessibility/SEO checklist: `design.md`
+- Nav, dock, tool categories, article categories, featured tools, author social profiles, direct LinkedIn/WhatsApp contacts, canonical origin: `src/config.js`
+- Design specification and accessibility/SEO checklist: `docs/design.md`
+- Full website audit and remediation log: `docs/audit.md`
 
 ## Deploy
 
-Deploy `public/` to any static host (Cloudflare Pages, Netlify, GitHub Pages). All routes are directories with `index.html`; `/archive/?cat=<id>` also has a static alias at `/archive/category-<id>/index.html`.
+Deploy `public/` to any static host (Cloudflare Pages, Netlify, GitHub Pages). All routes are directories with `index.html`; `/archive/?cat=<id>` also has a static alias at `/archive/category-<id>/index.html`. Only `public/` is published — `src/`, `scripts/`, `docs/`, `assets/`, `dist/` and this README stay in the repository and are never served.
 
 ## Cloudflare Pages & Google AdSense
 
 - **Deploy:** connect this repository to Cloudflare Pages with build command `npm run build:publish` and output directory `public`. No Node packages need to be installed during the build.
-- **Cloudflare-generated files:** `scripts/build.js` emits `_headers` (security headers + short revalidated caching for HTML and `/assets/*` — assets are not content-hashed, so `immutable` would serve stale JS/CSS after future deploys), `_redirects` (301 from the legacy `/author/bangalores-in/` to `/author/sivanandan-n/`), `robots.txt` and `sitemap.xml`. Enable **Auto Minify (HTML/CSS/JS)** and **Brotli** in the Cloudflare dashboard for smaller transfers.
+- **Cloudflare-generated files:** `scripts/build.js` emits `_headers` (CSP + security headers + short revalidated caching for HTML and `/assets/*` — assets are not content-hashed, so `immutable` would serve stale JS/CSS after future deploys), `_redirects` (301s from legacy `/author/bangalores-in/*` to `/author/sivanandan-n/` and `/guides/` to `/articles/`), a branded `404.html` (noindex, excluded from sitemap), `robots.txt`, `sitemap.xml` and `ads.txt`. Enable **Auto Minify (HTML/CSS/JS)** and **Brotli** in the Cloudflare dashboard for smaller transfers.
+- **Public payload hygiene:** `npm run validate` enforces that `public/` contains no hidden/dot files, no HTML comments, no internal source/doc paths (`src/`, `scripts/`, `docs/`), no local development URLs, no direct `mailto:` site-contact links and no orphan scoped content assets. The only public contact channels are the direct LinkedIn profile and WhatsApp `+919894446685`. Google Search Console verification meta and `ads.txt` are intentionally public requirements; any addresses in tool demos are fictional sample data.
 - **AdSense setup (all in `src/config.js`):**
   1. `canonicalOrigin` is set to `https://bangalores.in` and `verification.google` holds the Search Console token — the build emits `<meta name="google-site-verification">` on every page.
   2. `ads.publisherId` is `pub-4453876229797223` — the build emits `ads.txt` automatically (`google.com, pub-4453876229797223, DIRECT, f08c47fec0942fa0`).
