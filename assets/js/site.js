@@ -220,28 +220,54 @@
     applyToolFilter();
   }
 
-  /* Tools catalog: interactive category filter (all panels remain in the DOM
-     by default so search engines crawl every tool without JS). */
+  /* Tools directory: category + keyword filter (all tool links stay in the
+     static HTML by default so search engines crawl every tool without JS). */
   const catButtons = $$('[data-tool-cat]');
-  const catPanels = $$('.cat-panel[data-cat]');
-  const catEmpty = $('#tools-filter-empty');
-  if (catButtons.length && catPanels.length) {
-    const applyCat = active => {
-      let shown = 0;
+  const catSections = $$('.bv-cat-section[data-cat]');
+  const toolCards = $$('.bv-tool-card[data-cat]');
+  const dirSearch = $('#bvToolSearch');
+  const catEmpty = $('#bvEmptyState');
+  const catReset = $('#bvResetBtn');
+  if (catButtons.length && catSections.length && toolCards.length) {
+    let activeCat = 'all';
+    const setCat = cat => {
+      activeCat = cat;
       catButtons.forEach(b => {
-        const on = b.dataset.toolCat === active;
+        const on = b.dataset.toolCat === cat;
         b.classList.toggle('is-active', on);
         b.setAttribute('aria-pressed', String(on));
       });
-      catPanels.forEach(p => {
-        const on = active === 'all' || p.dataset.cat === active;
-        p.hidden = !on;
-        if (on) shown += p.querySelectorAll('.tool-card').length;
-      });
-      if (catEmpty) catEmpty.hidden = shown !== 0;
     };
-    catButtons.forEach(b => b.addEventListener('click', () => applyCat(b.dataset.toolCat)));
-    applyCat('all');
+    const applyFilters = () => {
+      const q = (dirSearch?.value || '').trim().toLowerCase();
+      let shown = 0;
+      toolCards.forEach(card => {
+        const text = (card.textContent + ' ' + (card.dataset.keywords || '')).toLowerCase();
+        const on = (activeCat === 'all' || card.dataset.cat === activeCat) && (!q || text.includes(q));
+        card.classList.toggle('bv-hide', !on);
+        if (on) shown++;
+      });
+      catSections.forEach(sec => {
+        const hasVisible = !!sec.querySelector('.bv-tool-card:not(.bv-hide)');
+        sec.classList.toggle('bv-hide', !hasVisible);
+      });
+      if (catEmpty) catEmpty.classList.toggle('bv-hide', shown !== 0);
+    };
+    catButtons.forEach(b => b.addEventListener('click', () => { setCat(b.dataset.toolCat); applyFilters(); }));
+    dirSearch?.addEventListener('input', applyFilters);
+    catReset?.addEventListener('click', () => {
+      if (dirSearch) dirSearch.value = '';
+      setCat('all');
+      applyFilters();
+      dirSearch?.focus();
+    });
+    $$('[data-jump-cat]').forEach(link => link.addEventListener('click', () => {
+      if (dirSearch?.value || activeCat !== 'all') {
+        if (dirSearch) dirSearch.value = '';
+        setCat('all');
+        applyFilters();
+      }
+    }));
   }
 
   /* Active state for page tablists inside content */

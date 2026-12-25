@@ -1,12 +1,34 @@
 import { esc, adSlot } from './shell.js';
 import { SITE } from '../config.js';
 import { archiveCard, breadcrumb, categoryLabel, categoryHref } from './cards.js';
-import { ICON_BY_GROUP } from './home.js';
 
 const clip = (s, n) => s.length <= n ? s : s.slice(0, s.lastIndexOf(' ', n)) + '…';
 
-/** All tools in one semantic, crawlable, interactive grid — starts with the
- *  "All Tools by Category" heading, no numeric badges or counts. */
+const TAG_RULES = [
+  ['Civic Utility', /bescom|electricity|bbmp|property.?tax/i],
+  ['Loans', /loan|emi|mortgage|prepayment/i],
+  ['Real Estate', /property|rent.?vs\.?buy|roi/i],
+  ['Budget', /cost.?of.?living|budget|financial.?goal|invest|sip/i],
+  ['Payments', /upi|qr/i],
+  ['Generator', /generator|builder|maker|converter|designer/i],
+  ['SEO', /seo|schema|sitemap|checklist/i],
+  ['Marketing', /marketing|adsense|b2b/i],
+  ['Pricing', /pricing|breakeven|margin|roi|growth/i],
+  ['Payroll', /ctc|overtime|pto|payroll/i],
+  ['Career', /salary|resume|typing|timezone/i],
+  ['Productivity', /pomodoro|habit|flashcard|timer/i],
+  ['Design', /palette|color|signature|card/i],
+  ['Fitness', /bmi|bmr|tdee|running|pace|sun/i],
+  ['Wellness', /dosha|stress|sleep|anxiety/i],
+  ['Game', /flames|daisy|numerology|quiz|meme/i]
+];
+const toolTag = p => {
+  const text = p.shortTitle + ' ' + p.slug.replace(/-/g, ' ');
+  return (TAG_RULES.find(([, re]) => re.test(text)) || [])[0] || categoryLabel(p.category);
+};
+
+/** Category-first tools directory: dark slate hub, search + category filter,
+ *  responsive tool-card grid and native FAQ — all crawlable static HTML. */
 function toolsCatalog(catalog) {
   const tools = catalog.filter(p => p.kind === 'tool');
   const groups = SITE.toolGroups.filter(g => g.id !== 'all');
@@ -14,41 +36,101 @@ function toolsCatalog(catalog) {
   return `<div class="wrap tools-catalog-page">
     <header class="tools-catalog-head">
       <h1>All Tools by Category</h1>
-      <p>Free Bengaluru calculators and live utilities. Choose a category or browse every tool below.</p>
+      <p>Free Bengaluru calculators and live utilities. Pick a category below or search across every tool.</p>
     </header>
 
-    <div class="tools-filter-bar" role="group" aria-label="Filter tools by category">
-      <button type="button" class="filter-chip is-active" data-tool-cat="all" aria-pressed="true">All tools</button>
-      ${groups.map(g => `<button type="button" class="filter-chip" data-tool-cat="${esc(g.id)}" aria-pressed="false">${esc(g.label)}</button>`).join('')}
-    </div>
+    <nav class="bv-panel bv-hub" id="bv-category-hub" aria-label="Browse tools by category">
+      <div class="bv-hub-top">
+        <div>
+          <span class="bv-kicker">Start by category</span>
+          <h2>Curated Tool Hubs for Bengaluru</h2>
+          <p>Select a category to jump straight to the calculators, generators, and estimators you need.</p>
+        </div>
+        <div class="bv-hub-meta"><span class="bv-hub-pill">100% Client-Side</span></div>
+      </div>
+      <div class="bv-hub-grid">
+        ${groups.map(g => `<a class="bv-hub-card" href="#cat-${esc(g.id)}" data-jump-cat="${esc(g.id)}">
+          <div>
+            <h3>${esc(g.label)}</h3>
+            <p>${esc(g.blurb)}</p>
+          </div>
+          <span class="bv-hub-go">Browse ${esc(g.label)} →</span>
+        </a>`).join('')}
+      </div>
+    </nav>
+
+    <section class="bv-filter-bar" aria-label="Search and filter tools">
+      <div class="bv-search-wrap">
+        <span class="bv-search-ico" aria-hidden="true">⌕</span>
+        <input id="bvToolSearch" class="bv-input" type="search"
+          placeholder="Search tools across all categories (BESCOM, BBMP, EMI, UPI QR, salary, schema)…"
+          aria-label="Search tools across all categories">
+      </div>
+      <div class="bv-presets" role="group" aria-label="Filter tools by category">
+        <button type="button" class="bv-chip is-active" data-tool-cat="all" aria-pressed="true">All tools</button>
+        ${groups.map(g => `<button type="button" class="bv-chip" data-tool-cat="${esc(g.id)}" aria-pressed="false">${esc(g.label)}</button>`).join('')}
+      </div>
+    </section>
 
     ${adSlot('homeTop', { minHeight: 120, label: 'Advertisement' })}
 
     <div class="tools-catalog-body">
       ${groups.map(g => {
         const list = tools.filter(p => p.category === g.id);
-        const icon = ICON_BY_GROUP[g.id] || ICON_BY_GROUP['bills-property'];
-        return `<section class="cat-panel" data-cat="${esc(g.id)}" aria-labelledby="panel-${esc(g.id)}">
-          <header class="cat-panel__head">
-            <h2 id="panel-${esc(g.id)}">${esc(g.label)}</h2>
-            <a href="${categoryHref(g.id)}" class="tile-link">Category page →</a>
-          </header>
-          <div class="tools-grid">
-            ${list.map(p => `<article class="tool-card">
-              <a href="/${p.slug}/" class="tool-card__link">
-                <span class="tool-card__icon" aria-hidden="true">${icon}</span>
-                <span class="tool-card__body">
-                  <strong>${esc(p.shortTitle)}</strong>
-                  <span>${esc(clip(p.description, 105))}</span>
-                </span>
-                <span class="tool-card__go" aria-hidden="true">→</span>
-              </a>
+        return `<section class="bv-cat-section" data-cat="${esc(g.id)}" id="cat-${esc(g.id)}" aria-labelledby="panel-${esc(g.id)}">
+          <div class="bv-cat-head">
+            <div class="bv-cat-title-wrap">
+              <h2 id="panel-${esc(g.id)}">${esc(g.label)}</h2>
+              <p class="bv-cat-desc">${esc(g.blurb)}</p>
+            </div>
+            <div class="bv-cat-actions">
+              <a href="${categoryHref(g.id)}" class="tile-link">Category page →</a>
+              <a href="#bv-category-hub" class="bv-top-link" data-hub-link>↑ Categories</a>
+            </div>
+          </div>
+          <div class="bv-grid-3">
+            ${list.map(p => `<article class="bv-tool-card" data-cat="${esc(g.id)}"
+              data-keywords="${esc((p.shortTitle + ' ' + p.description + ' ' + categoryLabel(p.category) + ' ' + p.group).toLowerCase())}">
+              <div>
+                <span class="bv-tool-tag">${esc(toolTag(p))}</span>
+                <h3><a href="/${p.slug}/" class="stretched">${esc(p.shortTitle)}</a></h3>
+                <p class="bv-tool-desc">${esc(clip(p.description, 120))}</p>
+              </div>
+              <div class="bv-tool-cta">Open tool <span>→</span></div>
             </article>`).join('')}
           </div>
         </section>`;
       }).join('')}
-      <p class="empty-note" id="tools-filter-empty" hidden>No tools in that category.</p>
+
+      <div class="bv-empty bv-hide" id="bvEmptyState" role="status">
+        <h3>No matching tools found</h3>
+        <p>Try another search term or reset the category filter.</p>
+        <button type="button" class="bv-btn bv-btn-primary" id="bvResetBtn">Show all categories</button>
+      </div>
     </div>
+
+    <section class="bv-card bv-faq-card" aria-labelledby="h-tools-faq">
+      <div class="bv-card-h">
+        <div>
+          <span class="bv-kicker">About this directory</span>
+          <h2 id="h-tools-faq">Frequently Asked Questions</h2>
+        </div>
+      </div>
+      <div class="bv-faq-list">
+        <details class="bv-faq-item">
+          <summary>Are all Bangalore Vibe tools free to use without creating an account?</summary>
+          <p>Yes. Every calculator, generator, checklist, and quiz across every category is free with no sign-up or paywall required.</p>
+        </details>
+        <details class="bv-faq-item">
+          <summary>Do these calculators store my financial, salary, or resume data?</summary>
+          <p>No. All Bangalore Vibe tools are privacy-first and run locally in your browser using client-side JavaScript — your inputs never leave your device.</p>
+        </details>
+        <details class="bv-faq-item">
+          <summary>Which tools are customized specifically for Bengaluru residents?</summary>
+          <p>Our Bills &amp; Property, Money &amp; Career, and Work &amp; Creative hubs include Bengaluru-calibrated utilities such as the BESCOM Electricity Bill Calculator, BBMP Property Tax Calculator, Bangalore Cost of Living Comparison, Home Loan EMI Calculator, and Bangalore IT Job Salary Estimator.</p>
+        </details>
+      </div>
+    </section>
   </div>`;
 }
 

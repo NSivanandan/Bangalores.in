@@ -69,6 +69,20 @@ function graphJsonLd(page, href) {
       image: `${SITE.canonicalOrigin}/assets/img/author-sivanandan.svg`
     });
   }
+  if (Array.isArray(page.itemList) && page.itemList.length) {
+    graph.push({
+      '@type': 'CollectionPage', '@id': `${full}#collection`, url: full,
+      name: page.title, description: page.description, inLanguage: SITE.inLanguage,
+      mainEntity: { '@id': `${full}#itemlist` }
+    });
+    graph.push({
+      '@type': 'ItemList', '@id': `${full}#itemlist`,
+      name: `${SITE.name} Tools & Calculators`, numberOfItems: page.itemList.length,
+      itemListElement: page.itemList.map((item, i) => ({
+        '@type': 'ListItem', position: i + 1, name: item.name, url: item.url
+      }))
+    });
+  }
   if (Array.isArray(page.faqs) && page.faqs.length) {
     graph.push({
       '@type': 'FAQPage', '@id': `${full}#faq`,
