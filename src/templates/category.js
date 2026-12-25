@@ -152,6 +152,8 @@ export function renderCategory({ kind, categoryId, catalog }) {
       ? `Browse every tool and article filed under ${categoryLabel(cat)} on ${SITE.name}.`
       : 'Every calculator, article and page on Bangalore Vibe in one filterable index.';
   const baseHref = '/' + (kind === 'guides' ? 'guides' : kind === 'archive' ? 'archive' : kind) + '/';
+  const hub = isArchive && SITE.toolHubContent?.[cat] ? SITE.toolHubContent[cat] : null;
+  const catalogBySlug = new Map(catalog.map(p => [p.slug, p]));
 
   const articleCategories = SITE.categories.filter(c => c.id !== 'all' && !SITE.toolGroups.some(g => g.id === c.id));
   const chips = isArchive
@@ -181,6 +183,23 @@ export function renderCategory({ kind, categoryId, catalog }) {
       <h1 class="hero-h1" style="font-size:clamp(2rem,5vw,3.1rem); margin:0.85rem 0 0.5rem;">${esc(heading)}</h1>
       <p class="hero-sub" style="margin:0; max-width:60ch;">${esc(intro)}</p>
     </div>
+    ${hub ? `<section class="bv-hub-editorial" aria-labelledby="hub-editorial-head">
+      <div class="bv-hub-editorial__copy">
+        <h2 id="hub-editorial-head">About ${esc(heading)} tools</h2>
+        <p>${esc(hub.intro)}</p>
+      </div>
+      <div class="bv-hub-editorial__start">
+        <h3>Start here</h3>
+        <ul>${hub.featured.map(slug => {
+          const p = catalogBySlug.get(slug);
+          return p ? `<li><a href="/${p.slug}/">${esc(p.shortTitle)} <span aria-hidden="true">→</span></a></li>` : '';
+        }).join('')}</ul>
+      </div>
+      <div class="bv-hub-editorial__faq">
+        <h3>Frequently asked questions</h3>
+        ${hub.faqs.map(f => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}
+      </div>
+    </section>` : ''}
     ${adSlot('homeTop', { minHeight: 120, label: 'Advertisement' })}
     ${chips}
     <div class="archive-grid" style="margin-top:1.5rem;">

@@ -142,6 +142,14 @@
   };
   $('#open-cmd')?.addEventListener('click', openCmd);
   $('#close-cmd')?.addEventListener('click', () => cmdDlg?.close());
+  /* Sitelinks SearchBox: /?q=... opens the site's quick-search dialog. */
+  const initialQuery = new URLSearchParams(location.search).get('q');
+  if (initialQuery && cmdDlg) {
+    if (cmdDlg.showModal) cmdDlg.showModal(); else cmdDlg.setAttribute('open', '');
+    if (cmdInput) cmdInput.value = initialQuery;
+    renderCmd(initialQuery);
+    cmdInput?.focus();
+  }
   cmdDlg?.addEventListener('click', e => { if (e.target === cmdDlg) cmdDlg.close(); });
 
   $('#open-menu')?.addEventListener('click', () => menuDlg?.showModal?.());

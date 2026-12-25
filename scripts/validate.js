@@ -238,6 +238,54 @@ for (const f of publicFiles) {
     if (/<!--[\s\S]*?-->/.test(body)) err(`${rel}: HTML comment in public output (import/internal note)`);
   }
 }
+/* GSC-ready structured data, freshness and internal topical-link checks */
+const lastmods = [...sitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map(m => m[1]);
+if (!lastmods.length) err('sitemap.xml has no <lastmod> values');
+if (new Set(lastmods).size < 2) err('sitemap.xml lastmod is identical on every URL (not trustworthy freshness)');
+for (const d of lastmods) if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || d > new Date().toISOString().slice(0, 10))
+  err(`sitemap.xml invalid or future <lastmod>: ${d}`);
+if (!fs.existsSync(path.join(OUT, 'llms.txt'))) err('missing llms.txt (AI answer-engine index)');
+let faqPages = 0, breadcrumbPages = 0;
+const linkCountByPage = new Map();
+for (const f of files) {
+  const rel = path.relative(OUT, f);
+  const html = fs.readFileSync(f, 'utf8');
+  const ld = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  if (!ld) { err(`${rel}: missing JSON-LD graph`); continue; }
+  let graph;
+  try { graph = JSON.parse(ld[1])['@graph'] || []; }
+  catch (e) { err(`${rel}: invalid JSON-LD (${e.message})`); continue; }
+  const types = graph.map(x => x['@type']);
+  if (types.includes('FAQPage')) faqPages++;
+  if (types.includes('BreadcrumbList')) breadcrumbPages++;
+  const article = graph.find(x => x['@type'] === 'Article');
+  if (article && (!article.datePublished || !article.dateModified || !article.image))
+    err(`${rel}: Article schema missing datePublished/dateModified/image`);
+  const crumb = graph.find(x => x['@type'] === 'BreadcrumbList');
+  if (crumb && crumb.itemListElement.length < 2) err(`${rel}: incomplete BreadcrumbList`);
+  const linked = new Set([...html.matchAll(/href="\/([a-z0-9-]+)\/"/g)].map(m => m[1]));
+  linkCountByPage.set(rel, linked);
+}
+if (faqPages < 30) err(`only ${faqPages} FAQPage pages (expected >= 30: 25 tools + 5 category hubs)`);
+if (breadcrumbPages < 84) err(`only ${breadcrumbPages} BreadcrumbList pages (expected >= 84 detail pages)`);
+const homeLd = JSON.parse(fs.readFileSync(path.join(OUT, 'index.html'), 'utf8')
+  .match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+const websiteNode = homeLd['@graph'].find(x => x['@type'] === 'WebSite');
+if (!websiteNode?.potentialAction?.target?.urlTemplate?.includes('{search_term_string}'))
+  err('WebSite > SearchAction missing or invalid (sitelinks searchbox)');
+/* Every tool must link to at least one city guide and every guide to at least one tool */
+for (const [rel, linked] of linkCountByPage) {
+  const parts = rel.split('/');
+  if (parts.length !== 2 || parts[1] !== 'index.html') continue;
+  const isTool = fs.existsSync(path.join(ROOT, 'src/content', parts[0] + '.html')) &&
+    /^kind: tool$/m.test(fs.readFileSync(path.join(ROOT, 'src/content', parts[0] + '.html'), 'utf8'));
+  const isGuide = fs.existsSync(path.join(ROOT, 'src/content', parts[0] + '.html')) &&
+    /^kind: guide$/m.test(fs.readFileSync(path.join(ROOT, 'src/content', parts[0] + '.html'), 'utf8'));
+  if (isTool && ![...linked].some(s => /guide|bangalore|bengaluru|indiranagar|hebbal|domlur|btm|history|heritage|metro|salary|palace|marketing|food|market|night|art|star|area/i.test(s)))
+    err(`${rel}: tool has no contextual city-guide cross-link`);
+  if (isGuide && ![...linked].some(s => /calculator|generator|builder|estimator|maker|planner|checklist|converter|analyzer|tracker|test|timer/i.test(s)))
+    err(`${rel}: guide has no contextual calculator/tool link`);
+}
 /* Source-tree hygiene: every scoped content CSS/JS must have a matching HTML fragment */
 for (const f of fs.readdirSync(path.join(ROOT, 'src/content'))) {
   if (!/\.(?:css|js)$/.test(f)) continue;

@@ -9,11 +9,12 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { documentShell } from '../src/templates/shell.js';
 import { renderHome } from '../src/templates/home.js';
 import { renderCategory } from '../src/templates/category.js';
-import { renderDetail } from '../src/templates/detail.js';
+import { renderDetail, detailBreadcrumbs } from '../src/templates/detail.js';
 import { renderAuthor } from '../src/templates/author.js';
 import { shortTitle, seoTitle, categoryLabel } from '../src/templates/cards.js';
 import { SITE } from '../src/config.js';
@@ -38,7 +39,26 @@ function decodeEntities(s) {
     .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&#8217;/g, '’');
 }
 
+/** Most recent git commit date per content fragment, for truthful per-page lastmod. */
+function gitLastmod() {
+  const map = {};
+  try {
+    const out = execFileSync('git', ['log', '--name-only', '--pretty=format:%cs'], { encoding: 'utf8', cwd: ROOT });
+    let date = '';
+    for (const line of out.split('\n')) {
+      const t = line.trim();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(t)) date = t;
+      else if (t.startsWith('src/content/')) {
+        const key = path.basename(t, '.html');
+        if (key && !map[key] && date) map[key] = date;
+      }
+    }
+  } catch { /* git unavailable — fall back to build date */ }
+  return map;
+}
+
 function loadCatalog() {
+  const lastmods = gitLastmod();
   return fs.readdirSync(CONTENT).filter(f => f.endsWith('.html')).sort().map(file => {
     const key = file.slice(0, -5);
     const slug = key.replace(/__/g, '/');
@@ -46,12 +66,20 @@ function loadCatalog() {
     const meta = readMeta(raw);
     const bodyHtml = raw.slice(raw.indexOf('-->') + 3);
     const title = decodeEntities(meta.title || shortTitle(slug));
+    const updated = /^\d{4}-\d{2}-\d{2}$/.test(meta.updated || '') ? meta.updated : '';
+    const sources = (meta.sources || '').split(/,\s*/).filter(Boolean).map(entry => {
+      const i = entry.indexOf('|');
+      const url = i > 0 ? entry.slice(i + 1).trim() : entry.trim();
+      const label = i > 0 ? decodeEntities(entry.slice(0, i).trim()) : new URL(url).hostname.replace(/^www\./, '');
+      return { label, url };
+    }).filter(s => /^https:\/\//.test(s.url));
     return {
       key, slug, title, shortTitle: shortTitle(title),
       description: decodeEntities(meta.description || SITE.description),
       kind: meta.kind || 'guide', category: meta.category || 'lifestyle', group: meta.group || 'tools',
       featured: meta.featured === 'true', template: meta.template || '', isPerson: meta.person === 'true', bodyHtml,
       vendor: (meta.vendor || '').split(/[,\s]+/).filter(Boolean),
+      updated, sources, lastmod: updated || lastmods[key] || '',
       pageCss: fs.existsSync(path.join(CONTENT, key + '.css')) ? fs.readFileSync(path.join(CONTENT, key + '.css'), 'utf8') : '',
       pageJs: fs.existsSync(path.join(CONTENT, key + '.js')) ? fs.readFileSync(path.join(CONTENT, key + '.js'), 'utf8') : ''
     };
@@ -112,16 +140,24 @@ const pages = [
     })) },
   { href: '/articles/', title: 'Articles & City Guides — ' + SITE.name,
     description: 'Neighborhood guides, Bengaluru history, heritage sites, food markets and practical city living advice.',
-    kind: 'guide', html: renderCategory({ kind: 'articles', categoryId: 'all', catalog }) },
+    kind: 'guide', html: renderCategory({ kind: 'articles', categoryId: 'all', catalog }),
+    breadcrumbs: [{ label: 'Home', href: '/' }, { label: 'Articles' }] },
   { href: '/archive/', title: 'Full Archive — ' + SITE.name,
     description: 'Browse every Bengaluru calculator, guide and page on Bangalore Vibe in one filterable archive.',
     kind: 'collection', html: renderCategory({ kind: 'archive', categoryId: 'all', catalog }) },
-  ...SITE.categories.filter(c => c.id !== 'all').map(c => ({
-    href: '/archive/category-' + c.id + '/',
-    title: c.label + ' — ' + SITE.name,
-    description: `Browse ${c.label.toLowerCase()} articles and tools about Bengaluru on ${SITE.name}.`,
-    kind: 'collection', html: renderCategory({ kind: 'archive', categoryId: c.id, catalog })
-  }))
+  ...SITE.categories.filter(c => c.id !== 'all').map(c => {
+    const html = renderCategory({ kind: 'archive', categoryId: c.id, catalog });
+    const breadcrumbs = [{ label: 'Home', href: '/' }, { label: 'Full Archive', href: '/archive/' }, { label: c.label }];
+    return {
+      href: '/archive/category-' + c.id + '/',
+      title: c.label + ' — ' + SITE.name,
+      description: SITE.toolHubContent?.[c.id]
+        ? `${c.label} calculators and tools for Bengaluru — ${c.blurb}`
+        : `Browse ${c.label.toLowerCase()} articles and tools about Bengaluru on ${SITE.name}.`,
+      kind: 'collection', html, faqs: extractFaqs(html), breadcrumbs,
+      isToolHub: SITE.toolGroups.some(g => g.id === c.id)
+    };
+  })
 ];
 
 /* Descriptive <title> bases for short index/utility pages (H1 stays unchanged). */
@@ -154,8 +190,9 @@ for (const p of catalog) {
   const title = p.title === p.shortTitle ? p.shortTitle + ' — ' + SITE.name : p.title;
   const doc = documentShell({
     page: { title, seoTitle: seoTitle(SEO_TITLE_BASE[href] || p.shortTitle),
-            description: p.description, kind: p.kind,
-            faqs: extractFaqs(p.bodyHtml), person: p.isPerson },
+            description: p.description, kind: p.kind, updated: p.updated, sources: p.sources,
+            breadcrumbs: p.template === 'author' ? [{ label: 'Home', href: '/' }, { label: 'Author' }] : detailBreadcrumbs(p),
+            faqs: [...extractFaqs(p.bodyHtml), ...extractFaqs(bodyHtml)], person: p.isPerson },
     href, bodyHtml, pageCss: p.pageCss, pageJs: p.pageJs, vendor: p.vendor, catalog
   });
   emit(`${p.slug}/index.html`, doc);
@@ -184,16 +221,46 @@ emit('404.html', documentShell({
 /* Cloudflare Pages / SEO / monetization artifacts */
 const origin = SITE.canonicalOrigin;
 const today = new Date().toISOString().slice(0, 10);
-const urlSet = new Set([
-  origin + '/', origin + '/tools/', origin + '/articles/', origin + '/archive/',
-  ...SITE.categories.filter(c => c.id !== 'all').map(c => `${origin}/archive/category-${c.id}/`),
-  ...catalog.map(p => origin + (p.isPerson ? SITE.authorCanonical : '/' + p.slug + '/'))
+const urlSet = new Map([
+  [origin + '/', today], [origin + '/tools/', today], [origin + '/articles/', today], [origin + '/archive/', today],
+  ...SITE.categories.filter(c => c.id !== 'all').map(c => [`${origin}/archive/category-${c.id}/`, today]),
+  ...catalog.map(p => [origin + (p.isPerson ? SITE.authorCanonical : '/' + p.slug + '/'), p.lastmod || today])
 ]);
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'),
   '<?xml version="1.0" encoding="UTF-8"?>\n' +
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-  [...urlSet].sort().map(u => `  <url><loc>${u.replace(/&/g, '&amp;')}</loc><lastmod>${today}</lastmod></url>`).join('\n') +
+  [...urlSet].sort(([a], [b]) => a.localeCompare(b)).map(([u, date]) =>
+    `  <url><loc>${u.replace(/&/g, '&amp;')}</loc><lastmod>${date}</lastmod></url>`).join('\n') +
   '\n</urlset>\n', 'utf8');
+
+/* Machine-readable index for AI answer engines (AEO / GEO) */
+const llms = [
+  `# ${SITE.name}`,
+  '',
+  `> ${SITE.description}`,
+  '',
+  `Free, client-side Bengaluru calculators, city guides and tools. All content at ${origin}.`,
+  '',
+  '## Tools by category',
+  ''
+];
+for (const g of SITE.toolGroups.filter(x => x.id !== 'all')) {
+  llms.push(`### ${g.label}`, '');
+  for (const p of catalog.filter(x => x.kind === 'tool' && x.category === g.id))
+    llms.push(`- [${p.shortTitle}](${origin}/${p.slug}/): ${p.description}`);
+  llms.push('');
+}
+llms.push('## City guides', '');
+for (const p of catalog.filter(x => x.kind === 'guide'))
+  llms.push(`- [${p.shortTitle}](${origin}/${p.slug}/): ${p.description}`);
+llms.push('', '## Key pages', '',
+  `- [All Tools by Category](${origin}/tools/): ${SITE.toolGroups.filter(x => x.id !== 'all').map(x => x.label).join(', ')}`,
+  `- [Articles & City Guides](${origin}/articles/)`,
+  `- [About ${SITE.name}](${origin}/about-us/)`,
+  `- [Author: ${SITE.author}](${origin}${SITE.authorCanonical})`,
+  `- [Contact Us](${origin}/contact-us/): LinkedIn ${SITE.contactLinkedIn}, WhatsApp ${SITE.contactWhatsApp}`,
+  '');
+fs.writeFileSync(path.join(OUT, 'llms.txt'), llms.join('\n'), 'utf8');
 
 fs.writeFileSync(path.join(OUT, 'robots.txt'),
   `User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`, 'utf8');

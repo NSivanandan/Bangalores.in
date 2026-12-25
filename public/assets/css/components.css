@@ -671,6 +671,9 @@
       @media (min-width: 760px) { .detail-banner { grid-template-columns: minmax(0, 1fr) 220px; padding: 2rem 2.25rem; } }
       .detail-banner__h1 { font-size: clamp(1.55rem, 3.4vw, 2.35rem); line-height: 1.12; letter-spacing: -0.035em; margin-top: 0.75rem; }
       .detail-banner__desc { font-size: var(--fs-sm); color: var(--ink-2); line-height: 1.6; margin-top: 0.6rem; max-width: 72ch; }
+      .bv-verified { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; margin: 0.75rem 0 0; font-size: var(--fs-xs); color: var(--muted); }
+      .bv-verified a { color: var(--accent); font-weight: 600; text-decoration: none; }
+      .bv-verified a:hover { text-decoration: underline; }
       .detail-banner__art { display: none; place-items: center; }
       @media (min-width: 760px) { .detail-banner__art { display: grid; } }
       .detail-body { margin-top: 1.5rem; }
@@ -856,6 +859,20 @@
       .ad-slot::before { content: "Advertisement"; display: block; font-family: var(--f-mono); font-size: var(--fs-micro); color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.35rem; }
       .ad-slot ins.adsbygoogle { display: block; margin: 0 auto; }
       @media (max-width: 640px) { .ad-slot { min-height: 100px !important; } }
+
+      /* Category hub editorial depth (SEO / AEO) */
+      .bv-hub-editorial { margin-top: 1.5rem; padding: 1.5rem; border-radius: var(--r-lg); border: 1px solid var(--line); background: var(--bg-surface); box-shadow: var(--sh-card); }
+      .bv-hub-editorial h2 { font-size: clamp(1.3rem, 2.6vw, 1.7rem); margin-bottom: 0.65rem; }
+      .bv-hub-editorial h3 { font-size: var(--fs-sm); color: var(--ink); margin-bottom: 0.65rem; }
+      .bv-hub-editorial__copy p { font-size: var(--fs-sm); line-height: 1.75; color: var(--ink-2); max-width: 90ch; }
+      .bv-hub-editorial__start { margin-top: 1.25rem; padding: 1rem 1.15rem; border-radius: var(--r-md); background: var(--accent-s); border: 1px solid var(--accent-b); }
+      .bv-hub-editorial__start ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
+      .bv-hub-editorial__start a { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 28px; font-size: var(--fs-sm); font-weight: 600; color: var(--accent); }
+      .bv-hub-editorial__start a:hover { text-decoration: underline; }
+      .bv-hub-editorial__faq { margin-top: 1.25rem; }
+      .bv-hub-editorial__faq details { border-top: 1px solid var(--line); padding: 0.75rem 0; }
+      .bv-hub-editorial__faq summary { cursor: pointer; font-size: var(--fs-sm); font-weight: 600; color: var(--ink); min-height: 28px; }
+      .bv-hub-editorial__faq details p { margin: 0.5rem 0 0; font-size: var(--fs-xs); line-height: 1.7; color: var(--ink-2); max-width: 90ch; }
     }
 
 @layer utilities {

@@ -112,15 +112,81 @@ export function normalizeFragment(html, { shortTitle = '', description = '' } = 
   return labelInputs(normalizeHeadings(out)).trim();
 }
 
-export function renderDetail({ page, catalog }) {
+/** Topic-aware contextual links between tools and city guides (topical clusters). */
+const TOPIC_LINKS = [
+  { re: /bescom|electricity|gruha.?jyoti|units|bill|tariff/i,
+    guides: ['what-is-a-sufficient-salary-in-bangalore', 'discovering-hebbal-why-its-bangalores-top-neighborhood-for-working-professionals'],
+    tools: ['bangalore-electricity-bill-calculator', 'bangalore-cost-of-living-comparison-calculator'] },
+  { re: /bbmp|property.?tax|municipal|assessment/i,
+    guides: ['top-5-fast-developing-areas-in-bangalore', 'btm-layout-the-vibrant-hub-of-south-bangalore'],
+    tools: ['bengaluru-bbmp-property-tax-calculator', 'property-investment-calculator-estimate-your-roi'] },
+  { re: /loan|emi|mortgage|prepayment|down.?payment/i,
+    guides: ['top-5-fast-developing-areas-in-bangalore', 'what-is-a-sufficient-salary-in-bangalore'],
+    tools: ['bangalore-home-loan-emi-calculator', 'loan-prepayment-calculator', 'rent-vs-buy-calculator'] },
+  { re: /rent|cost.?of.?living|neighbourhood|neighborhood|indiranagar|whitefield|btm|electronic.?city|hebbal|domlur|koramangala/i,
+    guides: ['discovering-hebbal-why-its-bangalores-top-neighborhood-for-working-professionals', 'domlur-the-rising-tech-hub-of-bangalore-is-it-the-new-silicon-valley', 'btm-layout-the-vibrant-hub-of-south-bangalore'],
+    tools: ['bangalore-cost-of-living-comparison-calculator', 'rent-vs-buy-calculator'] },
+  { re: /salary|ctc|job|career|resume|payroll|package|sufficient/i,
+    guides: ['what-is-a-sufficient-salary-in-bangalore', 'bengaluru-top-10-ai-startups-in-2025'],
+    tools: ['bangalore-it-job-salary-estimator', 'bangalore-it-resume-builder', 'employee-ctc-cost-estimator'] },
+  { re: /metro|commute|transit|traffic|travel|route/i,
+    guides: ['bangalore-metro-hits-profitability-the-journey-from-red-to-black', 'btm-layout-the-vibrant-hub-of-south-bangalore'],
+    tools: ['bangalore-cost-of-living-comparison-calculator', 'timezone-overlap-finder'] },
+  { re: /heritage|history|palace|fort|lalbagh|tipu|inscription|temple/i,
+    guides: ['bangalores-rich-history-and-heritage-sites', 'architectural-marvels-and-royal-mysteries-the-untold-story-of-bangalore-palace'],
+    tools: ['running-pace-calculator', 'bangalore-cost-of-living-comparison-calculator'] },
+  { re: /marketing|seo|adsense|startup|business|agency|budget|growth|roi/i,
+    guides: ['top-10-digital-marketing-agencies-in-bangalore-india', 'bengaluru-top-10-ai-startups-in-2025'],
+    tools: ['marketing-roi-analyzer', 'b2b-marketing-budget-calculator', 'adsense-revenue-calculator'] },
+  { re: /food|market|night|restaurant|culture|ragi/i,
+    guides: ['beyond-daylight-dive-into-bangalores-thriving-nighttime-food-markets', 'discover-bengalurus-best-kept-secret-ragi-kana-market-turning-seven'],
+    tools: ['bangalore-cost-of-living-comparison-calculator', 'visiting-card-maker'] },
+  { re: /fitness|bmi|bmr|health|sleep|stress|running|sun|dosha|wellness/i,
+    guides: ['discover-karnataka-bengaluru-a-journey-through-indias-garden-city', 'experience-divinity-in-the-wilderness-of-male-mahadeshwara-hills-mm-hills'],
+    tools: ['bmi-calculator', 'bmr-tdee-calculator', 'stress-level-calculator'] }
+];
+const DEFAULT_CROSS = {
+  'bills-property': { guide: ['bangalores-rich-history-and-heritage-sites'], tool: ['bangalore-electricity-bill-calculator'] },
+  money: { guide: ['what-is-a-sufficient-salary-in-bangalore'], tool: ['bangalore-cost-of-living-comparison-calculator'] },
+  business: { guide: ['top-10-digital-marketing-agencies-in-bangalore-india'], tool: ['marketing-roi-analyzer'] },
+  'work-creative': { guide: ['bengaluru-top-10-ai-startups-in-2025'], tool: ['bangalore-it-resume-builder'] },
+  'health-fun': { guide: ['discover-karnataka-bengaluru-a-journey-through-indias-garden-city'], tool: ['bmi-calculator'] },
+  history: { tool: ['bangalore-cost-of-living-comparison-calculator', 'bmi-calculator'] },
+  civic: { tool: ['bangalore-electricity-bill-calculator', 'bengaluru-bbmp-property-tax-calculator'] },
+  culture: { tool: ['bangalore-cost-of-living-comparison-calculator', 'visiting-card-maker'] },
+  lifestyle: { tool: ['bangalore-cost-of-living-comparison-calculator', 'rent-vs-buy-calculator'] },
+  about: { tool: ['bangalore-electricity-bill-calculator', 'bangalore-it-job-salary-estimator'] }
+};
+
+function contextualLinks(page, catalog) {
+  const bySlug = new Map(catalog.map(p => [p.slug, p]));
+  const want = page.kind === 'tool' ? 'guide' : 'tool';
+  const text = `${page.slug} ${page.shortTitle} ${page.description} ${categoryLabel(page.category)}`.toLowerCase();
+  const wanted = [];
+  for (const rule of TOPIC_LINKS) if (rule.re.test(text)) wanted.push(...rule[want + 's']);
+  wanted.push(...(DEFAULT_CROSS[page.category]?.[want] || []));
+  const out = [];
+  for (const slug of wanted) {
+    const p = bySlug.get(slug);
+    if (p && p.slug !== page.slug && p.kind === want && !out.some(x => x.slug === slug)) out.push(p);
+    if (out.length === 2) break;
+  }
+  return out;
+}
+
+export function detailBreadcrumbs(page) {
   const isTool = page.kind === 'tool';
-  const href = '/' + page.slug + '/';
-  const crumbs = [
+  return [
     { label: 'Home', href: '/' },
     { label: isTool ? categoryLabel(page.category) : page.kind === 'page' ? 'About' : 'Articles',
       href: isTool ? categoryHref(page.category) : page.kind === 'page' ? '/about-us/' : '/articles/' },
     { label: page.shortTitle }
   ];
+}
+
+export function renderDetail({ page, catalog }) {
+  const isTool = page.kind === 'tool';
+  const crumbs = detailBreadcrumbs(page);
   /* Suggest same-category tools first (or same-category articles), then fill up
      to three with other items of the same kind so the grid never looks sparse. */
   const sameKind = catalog.filter(p => p.slug !== page.slug && p.kind === page.kind);
@@ -128,6 +194,16 @@ export function renderDetail({ page, catalog }) {
     ...sameKind.filter(p => p.category === page.category),
     ...sameKind.filter(p => p.category !== page.category)
   ].slice(0, 3);
+  const cross = page.kind === 'tool' || page.kind === 'guide' ? contextualLinks(page, catalog) : [];
+  const updatedLabel = page.updated
+    ? new Date(page.updated + 'T00:00:00Z').toLocaleDateString('en-IN', { month: 'short', year: 'numeric', timeZone: 'UTC' })
+    : '';
+  const sources = Array.isArray(page.sources) ? page.sources : [];
+  const verifiedNote = (updatedLabel || sources.length) ? `<p class="bv-verified">
+      <span class="status-dot" aria-hidden="true"></span>
+      ${updatedLabel ? `Last verified: <time datetime="${esc(page.updated)}">${esc(updatedLabel)}</time>` : ''}
+      ${sources.length ? `${updatedLabel ? ' · ' : ''}Data sources: ${sources.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)} <span aria-hidden="true">↗</span></a>`).join(', ')}` : ''}
+    </p>` : '';
 
   return `<div class="wrap bv-content-shell">
     <div class="bv-page-crumb">${breadcrumb(crumbs)}</div>
@@ -136,6 +212,7 @@ export function renderDetail({ page, catalog }) {
         <span class="chip${isTool ? '' : ' chip--copper'}"><span class="status-dot" aria-hidden="true"></span><span>${esc(kindLabel(page))}</span></span>
         <h1 class="detail-banner__h1">${esc(page.shortTitle)}</h1>
         <p class="detail-banner__desc">${esc(page.description)}</p>
+        ${verifiedNote}
       </div>
       <div class="detail-banner__art" aria-hidden="true">${isoCover(isTool ? 'teal' : 'copper', page.slug.length)}</div>
     </div>
@@ -153,6 +230,18 @@ export function renderDetail({ page, catalog }) {
           <strong>${esc(p.shortTitle)}</strong>
           <span class="related-card__desc">${esc(p.description.slice(0, 110))}</span>
           <span class="tile-link">Open →</span>
+        </a>`).join('')}
+      </div>
+    </section>` : ''}
+    ${cross.length ? `<section class="section-gap" aria-labelledby="cross-heading">
+      <div class="section-label"><h2 id="cross-heading" class="section-label__title"><span class="section-label__num">→</span>${isTool ? 'Go deeper: Bengaluru guides' : 'Calculate it on ' + SITE.name}</h2>
+        <a href="${isTool ? '/articles/' : '/tools/'}" class="tile-link">${isTool ? 'All city guides' : 'All tools'} →</a></div>
+      <div class="related-grid">
+        ${cross.map(p => `<a class="related-card" href="/${p.slug}/">
+          <span class="chip${p.kind === 'tool' ? '' : ' chip--copper'}">${esc(kindLabel(p))}</span>
+          <strong>${esc(p.shortTitle)}</strong>
+          <span class="related-card__desc">${esc(p.description.slice(0, 110))}</span>
+          <span class="tile-link">${p.kind === 'tool' ? 'Open tool' : 'Read guide'} →</span>
         </a>`).join('')}
       </div>
     </section>` : ''}

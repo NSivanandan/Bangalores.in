@@ -1,0 +1,111 @@
+# Bangalore Vibe
+
+> Fast, free Bengaluru civic calculators and live tools — BESCOM bills, BBMP property tax, cost of living, salaries, ROI and more. Instant, private, zero sign-up.
+
+Free, client-side Bengaluru calculators, city guides and tools. All content at https://bangalores.in.
+
+## Tools by category
+
+### Bills & Property
+
+- [Bengaluru Electricity Bill Calculator](https://bangalores.in/bangalore-electricity-bill-calculator/): Calculate your accurate BESCOM LT-2(a) bill, track your 200-unit Gruha Jyoti free entitlement buffer, and audit appliance energy usage across Bengaluru.
+- [Bangalore Home Loan EMI Calculator](https://bangalores.in/bangalore-home-loan-emi-calculator/): Compare EMIs, total interest and year-by-year amortisation for Bengaluru home, vehicle and education loans — in rupees, with bank-offer comparison.
+- [Bengaluru BBMP Property Tax Calculator](https://bangalores.in/bengaluru-bbmp-property-tax-calculator/): Estimate accurate property tax dues under the Unit Area Value (UAV) Self-Assessment System, calculate 24% statutory cesses, check Solid Waste Management.
+- [The Branded Bill Generator](https://bangalores.in/branded-bill-generator/): Create, customize, and export professional PDF invoices instantly in your browser with real-time preview, custom font & background colors, currencies, and.
+- [Property Investment Calculator - Estimate Your ROI](https://bangalores.in/property-investment-calculator-estimate-your-roi/): Estimate ROI on a Bengaluru rental property with EMI, appreciation, rent growth, maintenance, and property tax projections.
+- [Rent Vs. Buy Calculator](https://bangalores.in/rent-vs-buy-calculator/): Compare the long-term cost of renting versus buying a home in Bengaluru, accounting for EMI, appreciation, maintenance, and rent growth.
+
+### Money & Career
+
+- [AdSense Revenue Calculator (INR)](https://bangalores.in/adsense-revenue-calculator/): Estimate monthly and annual AdSense earnings in rupees for a Bengaluru city blog, using pageviews, effective Page RPM, fill rate and viewability.
+- [Bengaluru Cost of Living Calculator](https://bangalores.in/bangalore-cost-of-living-comparison-calculator/): Compare real monthly budgets across Bengaluru's tech corridors vs. Mumbai, Delhi-NCR, Hyderabad, Pune, Dubai, and global hubs with live purchasing-power.
+- [Bengaluru Digital Marketing Cost Calculator](https://bangalores.in/bangalore-digital-marketing-cost-calculator/): Estimate true monthly agency retainer fees, direct Google/Meta ad spend, expected ROI multiples, and customer acquisition costs calibrated for India's tech.
+- [Bangalore Financial Goal Planner](https://bangalores.in/bangalore-financial-goal-planner/): Model SIPs, inflation and corpus for a Bengaluru home, child education or financial freedom - aligned with real Bangalore Vibe salary and cost guides.
+- [Bengaluru IT Job Salary Estimator](https://bangalores.in/bangalore-it-job-salary-estimator/): Benchmark realistic gross CTC packages, ESOP grants, and take-home monthly salaries across Product Startups, Global Capability Centers (GCCs), and Tier-1 Big.
+- [Breakeven & Margin of Safety Calculator](https://bangalores.in/breakeven-calculator/): Work out how many coffees, seats or orders a Bengaluru business needs to cover rent, payroll and ingredients — and how far above breakeven you are.
+- [Employee CTC & Cost-to-Company Estimator](https://bangalores.in/employee-ctc-cost-estimator/): Convert an Indian CTC into the real first-year cost for a Bengaluru team, including EPF, gratuity, insurance, equipment and productive hourly cost.
+- [Loan Prepayment Calculator](https://bangalores.in/loan-prepayment-calculator/): See how an extra monthly payment or a lump-sum prepayment can cut years and lakhs off your Bengaluru home loan.
+- [Personal Finance Dashboard (INR)](https://bangalores.in/personal-finance-dashboard/): Get a clear Bengaluru monthly budget snapshot — rent, commute, EMIs, SIPs, surplus and emergency-fund targets — in one privacy-first view.
+- [Smart SIP & Investment Growth Calculator](https://bangalores.in/smart-investment-calculator/): Model monthly SIPs and lump-sum investments in rupees, with inflation-adjusted corpus and a year-by-year growth chart for Bengaluru earners.
+- [Startup Runway & Burn Rate Calculator](https://bangalores.in/startup-runway-calculator/): Model cash runway, monthly burn growth and revenue ramp for a Bengaluru startup — from Indiranagar co-working teams to Koramangala SaaS.
+
+### Business & Ops
+
+- [B2B Marketing Budget Calculator](https://bangalores.in/b2b-marketing-budget-calculator/): Work backwards from your annual revenue target to a monthly marketing budget, lead requirement and channel split for a Bengaluru B2B team.
+- [Business Growth & Revenue Projection Calculator](https://bangalores.in/business-growth-calculator/): Measure month-on-month and annualised growth, then project monthly revenue under base and conservative scenarios.
+- [Business Loan Comparison Calculator](https://bangalores.in/business-loan-comparison-calculator/): Compare bank, NBFC and fintech business loan offers in rupees — EMI, total interest, processing fees and real cost over the tenure.
+- [Business Loan Eligibility Estimator](https://bangalores.in/business-loans-eligibility-calculator/): Check how turnover, profit, DSCR, CIBIL and GST/ITR filings shape the unsecured business loan amount your Bengaluru SME may qualify for.
+- [Dynamic Pricing & Elasticity Simulator](https://bangalores.in/dynamic-pricing-simulator/): See how a 5–25% price change affects demand, units and monthly contribution for a Bengaluru cafe, co-working seat or workshop.
+- [Economic Order Quantity (EOQ) Finder](https://bangalores.in/economic-order-quantity-finder/): Find the order size that minimises ordering and storage costs for your Bengaluru shop, cafe or clinic — with a reorder point from supplier lead time.
+- [Equipment ROI & Payback Calculator](https://bangalores.in/equipment-roi-calculator/): Check whether a commercial espresso machine, laptop or solar backup earns back its cost — payback months, lifetime ROI and cash-flow table.
+- [Inventory Holding Cost Calculator](https://bangalores.in/inventory-holding-cost-calculator/): Uncover the true annual cost of stock sitting on your shelves — storage, capital, shrinkage and insurance — in rupees.
+- [Marketing ROI & ROAS Analyzer](https://bangalores.in/marketing-roi-analyzer/): Turn ad spend, leads, conversion and margin into ROI, ROAS, CPL and CAC — built for Bengaluru agencies, cafes and SaaS teams.
+- [Overtime Cost Predictor](https://bangalores.in/overtime-cost-predictor/): Model the budget impact of extra project hours for a Bengaluru team — with hourly rates, multipliers, comp-off scenarios and a break-even table.
+- [Leave (PTO) Accrual & Encashment Calculator](https://bangalores.in/pto-accrual-calculator/): Track earned leave accrual, carry-forward, available balance and indicative encashment value for Bengaluru IT and startup teams.
+- [Working Capital & Cash-Credit Gap Calculator](https://bangalores.in/working-capital-loan-calculator/): Find how much working capital your Bengaluru business needs, how much cash already covers it, and what a short-term cash-credit draw would cost.
+
+### Work & Creative
+
+- [Bengaluru IT Resume Builder](https://bangalores.in/bangalore-it-resume-builder/): Build a clean, single-column ATS-friendly resume for Bengaluru tech roles with live preview, IT skill presets and one-click PDF export.
+- [Bengaluru Meme Generator](https://bangalores.in/bangalore-meme-generator/): Make shareable Bengaluru memes about traffic, the first rain, Namma Metro and filter coffee — with custom captions and PNG download.
+- [Branded UPI & Business QR Code Generator](https://bangalores.in/branded-upi-qr-generator/): Create a custom UPI payment QR or branded link QR for your Bengaluru shop, cafe or studio — with your colours and centre logo, downloadable as PNG.
+- [Email Signature Designer](https://bangalores.in/email-signature-designer/): Create a clean, email-client-safe HTML signature for Bengaluru IT, sales and consulting roles — with your brand colour and one-click copy.
+- [FAQ Schema Generator (JSON-LD)](https://bangalores.in/faq-schema-generator/): Turn your Bengaluru neighbourhood, property tax or how-to FAQs into valid FAQPage structured data for richer Google results — ready to paste into WordPress.
+- [Flashcard Master](https://bangalores.in/flashcard-master/): Revise Bengaluru geography, IT interview fundamentals and Indian finance with flip cards, shuffling and your own custom decks.
+- [Google Business Profile Checklist for Bengaluru](https://bangalores.in/google-business-profile-checklist/): An interactive, neighbourhood-ready Local SEO checklist to help Bengaluru shops, cafes and services rank higher in Google Maps and "near me" searches.
+- [7-Day Habit Tracker](https://bangalores.in/habit-tracker/): Build steady Bengaluru routines — morning walks, sleep, hydration and metro days — with a simple tappable weekly grid saved in your browser.
+- [Instagram SEO Checklist for Bengaluru](https://bangalores.in/instagram-seo-checklist/): Make your Bengaluru cafe, studio or creator profile easier to discover with a local-first caption, geotag and Reels checklist.
+- [LinkedIn SEO Mastery Checklist](https://bangalores.in/linkedin-seo-checklist/): A 20-point checklist to make your Bengaluru tech profile show up in recruiter searches and build visible local authority.
+- [Markdown to HTML Converter](https://bangalores.in/markdown-to-html-converter/): Draft Bengaluru guides and tool FAQs in Markdown and get clean, safe HTML with live preview — ready for a WordPress Custom HTML block.
+- [Pomodoro Focus Timer](https://bangalores.in/pomodoro-timer/): Protect deep-work blocks between Bengaluru meetings and commutes with a clean focus/break timer, round counter and gentle chime.
+- [XML Sitemap Generator](https://bangalores.in/sitemap-generator/): Turn a list of page paths into a clean, ready-to-upload sitemap.xml for your Bengaluru blog, business site or static Cloudflare Pages project.
+- [IST Timezone Overlap Finder](https://bangalores.in/timezone-overlap-finder/): Find the exact hours when your Bengaluru team and US, UK, EU or APAC clients are both online — with an automatic daylight-saving-aware timeline.
+- [Typing Speed Test (WPM)](https://bangalores.in/typing-speed-test/): Measure words-per-minute and accuracy against Bengaluru-themed passages — metro, filter coffee and IT standup — with live character feedback.
+- [Vibrant Color Palette Generator](https://bangalores.in/vibrant-color-palette-generator/): Generate harmonious color palettes in analogous, monochromatic, triadic, complementary, and split-complementary schemes with instant hex copying.
+- [Visiting Card Maker Pro: Design Your Professional Identity For Free](https://bangalores.in/visiting-card-maker/): Your first impression, perfected. This guide explores a powerful tool designed to help you create a stunning, professional business card in minutes, with.
+- [YouTube SEO Checklist for Bengaluru Creators](https://bangalores.in/youtube-seo-checklist/): A practical, neighbourhood-ready video optimisation checklist for Bengaluru food, travel, tech and local-business creators.
+
+### Health & Fun
+
+- [Ayurvedic Body Type (Dosha) Assessment](https://bangalores.in/ayurvedic-dosha-assessment/): Explore your Vata, Pitta and Kapha tendencies with a 12-question wellness reflection shaped around Bengaluru climate, food and daily rhythms.
+- [BMI Calculator (Asian-Indian Cutoffs)](https://bangalores.in/bmi-calculator/): Calculate BMI with Asian-Indian and WHO reference bands, healthy weight range and distance to target — in metric or imperial units.
+- [BMR & TDEE Calculator (kcal)](https://bangalores.in/bmr-tdee-calculator/): Estimate your resting metabolic rate, daily calorie burn and goal-based macro targets with Bengaluru desk, hybrid and active presets.
+- [FLAMES Calculator: Love & Friendship Name Test Online](https://bangalores.in/flames-calculator/): Free FLAMES calculator: enter two names to see Friendship, Love, Affection, Marriage, Enemy or Siblings, with every step shown. Names stay on your device.
+- [He Loves Me, He Loves Me Not Game](https://bangalores.in/he-loves-me-he-loves-me-not-game/): Do you remember the nostalgia of sitting in a garden, picking a flower, and plucking its petals one by one to find out if your crush liked you back? We have.
+- [Love Language Quiz](https://bangalores.in/love-language-quiz/): Discover your primary and secondary love languages with self-awareness insights, dialect analysis, and actionable relationship tips.
+- [Name Numerology Calculator](https://bangalores.in/name-numerology-calculator/): Discover the hidden meanings behind your name and understand its influence on your life path, personality, and destiny.
+- [Running Pace & Race Prediction Calculator](https://bangalores.in/running-pace-calculator/): Calculate your minutes-per-kilometre pace, training zones and predicted 5K to marathon finish times for Bengaluru runs.
+- [Sleep&ndash;Anxiety Connection Check-in](https://bangalores.in/sleep-anxiety-connection-calculator/): See how sleep length, late screens, caffeine and after-hours work feed the bedtime worry loop — with practical, non-clinical reset ideas.
+- [Stress Level Calculator for Bengaluru](https://bangalores.in/stress-level-calculator/): Reflect on work pressure, finances, sleep and Bengaluru commute time to get a simple stress index and practical, local ways to reset.
+- [Sun Exposure & Vitamin D Calculator](https://bangalores.in/sun-exposure-calculator/): Estimate Bengaluru UV index, safe sunburn time and a sensible vitamin-D exposure window by time of day, season, skin type and cloud cover.
+
+## City guides
+
+- [Karnataka & C-CAMP Agri Innovation Grand Challenge III: 10 Winners, ₹50L Grants & 2027 Roadmap](https://bangalores.in/agri-innovation-grand-challenge/): Updated 2027 guide to Karnataka and C-CAMP’s Agri Innovation Grand Challenge III: 10 selected startups, ₹15 Cr CoE budget, up to ₹50L grants, and 2026–2027.
+- [Bangalore Palace Guide (2027): History, ₹3,000 Cr TDR Case, Tickets & Metro](https://bangalores.in/architectural-marvels-and-royal-mysteries-the-untold-story-of-bangalore-palace/): Complete 2027 guide to Bangalore Palace: 1874–1887 Tudor Revival architecture, Wadiyar royal history, Supreme Court ₹3,011 Cr TDR road-widening stay, ticket.
+- [Namma Metro Profitability (2027 Deep Dive): Costs, Fare Slabs, Peer Metros & TOD](https://bangalores.in/bangalore-metro-hits-profitability-the-journey-from-red-to-black/): Deep-dive 2027 analysis of Namma Metro’s finances: ₹207.88 Cr operating surplus, cost & solar economics, ₹10–₹90 fare slabs, peer metro comparison, TOD FAR.
+- [Bangalore’s Rich History & Heritage Sites (2027 Guide): 890 CE to Vidhana Soudha Tours](https://bangalores.in/bangalores-rich-history-and-heritage-sites/): Complete 2027 guide to Bengaluru’s history and heritage sites: 890 CE Begur inscription, 1537–1791 Forts & Tipu Palace, Lalbagh, Bangalore Palace, Bull.
+- [Bengaluru Beyond the Tech Haze (2027 Guide): Temples, Street Food, Art & Lakes](https://bangalores.in/bengaluru-beyond-the-tech-haze-unraveling-mysteries-you-didnt-expect/): Explore Bengaluru beyond IT parks (2027 guide): Gavi Gangadhareshwara solar alignment, Bull Temple, CTR & V.V. Puram food trails, MAP & NGMA museums.
+- [Bengaluru’s Top 10 AI Startups (2027 Update): Sarvam AI, Krutrim, Pixxel & More](https://bangalores.in/bengaluru-top-10-ai-startups-in-2025/): Updated 2027 guide to Bengaluru’s top 10 real AI startups—Sarvam AI, Krutrim, Gnani.ai, Yellow.ai, Observe.AI, Murf AI, Composio, Pixxel, Niramai, and.
+- [Bangalore’s Nighttime Food Markets (2027 Guide): V.V. Puram, Mosque Rd & 1 AM Hubs](https://bangalores.in/beyond-daylight-dive-into-bangalores-thriving-nighttime-food-markets/): 2027 guide to Bengaluru’s nighttime food markets: V.V. Puram Food Street (Thindi Beedi), Frazer Town & Shivajinagar grills, Indiranagar/Koramangala 1 AM.
+- [BTM Layout, Bengaluru (2027 Guide): Yellow Line Metro, Stages 1–4, Rents & Food](https://bangalores.in/btm-layout-the-vibrant-hub-of-south-bangalore/): Updated 2027 guide to BTM Layout, South Bengaluru: live Yellow Line Metro access, Stages 1, 2 & 4 comparison, ₹24k–₹38k 2 BHK rents, 16th Main food scene.
+- [Bytarayanapura, Bengaluru: History, Metro & Living Guide (2027)](https://bangalores.in/bytarayanapura-a-blend-of-history-and-modern-living/): Often overshadowed by its bustling neighbor BTM Layout, Bytarayanapura in South Bengaluru offers a rare balance of centuries-old temple heritage, quieter.
+- [Ragi Kana Sunday Market, Gottigere: 2027 Timings, Metro & Guide](https://bangalores.in/discover-bengalurus-best-kept-secret-ragi-kana-market-turning-seven/): Tucked inside an 18-acre school campus off Bannerghatta Road, Ragi Kana (ರಾಗಿ ಕಣ) transforms every Sunday into a zero-middleman rural santhe—uniting.
+- [Discover Karnataka Bengaluru: India's Garden City Guide (2027)](https://bangalores.in/discover-karnataka-bengaluru-a-journey-through-indias-garden-city/): Perched ~920 metres above sea level on the Deccan Plateau, Bengaluru pairs 16th-century Kempe Gowda heritage and 3-billion-year-old geological wonders with.
+- [Discovering Hebbal, Bengaluru: 2027 Guide for Working Professionals](https://bangalores.in/discovering-hebbal-why-its-bangalores-top-neighborhood-for-working-professionals/): Sitting at the strategic junction of Bellary Road (NH44) and the Outer Ring Road, Hebbal pairs lakeside calm and Kempegowda International Airport access with.
+- [Domlur, Bengaluru: The Rising Central Tech Hub (2027 Guide)](https://bangalores.in/domlur-the-rising-tech-hub-of-bangalore-is-it-the-new-silicon-valley/): Wedged between Indiranagar and Koramangala along the Inner Ring Road, Domlur blends 10th-century Chola heritage and golf-course greenery with Embassy Golf.
+- [Electronic City, Bengaluru: 2027 Guide to India's Premier Tech Hub](https://bangalores.in/electronic-city-bangalore/): Founded in 1978 by R.K. Baliga and governed today by ELCITA, Electronic City (E-City) is a self-contained powerhouse of 200+ IT enterprises, 150,000+ daily.
+- [Male Mahadeshwara Hills (MM Hills): 2027 Temple, Trek & Wildlife Guide](https://bangalores.in/experience-divinity-in-the-wilderness-of-male-mahadeshwara-hills-mm-hills/): Surrounded by seven sacred ranges and 77 forested hills in Chamarajanagar district, Male Mahadeshwara Hills (MM Hills) unites a 15th-century Shaiva.
+- [Exploring Bengaluru's Geography & Nearby Locations (2027 Guide)](https://bangalores.in/exploring-bangalores-geography-and-nearby-locations/): Perched ~920 metres above sea level on the Mysore Plateau, Bengaluru’s ridge topography gives the city its famously temperate climate—and puts hill stations.
+- [Indiranagar, Bengaluru: History, 100 Feet Road & 2027 Living Guide](https://bangalores.in/exploring-the-historic-and-interesting-facts-about-indiranagar-bangalore/): Named after former Prime Minister Indira Gandhi in the late 1970s and shaped by 1980s BDA planning, Indiranagar has evolved from quiet agricultural villages.
+- [Top 10 Digital Marketing Agencies in Bangalore, India](https://bangalores.in/top-10-digital-marketing-agencies-in-bangalore-india/): Bangalore's startup and enterprise ecosystem relies heavily on specialized digital marketing partners across technical SEO, paid acquisition, B2B demand.
+- [Top 5 Fast Developing Areas In Bangalore](https://bangalores.in/top-5-fast-developing-areas-in-bangalore/): Beyond the saturated core, Bangalore is rapidly expanding, creating new epicenters of growth, opportunity, and modern living. This is your definitive.
+- [What is a sufficient salary in Bangalore? The Definitive Financial Codex](https://bangalores.in/what-is-a-sufficient-salary-in-bangalore/): Explore what salary is sufficient to live comfortably in Bengaluru across housing, food, transport, and lifestyle budgets.
+
+## Key pages
+
+- [All Tools by Category](https://bangalores.in/tools/): Bills & Property, Money & Career, Business & Ops, Work & Creative, Health & Fun
+- [Articles & City Guides](https://bangalores.in/articles/)
+- [About Bangalore Vibe](https://bangalores.in/about-us/)
+- [Author: Sivanandan N](https://bangalores.in/author/sivanandan-n/)
+- [Contact Us](https://bangalores.in/contact-us/): LinkedIn https://www.linkedin.com/in/sivanandan-n-shaynly/, WhatsApp +919894446685

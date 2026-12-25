@@ -58,18 +58,48 @@ function graphJsonLd(page, href) {
     { '@type': 'Organization', '@id': `${SITE.canonicalOrigin}/#organization`, name: SITE.name, url: SITE.canonicalOrigin,
       parentOrganization: { '@type': 'Organization', name: SITE.org, url: 'https://shaynly.com' } },
     { '@type': 'WebSite', '@id': `${SITE.canonicalOrigin}/#website`, url: SITE.canonicalOrigin, name: SITE.name,
-      inLanguage: SITE.inLanguage, publisher: { '@id': `${SITE.canonicalOrigin}/#organization` } },
+      inLanguage: SITE.inLanguage, publisher: { '@id': `${SITE.canonicalOrigin}/#organization` },
+      potentialAction: { '@type': 'SearchAction', target: {
+        '@type': 'EntryPoint', urlTemplate: `${SITE.canonicalOrigin}/?q={search_term_string}`
+      }, 'query-input': 'required name=search_term_string' } },
     { '@type': 'WebPage', '@id': `${full}#webpage`, url: full, name: page.title,
       description: page.description, inLanguage: SITE.inLanguage,
+      ...(page.updated ? { dateModified: page.updated } : {}),
       isPartOf: { '@id': `${SITE.canonicalOrigin}/#website` } }
   ];
+  if (Array.isArray(page.breadcrumbs) && page.breadcrumbs.length > 1) {
+    graph[2].breadcrumb = { '@id': `${full}#breadcrumb` };
+    graph.push({
+      '@type': 'BreadcrumbList', '@id': `${full}#breadcrumb`,
+      itemListElement: page.breadcrumbs.map((b, i) => ({
+        '@type': 'ListItem', position: i + 1, name: b.label,
+        item: SITE.canonicalOrigin + (b.href || href)
+      }))
+    });
+  }
   if (page.kind === 'tool') {
     graph.push({ '@type': 'WebApplication', '@id': `${full}#app`, name: page.title, url: full,
       applicationCategory: 'UtilitiesApplication', operatingSystem: 'All',
+      isAccessibleForFree: true, browserRequirements: 'Requires JavaScript; works on modern browsers',
+      featureList: ['Instant client-side results', 'No sign-up or account required', 'Free to use', 'Mobile-friendly'],
+      ...(page.updated ? { dateModified: page.updated } : {}),
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' }, description: page.description });
-  } else if (page.kind === 'guide') {
+  } else if (page.kind === 'guide' && page.isToolHub) {
+    graph.push({ '@type': 'CollectionPage', '@id': `${full}#collection`, name: page.title,
+      description: page.description, url: full, isPartOf: { '@id': `${SITE.canonicalOrigin}/#website` } });
+    const hubTools = catalog.filter(p => p.kind === 'tool' && p.category === page.href.split('category-')[1]?.replace(/\/$/, ''));
+    if (hubTools.length) graph.push({
+      '@type': 'ItemList', '@id': `${full}#itemlist`, name: page.title, numberOfItems: hubTools.length,
+      itemListElement: hubTools.map((p, i) => ({
+        '@type': 'ListItem', position: i + 1, name: p.shortTitle,
+        url: `${SITE.canonicalOrigin}/${p.slug}/`
+      }))
+    });
+  } else if (page.kind === 'guide' && !page.breadcrumbs) {
     graph.push({ '@type': 'Article', '@id': `${full}#article`, headline: page.title,
-      description: page.description, author: { '@type': 'Person', name: SITE.author },
+      description: page.description, image: [image],
+      ...(page.updated ? { datePublished: page.updated, dateModified: page.updated } : {}),
+      author: { '@type': 'Person', name: SITE.author, url: SITE.canonicalOrigin + SITE.authorCanonical },
       publisher: { '@id': `${SITE.canonicalOrigin}/#organization` }, mainEntityOfPage: `${full}#webpage` });
   }
   if (page.person) {
@@ -277,6 +307,7 @@ export function documentShell({ page, href, bodyHtml, pageCss = '', pageJs = '',
   <meta name="robots" content="${esc(page.robots || 'index, follow, max-image-preview:large')}">
   <meta name="author" content="${SITE.author}">
   ${SITE.verification.google ? `<meta name="google-site-verification" content="${esc(SITE.verification.google)}">` : ''}
+  ${SITE.verification.bing ? `<meta name="msvalidate.01" content="${esc(SITE.verification.bing)}">` : ''}
   <link rel="canonical" href="${canonical}">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="${SITE.name}">
