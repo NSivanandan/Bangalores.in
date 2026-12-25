@@ -1,0 +1,66 @@
+<!--
+title: Marketing ROI &amp; ROAS Analyzer
+description: Turn ad spend, leads, conversion and margin into ROI, ROAS, CPL and CAC — built for Bengaluru agencies, cafes and SaaS teams.
+kind: tool
+category: tools
+group: business
+featured: false
+-->
+<!-- ==========================================================================
+     BANGALORE VIBE — Marketing ROI &amp; ROAS Analyzer
+     Specification: Bangalore Vibe Light Precision Design System (design.md)
+     Integration: Standalone WordPress Custom HTML embed (global header/footer omitted)
+     ========================================================================== -->
+<!-- Non-blocking Google Fonts Preload -->
+
+
+
+
+
+
+<div class="bv-tool-scope" id="bv-marketing-roi-analyzer">
+  <div class="bv-wrap">
+    <header class="bv-hero">
+      <div class="bv-badge">&#128202; Bengaluru Agencies &amp; Local Ads &middot; Privacy-First</div>
+      <h1>Marketing ROI &amp; ROAS Analyzer</h1>
+      <p>Turn ad spend, leads, conversion and margin into ROI, ROAS, CPL and CAC — built for Bengaluru agencies, cafes and SaaS teams.</p>
+    </header>
+    <div class="bv-presets" id="mrPresets">
+      <button type="button" class="bv-chip is-active" data-p="agency">Indiranagar Agency Client</button>
+      <button type="button" class="bv-chip" data-p="cafe">Cafe Local Ads</button>
+      <button type="button" class="bv-chip" data-p="saas">Bengaluru SaaS Leads</button>
+    </div>
+    <div class="bv-studio">
+      <section class="bv-card bv-stack">
+        <div class="bv-card-h"><h2>Campaign numbers</h2><span class="bv-kicker">INR campaign economics</span></div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="mrSpend">Ad spend (&#8377;)</label><input id="mrSpend" class="bv-input" type="number" min="0" step="1000" value="150000"></div>
+          <div class="bv-field"><label for="mrOther">Agency / creative cost (&#8377;)</label><input id="mrOther" class="bv-input" type="number" min="0" step="1000" value="45000"></div>
+        </div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="mrLeads">Leads / enquiries</label><input id="mrLeads" class="bv-input" type="number" min="0" step="10" value="420"></div>
+          <div class="bv-field"><label for="mrClose">Lead-to-sale conversion (%)</label><input id="mrClose" class="bv-input" type="number" min="0" max="100" step="0.5" value="18"></div>
+        </div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="mrAov">Average order / deal value (&#8377;)</label><input id="mrAov" class="bv-input" type="number" min="0" step="500" value="28000"></div>
+          <div class="bv-field"><label for="mrMargin">Gross margin (%)</label><input id="mrMargin" class="bv-input" type="number" min="1" max="100" step="1" value="45"></div>
+        </div>
+        <div class="bv-note">Use this alongside <a href="/bangalore-digital-marketing-cost-calculator/">Bangalore Digital Marketing Cost</a> to sanity-check agency quotes before signing a retainer.</div>
+      </section>
+      <div class="bv-stack">
+        <section class="bv-panel">
+          <div class="bv-card-h" style="border-color:var(--slate-line)"><h2>Return snapshot</h2><span class="bv-kicker" id="mrTag">Profitable</span></div>
+          <div class="bv-stats">
+            <div class="bv-stat"><div class="bv-stat-label">Marketing ROI</div><div class="bv-stat-value" id="mrRoi" style="color:#34D399">0%</div></div>
+            <div class="bv-stat"><div class="bv-stat-label">ROAS</div><div class="bv-stat-value" id="mrRoas">0.00x</div></div>
+            <div class="bv-stat"><div class="bv-stat-label">Cost per lead</div><div class="bv-stat-value" id="mrCpl">&#8377;0</div></div>
+          </div>
+          <div id="mrChart"></div>
+          <div class="bv-note" id="mrNote"></div>
+        </section>
+        <section class="bv-card"><div class="bv-card-h"><h2>Funnel &amp; unit costs</h2></div><div class="bv-table-wrap"><table class="bv-table"><thead><tr><th>Metric</th><th>Value</th></tr></thead><tbody id="mrTable"></tbody></table></div></section>
+      </div>
+    </div>
+    
+  </div>
+</div>

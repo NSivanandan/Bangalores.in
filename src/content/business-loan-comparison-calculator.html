@@ -1,0 +1,62 @@
+<!--
+title: Business Loan Comparison Calculator
+description: Compare bank, NBFC and fintech business loan offers in rupees — EMI, total interest, processing fees and real cost over the tenure.
+kind: tool
+category: tools
+group: business
+featured: false
+-->
+<!-- ==========================================================================
+     BANGALORE VIBE — Business Loan Comparison Calculator
+     Specification: Bangalore Vibe Light Precision Design System (design.md)
+     Integration: Standalone WordPress Custom HTML embed (global header/footer omitted)
+     ========================================================================== -->
+<!-- Non-blocking Google Fonts Preload -->
+
+
+
+
+
+
+<div class="bv-tool-scope" id="bv-business-loan-comparison-calculator">
+  <div class="bv-wrap">
+    <header class="bv-hero">
+      <div class="bv-badge">&#127974; Bengaluru SME Finance &middot; Privacy-First</div>
+      <h1>Business Loan Comparison Calculator</h1>
+      <p>Compare bank, NBFC and fintech business loan offers in rupees — EMI, total interest, processing fees and real cost over the tenure.</p>
+    </header>
+    <div class="bv-studio">
+      <section class="bv-card bv-stack">
+        <div class="bv-card-h"><h2>Loan requirement</h2><span class="bv-kicker">Bank vs NBFC vs fintech</span></div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="blAmt">Loan amount (&#8377;)</label><input id="blAmt" class="bv-input" type="number" min="50000" step="50000" value="1500000"></div>
+          <div class="bv-field"><label for="blTenure">Tenure (months)</label><input id="blTenure" class="bv-input" type="number" min="6" max="84" value="36"></div>
+        </div>
+        <div class="bv-grid-3">
+          <div class="bv-field"><label for="blBank">Bank rate (%)</label><input id="blBank" class="bv-input" type="number" min="5" max="30" step="0.1" value="10.5"></div>
+          <div class="bv-field"><label for="blNbfc">NBFC rate (%)</label><input id="blNbfc" class="bv-input" type="number" min="5" max="36" step="0.1" value="15.5"></div>
+          <div class="bv-field"><label for="blFin">Fintech rate (%)</label><input id="blFin" class="bv-input" type="number" min="5" max="40" step="0.1" value="19.0"></div>
+        </div>
+        <div class="bv-grid-3">
+          <div class="bv-field"><label for="blBankFee">Bank processing fee (%)</label><input id="blBankFee" class="bv-input" type="number" min="0" max="10" step="0.25" value="1"></div>
+          <div class="bv-field"><label for="blNbfcFee">NBFC processing fee (%)</label><input id="blNbfcFee" class="bv-input" type="number" min="0" max="10" step="0.25" value="2"></div>
+          <div class="bv-field"><label for="blFinFee">Fintech processing fee (%)</label><input id="blFinFee" class="bv-input" type="number" min="0" max="10" step="0.25" value="3"></div>
+        </div>
+        <div class="bv-note bv-warn">Rates are illustrative for Bengaluru SMEs — actual offers depend on CIBIL, GST vintage, financials and collateral. Check the <a href="/business-loans-eligibility-calculator/">Eligibility Calculator</a> before applying.</div>
+      </section>
+      <div class="bv-stack">
+        <section class="bv-panel">
+          <div class="bv-card-h" style="border-color:var(--slate-line)"><h2>Offer comparison</h2><span class="bv-kicker" id="blBest">Lowest cost</span></div>
+          <div class="bv-stats">
+            <div class="bv-stat"><div class="bv-stat-label">Lowest monthly EMI</div><div class="bv-stat-value" id="blMinEmi">&#8377;0</div></div>
+            <div class="bv-stat"><div class="bv-stat-label">Interest saved vs costliest</div><div class="bv-stat-value" id="blSave" style="color:#34D399">&#8377;0</div></div>
+          </div>
+          <div id="blChart"></div>
+          <div class="bv-note" id="blNote"></div>
+        </section>
+        <section class="bv-card"><div class="bv-card-h"><h2>Total cost by lender type</h2></div><div class="bv-table-wrap"><table class="bv-table"><thead><tr><th>Lender</th><th>EMI</th><th>Total interest</th><th>Fees</th><th>Total outgo</th></tr></thead><tbody id="blTable"></tbody></table></div></section>
+      </div>
+    </div>
+    
+  </div>
+</div>

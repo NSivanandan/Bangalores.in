@@ -1,0 +1,57 @@
+<!--
+title: Business Growth &amp; Revenue Projection Calculator
+description: Measure month-on-month and annualised growth, then project monthly revenue under base and conservative scenarios.
+kind: tool
+category: tools
+group: business
+featured: false
+-->
+<!-- ==========================================================================
+     BANGALORE VIBE — Business Growth &amp; Revenue Projection Calculator
+     Specification: Bangalore Vibe Light Precision Design System (design.md)
+     Integration: Standalone WordPress Custom HTML embed (global header/footer omitted)
+     ========================================================================== -->
+<!-- Non-blocking Google Fonts Preload -->
+
+
+
+
+
+
+<div class="bv-tool-scope" id="bv-business-growth-calculator">
+  <div class="bv-wrap">
+    <header class="bv-hero">
+      <div class="bv-badge">&#128200; Bengaluru Business Planning &middot; Privacy-First</div>
+      <h1>Business Growth &amp; Revenue Projection Calculator</h1>
+      <p>Measure month-on-month and annualised growth, then project monthly revenue under base and conservative scenarios.</p>
+    </header>
+    <div class="bv-studio">
+      <section class="bv-card bv-stack">
+        <div class="bv-card-h"><h2>Revenue trajectory</h2><span class="bv-kicker">MoM &amp; CAGR</span></div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="grStart">Starting monthly revenue (&#8377;)</label><input id="grStart" class="bv-input" type="number" min="0" step="10000" value="400000"></div>
+          <div class="bv-field"><label for="grEnd">Current monthly revenue (&#8377;)</label><input id="grEnd" class="bv-input" type="number" min="0" step="10000" value="720000"></div>
+        </div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="grMonths">Months elapsed</label><input id="grMonths" class="bv-input" type="number" min="1" max="120" value="12"></div>
+          <div class="bv-field"><label for="grProj">Project forward (months)</label><input id="grProj" class="bv-input" type="number" min="0" max="60" value="12"></div>
+        </div>
+        <div class="bv-note">Useful for Bengaluru cafes, D2C brands and agencies tracking month-on-month growth. Compounded growth rarely holds forever — treat longer projections as scenarios, not forecasts.</div>
+      </section>
+      <div class="bv-stack">
+        <section class="bv-panel">
+          <div class="bv-card-h" style="border-color:var(--slate-line)"><h2>Growth snapshot</h2><span class="bv-kicker" id="grTag">Growing</span></div>
+          <div class="bv-stats">
+            <div class="bv-stat"><div class="bv-stat-label">Monthly growth (CMGR)</div><div class="bv-stat-value" id="grCmgr">0%</div></div>
+            <div class="bv-stat"><div class="bv-stat-label">Annualised (CAGR)</div><div class="bv-stat-value" id="grCagr">0%</div></div>
+            <div class="bv-stat"><div class="bv-stat-label">Projected revenue</div><div class="bv-stat-value" id="grFuture" style="color:#34D399">&#8377;0</div></div>
+          </div>
+          <div id="grChart"></div>
+          <div class="bv-note" id="grNote"></div>
+        </section>
+        <section class="bv-card"><div class="bv-card-h"><h2>Projected monthly revenue</h2></div><div class="bv-table-wrap"><table class="bv-table"><thead><tr><th>Month ahead</th><th>Conservative (&times;0.7)</th><th>At current CMGR</th></tr></thead><tbody id="grTable"></tbody></table></div></section>
+      </div>
+    </div>
+    
+  </div>
+</div>

@@ -1,0 +1,57 @@
+<!--
+title: Pomodoro Focus Timer
+description: Protect deep-work blocks between Bengaluru meetings and commutes with a clean focus/break timer, round counter and gentle chime.
+kind: tool
+category: tools
+group: productivity
+featured: false
+-->
+<!-- ==========================================================================
+     BANGALORE VIBE — Pomodoro Focus Timer
+     Specification: Bangalore Vibe Light Precision Design System (design.md)
+     Integration: Standalone WordPress Custom HTML embed (global header/footer omitted)
+     ========================================================================== -->
+<!-- Non-blocking Google Fonts Preload -->
+
+
+
+
+
+
+<div class="bv-tool-scope" id="bv-pomodoro-timer">
+  <div class="bv-wrap">
+    <header class="bv-hero">
+      <div class="bv-badge">&#9201; Bengaluru Focus &amp; Productivity &middot; Private</div>
+      <h1>Pomodoro Focus Timer</h1>
+      <p>Protect deep-work blocks between Bengaluru meetings and commutes with a clean focus/break timer, round counter and gentle chime.</p>
+    </header>
+    <div class="bv-presets" id="pmPresets">
+      <button type="button" class="bv-chip is-active" data-p="classic">Classic 25 / 5</button>
+      <button type="button" class="bv-chip" data-p="deep">Deep Work 50 / 10</button>
+      <button type="button" class="bv-chip" data-p="commute">Quick 15 / 3</button>
+    </div>
+    <div class="bv-studio">
+      <section class="bv-card bv-stack">
+        <div class="bv-card-h"><h2>Focus session</h2><span class="bv-kicker" id="pmPhase">Ready</span></div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="pmFocus">Focus minutes</label><input id="pmFocus" class="bv-input" type="number" min="5" max="120" value="25"></div>
+          <div class="bv-field"><label for="pmBreak">Break minutes</label><input id="pmBreak" class="bv-input" type="number" min="1" max="45" value="5"></div>
+        </div>
+        <div class="bv-field"><label for="pmTask">What are you working on?</label><input id="pmTask" class="bv-input" type="text" placeholder="e.g. Finish Q3 deck before the Indiranagar standup" value="Deep work block"></div>
+        <div class="bv-btn-row"><button type="button" class="bv-btn bv-btn-primary" id="pmStart">Start focus</button><button type="button" class="bv-btn" id="pmPause">Pause</button><button type="button" class="bv-btn" id="pmReset">Reset</button></div>
+        <div class="bv-progress" style="margin-top:1rem"><i id="pmBar" style="width:0%"></i></div>
+        <div class="bv-note">Made for Bengaluru workdays where a 75-minute commute leaves only a few protected hours. Runs entirely in this tab — no account, no tracking.</div>
+      </section>
+      <section class="bv-panel bv-center">
+        <div class="bv-card-h" style="border-color:var(--slate-line);text-align:left"><h2>Session clock</h2><span class="bv-kicker" id="pmRound">Round 1</span></div>
+        <div id="pmRing"></div>
+        <div class="bv-stats" style="margin-top:1rem;text-align:left">
+          <div class="bv-stat"><div class="bv-stat-label">Completed rounds</div><div class="bv-stat-value" id="pmDone">0</div></div>
+          <div class="bv-stat"><div class="bv-stat-label">Focus minutes</div><div class="bv-stat-value" id="pmMins" style="color:#34D399">0</div></div>
+        </div>
+        <div class="bv-note" id="pmTip" style="text-align:left">Press Start focus — the browser will chime gently when the round ends if sound is enabled.</div>
+      </section>
+    </div>
+    
+  </div>
+</div>

@@ -1,0 +1,61 @@
+<!--
+title: Markdown to HTML Converter
+description: Draft Bengaluru guides and tool FAQs in Markdown and get clean, safe HTML with live preview — ready for a WordPress Custom HTML block.
+kind: tool
+category: tools
+group: productivity
+featured: false
+-->
+<!-- ==========================================================================
+     BANGALORE VIBE — Markdown to HTML Converter
+     Specification: Bangalore Vibe Light Precision Design System (design.md)
+     Integration: Standalone WordPress Custom HTML embed (global header/footer omitted)
+     ========================================================================== -->
+<!-- Non-blocking Google Fonts Preload -->
+
+
+
+
+
+
+<div class="bv-tool-scope" id="bv-markdown-to-html-converter">
+  <div class="bv-wrap">
+    <header class="bv-hero">
+      <div class="bv-badge">&#9998; Content Toolkit for Bengaluru Writers &middot; Privacy-First</div>
+      <h1>Markdown to HTML Converter</h1>
+      <p>Draft Bengaluru guides and tool FAQs in Markdown and get clean, safe HTML with live preview — ready for a WordPress Custom HTML block.</p>
+    </header>
+    <div class="bv-studio">
+      <section class="bv-card bv-stack">
+        <div class="bv-card-h"><h2>Markdown source</h2><span class="bv-kicker">CommonMark subset</span></div>
+        <div class="bv-presets" style="margin-bottom:0" id="mdPresets">
+          <button type="button" class="bv-chip is-active" data-p="guide">Bengaluru Guide</button>
+          <button type="button" class="bv-chip" data-p="faq">Tool FAQ</button>
+          <button type="button" class="bv-chip" data-p="blank">Clear</button>
+        </div>
+        <textarea id="mdIn" class="bv-textarea" rows="14" spellcheck="false" placeholder="Write Markdown here..."># A Weekend in Indiranagar
+
+Indiranagar is one of **Bengaluru's** most walkable neighbourhoods, with *filter coffee*, metro access and lively 100 Feet Road.
+
+## Quick stops
+
+- **Morning:** filter coffee and a walk near CMH Road
+- **Afternoon:** browse boutiques on 12th Main
+- **Evening:** live music or a quiet dinner off 100 Feet Road
+
+> Tip: Take the **Purple Line** to Indiranagar metro and skip the parking hunt.
+
+[Explore more Bengaluru guides](https://bangalores.in/)</textarea>
+        <div class="bv-btn-row"><button type="button" class="bv-btn bv-btn-primary" id="mdCopy">Copy HTML</button><button type="button" class="bv-btn" id="mdDownload">Download .html</button></div>
+      </section>
+      <div class="bv-stack">
+        <section class="bv-panel">
+          <div class="bv-card-h" style="border-color:var(--slate-line)"><h2>HTML output</h2><span class="bv-kicker" id="mdCount">0 characters</span></div>
+          <pre id="mdCode" style="font-family:var(--f-mono);font-size:.74rem;white-space:pre-wrap;word-break:break-word;color:#A7F3D0;max-height:330px;overflow:auto;background:rgba(0,0,0,.25);padding:1rem;border-radius:var(--r-sm)"></pre>
+        </section>
+        <section class="bv-card"><div class="bv-card-h"><h2>Live preview</h2></div><div id="mdPreview" style="font-size:.88rem;line-height:1.65;padding:.25rem .25rem .5rem"></div></section>
+      </div>
+    </div>
+    
+  </div>
+</div>

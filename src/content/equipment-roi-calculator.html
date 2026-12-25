@@ -1,0 +1,66 @@
+<!--
+title: Equipment ROI &amp; Payback Calculator
+description: Check whether a commercial espresso machine, laptop or solar backup earns back its cost — payback months, lifetime ROI and cash-flow table.
+kind: tool
+category: tools
+group: business
+featured: false
+-->
+<!-- ==========================================================================
+     BANGALORE VIBE — Equipment ROI &amp; Payback Calculator
+     Specification: Bangalore Vibe Light Precision Design System (design.md)
+     Integration: Standalone WordPress Custom HTML embed (global header/footer omitted)
+     ========================================================================== -->
+<!-- Non-blocking Google Fonts Preload -->
+
+
+
+
+
+
+<div class="bv-tool-scope" id="bv-equipment-roi-calculator">
+  <div class="bv-wrap">
+    <header class="bv-hero">
+      <div class="bv-badge">&#9881; Bengaluru Shops &amp; Studios &middot; Privacy-First</div>
+      <h1>Equipment ROI &amp; Payback Calculator</h1>
+      <p>Check whether a commercial espresso machine, laptop or solar backup earns back its cost — payback months, lifetime ROI and cash-flow table.</p>
+    </header>
+    <div class="bv-presets" id="eqPresets">
+      <button type="button" class="bv-chip is-active" data-p="espresso">Indiranagar Espresso Machine</button>
+      <button type="button" class="bv-chip" data-p="laptop">Developer Laptop</button>
+      <button type="button" class="bv-chip" data-p="solar">Office Solar Backup</button>
+    </div>
+    <div class="bv-studio">
+      <section class="bv-card bv-stack">
+        <div class="bv-card-h"><h2>Purchase &amp; return</h2><span class="bv-kicker">Capex payback</span></div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="eqCost">Purchase + installation (&#8377;)</label><input id="eqCost" class="bv-input" type="number" min="1000" step="5000" value="450000"></div>
+          <div class="bv-field"><label for="eqLife">Useful life (years)</label><input id="eqLife" class="bv-input" type="number" min="1" max="20" value="5"></div>
+        </div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="eqGain">Extra monthly revenue / savings (&#8377;)</label><input id="eqGain" class="bv-input" type="number" min="0" step="1000" value="35000"></div>
+          <div class="bv-field"><label for="eqOp">Monthly running / maintenance (&#8377;)</label><input id="eqOp" class="bv-input" type="number" min="0" step="500" value="4000"></div>
+        </div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="eqRate">Financing rate / opportunity cost (%)</label><input id="eqRate" class="bv-input" type="number" min="0" max="30" step="0.5" value="10"></div>
+          <div class="bv-field"><label for="eqSalvage">Resale value at end (&#8377;)</label><input id="eqSalvage" class="bv-input" type="number" min="0" step="5000" value="60000"></div>
+        </div>
+        <div class="bv-note">Great for deciding whether that commercial espresso machine, 3D printer, delivery bike or solar inverter actually pays for itself in a Bengaluru shop or studio.</div>
+      </section>
+      <div class="bv-stack">
+        <section class="bv-panel">
+          <div class="bv-card-h" style="border-color:var(--slate-line)"><h2>Equipment ROI</h2><span class="bv-kicker" id="eqTag">Worth it</span></div>
+          <div class="bv-stats">
+            <div class="bv-stat"><div class="bv-stat-label">Payback period</div><div class="bv-stat-value" id="eqPay">0 mo</div></div>
+            <div class="bv-stat"><div class="bv-stat-label">ROI over life</div><div class="bv-stat-value" id="eqRoi" style="color:#34D399">0%</div></div>
+            <div class="bv-stat"><div class="bv-stat-label">Net benefit</div><div class="bv-stat-value" id="eqNet">&#8377;0</div></div>
+          </div>
+          <div id="eqChart"></div>
+          <div class="bv-note" id="eqNote"></div>
+        </section>
+        <section class="bv-card"><div class="bv-card-h"><h2>Cumulative cash flow</h2></div><div class="bv-table-wrap"><table class="bv-table"><thead><tr><th>Year</th><th>Net cash flow</th><th>Cumulative</th></tr></thead><tbody id="eqTable"></tbody></table></div></section>
+      </div>
+    </div>
+    
+  </div>
+</div>

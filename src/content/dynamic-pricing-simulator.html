@@ -1,0 +1,63 @@
+<!--
+title: Dynamic Pricing &amp; Elasticity Simulator
+description: See how a 5–25% price change affects demand, units and monthly contribution for a Bengaluru cafe, co-working seat or workshop.
+kind: tool
+category: tools
+group: business
+featured: false
+-->
+<!-- ==========================================================================
+     BANGALORE VIBE — Dynamic Pricing &amp; Elasticity Simulator
+     Specification: Bangalore Vibe Light Precision Design System (design.md)
+     Integration: Standalone WordPress Custom HTML embed (global header/footer omitted)
+     ========================================================================== -->
+<!-- Non-blocking Google Fonts Preload -->
+
+
+
+
+
+
+<div class="bv-tool-scope" id="bv-dynamic-pricing-simulator">
+  <div class="bv-wrap">
+    <header class="bv-hero">
+      <div class="bv-badge">&#127860; Bengaluru Cafe &amp; Co-working Pricing &middot; Privacy-First</div>
+      <h1>Dynamic Pricing &amp; Elasticity Simulator</h1>
+      <p>See how a 5–25% price change affects demand, units and monthly contribution for a Bengaluru cafe, co-working seat or workshop.</p>
+    </header>
+    <div class="bv-presets" id="dpPresets">
+      <button type="button" class="bv-chip is-active" data-p="cafe">Indiranagar Cafe</button>
+      <button type="button" class="bv-chip" data-p="cowork">HSR Co-working Seat</button>
+      <button type="button" class="bv-chip" data-p="class">Bengaluru Workshop</button>
+    </div>
+    <div class="bv-studio">
+      <section class="bv-card bv-stack">
+        <div class="bv-card-h"><h2>Pricing model</h2><span class="bv-kicker">Elasticity sandbox</span></div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="dpBase">Current price (&#8377;)</label><input id="dpBase" class="bv-input" type="number" min="1" step="10" value="320"></div>
+          <div class="bv-field"><label for="dpVar">Variable cost per sale (&#8377;)</label><input id="dpVar" class="bv-input" type="number" min="0" step="5" value="110"></div>
+        </div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="dpQty">Current units / month</label><input id="dpQty" class="bv-input" type="number" min="1" step="10" value="1200"></div>
+          <div class="bv-field"><label for="dpElast">Price elasticity (absolute)</label><input id="dpElast" class="bv-input" type="number" min="0.1" max="4" step="0.1" value="1.2"><small>1.2 = 10% price rise &rarr; ~12% fewer units</small></div>
+        </div>
+        <div class="bv-field"><label for="dpChange">Price change: <span id="dpChangeOut" class="bv-mono">0%</span></label><input id="dpChange" class="bv-range" type="range" min="-40" max="40" step="1" value="0"></div>
+        <div class="bv-note">Demand curves are rough approximations. In Bengaluru, peak-hour café demand and weekend workshop seats are often far less elastic than off-peak hours.</div>
+      </section>
+      <div class="bv-stack">
+        <section class="bv-panel">
+          <div class="bv-card-h" style="border-color:var(--slate-line)"><h2>Scenario outcome</h2><span class="bv-kicker" id="dpTag">Baseline</span></div>
+          <div class="bv-stats">
+            <div class="bv-stat"><div class="bv-stat-label">New price</div><div class="bv-stat-value" id="dpPrice">&#8377;0</div></div>
+            <div class="bv-stat"><div class="bv-stat-label">Est. units / month</div><div class="bv-stat-value" id="dpUnits">0</div></div>
+            <div class="bv-stat"><div class="bv-stat-label">Contribution / month</div><div class="bv-stat-value" id="dpProfit" style="color:#34D399">&#8377;0</div></div>
+          </div>
+          <div id="dpChart"></div>
+          <div class="bv-note" id="dpNote"></div>
+        </section>
+        <section class="bv-card"><div class="bv-card-h"><h2>Price sensitivity table</h2></div><div class="bv-table-wrap"><table class="bv-table"><thead><tr><th>Change</th><th>Price</th><th>Units</th><th>Contribution</th></tr></thead><tbody id="dpTable"></tbody></table></div></section>
+      </div>
+    </div>
+    
+  </div>
+</div>

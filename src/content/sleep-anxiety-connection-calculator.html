@@ -1,0 +1,58 @@
+<!--
+title: Sleep&amp;ndash;Anxiety Connection Check-in
+description: See how sleep length, late screens, caffeine and after-hours work feed the bedtime worry loop — with practical, non-clinical reset ideas.
+kind: tool
+category: tools
+group: wellness
+featured: false
+-->
+<!-- ==========================================================================
+     BANGALORE VIBE — Sleep&ndash;Anxiety Connection Check-in
+     Specification: Bangalore Vibe Light Precision Design System (design.md)
+     Integration: Standalone WordPress Custom HTML embed (global header/footer omitted)
+     ========================================================================== -->
+<!-- Non-blocking Google Fonts Preload -->
+
+
+
+
+
+
+<div class="bv-tool-scope" id="bv-sleep-anxiety-connection-calculator">
+  <div class="bv-wrap">
+    <header class="bv-hero">
+      <div class="bv-badge">&#127769; Bengaluru Sleep &amp; Calm &middot; Educational</div>
+      <h1>Sleep&ndash;Anxiety Connection Check-in</h1>
+      <p>See how sleep length, late screens, caffeine and after-hours work feed the bedtime worry loop — with practical, non-clinical reset ideas.</p>
+    </header>
+    <div class="bv-studio">
+      <section class="bv-card bv-stack">
+        <div class="bv-card-h"><h2>Sleep &amp; worry check-in</h2><span class="bv-kicker">Last 2 weeks</span></div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="saHours">Average sleep (hours / night)</label><input id="saHours" class="bv-input" type="number" min="3" max="10" step="0.5" value="6"></div>
+          <div class="bv-field"><label for="saScreen">Screens in bed (minutes)</label><input id="saScreen" class="bv-input" type="number" min="0" max="240" step="10" value="60"></div>
+        </div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="saWake">Times waking at night</label><select id="saWake" class="bv-select"><option value="0">Rarely</option><option value="1" selected>1–2 times</option><option value="2">3+ times</option></select></div>
+          <div class="bv-field"><label for="saCaffeine">Caffeine after 3 PM (days / week)</label><input id="saCaffeine" class="bv-input" type="number" min="0" max="7" value="3"></div>
+        </div>
+        <div class="bv-field"><label for="saRace">How often do thoughts race at bedtime?</label><select id="saRace" class="bv-select"><option value="0">Rarely</option><option value="1" selected>Sometimes</option><option value="2">Often</option><option value="3">Almost every night</option></select></div>
+        <div class="bv-field"><label for="saLate">Late-night work / Slack messages (days / week)</label><input id="saLate" class="bv-input" type="number" min="0" max="7" value="3"></div>
+        <div class="bv-note bv-warn">Educational self-reflection only, not a clinical screening or diagnosis. If poor sleep or anxiety persists for more than a few weeks, please speak with a qualified doctor or mental-health professional.</div>
+      </section>
+      <div class="bv-stack">
+        <section class="bv-panel">
+          <div class="bv-card-h" style="border-color:var(--slate-line)"><h2>Sleep&ndash;anxiety loop</h2><span class="bv-kicker" id="saTag">Moderate risk</span></div>
+          <div class="bv-stats">
+            <div class="bv-stat"><div class="bv-stat-label">Loop score</div><div class="bv-stat-value" id="saScore">0 / 100</div></div>
+            <div class="bv-stat"><div class="bv-stat-label">Biggest lever</div><div class="bv-stat-value" id="saTop" style="font-size:1rem">—</div></div>
+          </div>
+          <div id="saChart"></div>
+          <div class="bv-note" id="saNote"></div>
+        </section>
+        <section class="bv-card"><div class="bv-card-h"><h2>Gentle reset ideas</h2></div><ul class="bv-list"><li><span class="bv-dot"></span><span>Keep a fixed Bengaluru wake-up time, even after a late weekend dinner.</span></li><li><span class="bv-dot"></span><span>Park the phone outside the bedroom and try a 10-minute journal dump before lights out.</span></li><li><span class="bv-dot"></span><span>Pair with the <a href="/pomodoro-timer/">Pomodoro Timer</a> to finish work before dusk instead of at midnight.</span></li></ul></section>
+      </div>
+    </div>
+    
+  </div>
+</div>

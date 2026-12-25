@@ -1,0 +1,62 @@
+<!--
+title: Economic Order Quantity (EOQ) Finder
+description: Find the order size that minimises ordering and storage costs for your Bengaluru shop, cafe or clinic — with a reorder point from supplier lead time.
+kind: tool
+category: tools
+group: business
+featured: false
+-->
+<!-- ==========================================================================
+     BANGALORE VIBE — Economic Order Quantity (EOQ) Finder
+     Specification: Bangalore Vibe Light Precision Design System (design.md)
+     Integration: Standalone WordPress Custom HTML embed (global header/footer omitted)
+     ========================================================================== -->
+<!-- Non-blocking Google Fonts Preload -->
+
+
+
+
+
+
+<div class="bv-tool-scope" id="bv-economic-order-quantity-finder">
+  <div class="bv-wrap">
+    <header class="bv-hero">
+      <div class="bv-badge">&#128722; Bengaluru Retail &amp; Cafe Inventory &middot; Privacy-First</div>
+      <h1>Economic Order Quantity (EOQ) Finder</h1>
+      <p>Find the order size that minimises ordering and storage costs for your Bengaluru shop, cafe or clinic — with a reorder point from supplier lead time.</p>
+    </header>
+    <div class="bv-presets" id="eoqPresets">
+      <button type="button" class="bv-chip is-active" data-p="cafe">Cafe Coffee Beans</button>
+      <button type="button" class="bv-chip" data-p="retail">Koramangala Retail SKU</button>
+      <button type="button" class="bv-chip" data-p="pharma">Clinic Supplies</button>
+    </div>
+    <div class="bv-studio">
+      <section class="bv-card bv-stack">
+        <div class="bv-card-h"><h2>Inventory inputs</h2><span class="bv-kicker">EOQ model</span></div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="eoqD">Annual demand (units)</label><input id="eoqD" class="bv-input" type="number" min="1" step="100" value="4800"></div>
+          <div class="bv-field"><label for="eoqS">Order / setup cost per order (&#8377;)</label><input id="eoqS" class="bv-input" type="number" min="1" step="100" value="1200"></div>
+        </div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="eoqH">Holding cost per unit / year (&#8377;)</label><input id="eoqH" class="bv-input" type="number" min="0.1" step="10" value="240"></div>
+          <div class="bv-field"><label for="eoqLead">Supplier lead time (days)</label><input id="eoqLead" class="bv-input" type="number" min="0" max="180" value="7"></div>
+        </div>
+        <div class="bv-note">EOQ = &radic;(2DS/H). It balances ordering costs against storage and capital costs — handy for Bengaluru cafes buying beans, boutiques restocking apparel, and clinics managing consumables.</div>
+      </section>
+      <div class="bv-stack">
+        <section class="bv-panel">
+          <div class="bv-card-h" style="border-color:var(--slate-line)"><h2>Optimal order plan</h2><span class="bv-kicker" id="eoqTag">Balanced</span></div>
+          <div class="bv-stats">
+            <div class="bv-stat"><div class="bv-stat-label">EOQ</div><div class="bv-stat-value" id="eoqQ" style="color:#34D399">0 units</div></div>
+            <div class="bv-stat"><div class="bv-stat-label">Orders / year</div><div class="bv-stat-value" id="eoqN">0</div></div>
+            <div class="bv-stat"><div class="bv-stat-label">Total relevant cost</div><div class="bv-stat-value" id="eoqCost">&#8377;0</div></div>
+          </div>
+          <div id="eoqChart"></div>
+          <div class="bv-note" id="eoqNote"></div>
+        </section>
+        <section class="bv-card"><div class="bv-card-h"><h2>Cost by order size</h2></div><div class="bv-table-wrap"><table class="bv-table"><thead><tr><th>Order qty</th><th>Ordering cost</th><th>Holding cost</th><th>Total / yr</th></tr></thead><tbody id="eoqTable"></tbody></table></div></section>
+      </div>
+    </div>
+    
+  </div>
+</div>

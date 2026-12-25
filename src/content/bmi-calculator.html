@@ -1,0 +1,68 @@
+<!--
+title: BMI Calculator (Asian-Indian Cutoffs)
+description: Calculate BMI with Asian-Indian and WHO reference bands, healthy weight range and distance to target — in metric or imperial units.
+kind: tool
+category: tools
+group: wellness
+featured: false
+-->
+<!-- ==========================================================================
+     BANGALORE VIBE — BMI Calculator (Asian-Indian Cutoffs)
+     Specification: Bangalore Vibe Light Precision Design System (design.md)
+     Integration: Standalone WordPress Custom HTML embed (global header/footer omitted)
+     ========================================================================== -->
+<!-- Non-blocking Google Fonts Preload -->
+
+
+
+
+
+
+<div class="bv-tool-scope" id="bv-bmi-calculator">
+  <div class="bv-wrap">
+    <header class="bv-hero">
+      <div class="bv-badge">&#127861; Bengaluru Wellness &amp; Fitness &middot; Privacy-First</div>
+      <h1>BMI Calculator (Asian-Indian Cutoffs)</h1>
+      <p>Calculate BMI with Asian-Indian and WHO reference bands, healthy weight range and distance to target — in metric or imperial units.</p>
+    </header>
+    <div class="bv-presets" id="bmiPresets">
+      <button type="button" class="bv-chip is-active" data-p="metric">Metric (kg / cm)</button>
+      <button type="button" class="bv-chip" data-p="imperial">Imperial (lb / ft &amp; in)</button>
+    </div>
+    <div class="bv-studio">
+      <section class="bv-card bv-stack">
+        <div class="bv-card-h"><h2>Your measurements</h2><span class="bv-kicker">Asian-Indian cutoffs</span></div>
+        <div class="bv-grid-2" id="bmiMetric">
+          <div class="bv-field"><label for="bmiKg">Weight (kg)</label><input id="bmiKg" class="bv-input" type="number" min="25" max="250" step="0.5" value="72"></div>
+          <div class="bv-field"><label for="bmiCm">Height (cm)</label><input id="bmiCm" class="bv-input" type="number" min="100" max="230" step="0.5" value="172"></div>
+        </div>
+        <div class="bv-grid-2 bv-hide" id="bmiImperial">
+          <div class="bv-field"><label for="bmiLb">Weight (lb)</label><input id="bmiLb" class="bv-input" type="number" min="55" max="550" step="1" value="159"></div>
+          <div class="bv-grid-2">
+            <div class="bv-field"><label for="bmiFt">Height (ft)</label><input id="bmiFt" class="bv-input" type="number" min="3" max="8" value="5"></div>
+            <div class="bv-field"><label for="bmiIn">Inches</label><input id="bmiIn" class="bv-input" type="number" min="0" max="11" value="8"></div>
+          </div>
+        </div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="bmiAge">Age</label><input id="bmiAge" class="bv-input" type="number" min="15" max="100" value="31"></div>
+          <div class="bv-field"><label for="bmiSex">Sex (for reference range)</label><select id="bmiSex" class="bv-select"><option value="m">Male</option><option value="f">Female</option></select></div>
+        </div>
+        <div class="bv-note bv-warn">BMI is a simple population screening ratio, not a measure of body fat or fitness — it can misclassify muscular individuals. For Asian Indians, health risk starts rising at a lower BMI (23+) than the global WHO cutoff (25+). Not medical advice.</div>
+      </section>
+      <div class="bv-stack">
+        <section class="bv-panel">
+          <div class="bv-card-h" style="border-color:var(--slate-line)"><h2>BMI snapshot</h2><span class="bv-kicker" id="bmiCat">—</span></div>
+          <div class="bv-stats">
+            <div class="bv-stat"><div class="bv-stat-label">BMI</div><div class="bv-stat-value" id="bmiVal" style="color:#34D399">0.0</div></div>
+            <div class="bv-stat"><div class="bv-stat-label">Healthy weight range</div><div class="bv-stat-value" id="bmiRange" style="font-size:1rem">—</div></div>
+            <div class="bv-stat"><div class="bv-stat-label">Distance to 23.0</div><div class="bv-stat-value" id="bmiDelta" style="font-size:1rem">—</div></div>
+          </div>
+          <div id="bmiChart"></div>
+          <div class="bv-note" id="bmiNote"></div>
+        </section>
+        <section class="bv-card"><div class="bv-card-h"><h2>Asian-Indian vs WHO bands</h2></div><div class="bv-table-wrap"><table class="bv-table"><thead><tr><th>BMI</th><th>Asian-Indian category</th><th>WHO category</th></tr></thead><tbody id="bmiTable"></tbody></table></div></section>
+      </div>
+    </div>
+    
+  </div>
+</div>

@@ -1,0 +1,58 @@
+<!--
+title: B2B Marketing Budget Calculator
+description: Work backwards from your annual revenue target to a monthly marketing budget, lead requirement and channel split for a Bengaluru B2B team.
+kind: tool
+category: tools
+group: business
+featured: false
+-->
+<!-- ==========================================================================
+     BANGALORE VIBE — B2B Marketing Budget Calculator
+     Specification: Bangalore Vibe Light Precision Design System (design.md)
+     Integration: Standalone WordPress Custom HTML embed (global header/footer omitted)
+     ========================================================================== -->
+<!-- Non-blocking Google Fonts Preload -->
+
+
+
+
+
+
+<div class="bv-tool-scope" id="bv-b2b-marketing-budget-calculator">
+  <div class="bv-wrap">
+    <header class="bv-hero">
+      <div class="bv-badge">&#127970; Bengaluru B2B &amp; SaaS Growth &middot; Privacy-First</div>
+      <h1>B2B Marketing Budget Calculator</h1>
+      <p>Work backwards from your annual revenue target to a monthly marketing budget, lead requirement and channel split for a Bengaluru B2B team.</p>
+    </header>
+    <div class="bv-studio">
+      <section class="bv-card bv-stack">
+        <div class="bv-card-h"><h2>Revenue &amp; pipeline targets</h2><span class="bv-kicker">Bengaluru B2B</span></div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="bbRev">Annual revenue target (&#8377;)</label><input id="bbRev" class="bv-input" type="number" min="100000" step="100000" value="30000000"></div>
+          <div class="bv-field"><label for="bbBudget">Marketing budget as % of revenue</label><input id="bbBudget" class="bv-input" type="number" min="1" max="40" step="0.5" value="8"></div>
+        </div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="bbAov">Average annual contract value (&#8377;)</label><input id="bbAov" class="bv-input" type="number" min="10000" step="10000" value="600000"></div>
+          <div class="bv-field"><label for="bbWin">Lead-to-customer win rate (%)</label><input id="bbWin" class="bv-input" type="number" min="1" max="100" step="0.5" value="20"></div>
+        </div>
+        <div class="bv-field"><label for="bbCpl">Target cost per qualified lead (&#8377;)</label><input id="bbCpl" class="bv-input" type="number" min="100" step="100" value="3500"></div>
+        <div class="bv-note">A common B2B SaaS benchmark is 5–12% of revenue on marketing, with channel split adjusted for Bengaluru's competitive talent and ad costs. Model your own numbers — these are planning defaults, not prescriptions.</div>
+      </section>
+      <div class="bv-stack">
+        <section class="bv-panel">
+          <div class="bv-card-h" style="border-color:var(--slate-line)"><h2>Budget &amp; pipeline</h2><span class="bv-kicker" id="bbTag">Annual plan</span></div>
+          <div class="bv-stats">
+            <div class="bv-stat"><div class="bv-stat-label">Annual budget</div><div class="bv-stat-value" id="bbTotal" style="color:#34D399">&#8377;0</div></div>
+            <div class="bv-stat"><div class="bv-stat-label">Monthly budget</div><div class="bv-stat-value" id="bbMonth">&#8377;0</div></div>
+            <div class="bv-stat"><div class="bv-stat-label">Deals needed / yr</div><div class="bv-stat-value" id="bbDeals">0</div></div>
+          </div>
+          <div id="bbChart"></div>
+          <div class="bv-note" id="bbNote"></div>
+        </section>
+        <section class="bv-card"><div class="bv-card-h"><h2>Suggested channel allocation</h2></div><div class="bv-table-wrap"><table class="bv-table"><thead><tr><th>Channel</th><th>Share</th><th>Annual (&#8377;)</th></tr></thead><tbody id="bbTable"></tbody></table></div></section>
+      </div>
+    </div>
+    
+  </div>
+</div>

@@ -1,0 +1,58 @@
+<!--
+title: Inventory Holding Cost Calculator
+description: Uncover the true annual cost of stock sitting on your shelves — storage, capital, shrinkage and insurance — in rupees.
+kind: tool
+category: tools
+group: business
+featured: false
+-->
+<!-- ==========================================================================
+     BANGALORE VIBE — Inventory Holding Cost Calculator
+     Specification: Bangalore Vibe Light Precision Design System (design.md)
+     Integration: Standalone WordPress Custom HTML embed (global header/footer omitted)
+     ========================================================================== -->
+<!-- Non-blocking Google Fonts Preload -->
+
+
+
+
+
+
+<div class="bv-tool-scope" id="bv-inventory-holding-cost-calculator">
+  <div class="bv-wrap">
+    <header class="bv-hero">
+      <div class="bv-badge">&#128230; Bengaluru Retail &amp; Cafe Stock &middot; Privacy-First</div>
+      <h1>Inventory Holding Cost Calculator</h1>
+      <p>Uncover the true annual cost of stock sitting on your shelves — storage, capital, shrinkage and insurance — in rupees.</p>
+    </header>
+    <div class="bv-studio">
+      <section class="bv-card bv-stack">
+        <div class="bv-card-h"><h2>Stock &amp; carrying costs</h2><span class="bv-kicker">Annual carrying cost</span></div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="ihStock">Average inventory value (&#8377;)</label><input id="ihStock" class="bv-input" type="number" min="0" step="10000" value="800000"></div>
+          <div class="bv-field"><label for="ihStorage">Warehouse / rent share (%)</label><input id="ihStorage" class="bv-input" type="number" min="0" max="60" step="0.5" value="6"><small>Bengaluru godown or store space</small></div>
+        </div>
+        <div class="bv-grid-3">
+          <div class="bv-field"><label for="ihCap">Capital / interest (%)</label><input id="ihCap" class="bv-input" type="number" min="0" max="40" step="0.5" value="12"></div>
+          <div class="bv-field"><label for="ihShrink">Shrinkage &amp; damage (%)</label><input id="ihShrink" class="bv-input" type="number" min="0" max="20" step="0.25" value="2"></div>
+          <div class="bv-field"><label for="ihIns">Insurance &amp; admin (%)</label><input id="ihIns" class="bv-input" type="number" min="0" max="20" step="0.25" value="1.5"></div>
+        </div>
+        <div class="bv-note">Holding cost is often 18–30% of inventory value per year once rent, working-capital interest, spoilage and insurance are counted — a key reason to avoid over-buying stock in a slow Bengaluru monsoon quarter.</div>
+      </section>
+      <div class="bv-stack">
+        <section class="bv-panel">
+          <div class="bv-card-h" style="border-color:var(--slate-line)"><h2>Carrying cost snapshot</h2><span class="bv-kicker" id="ihTag">Healthy</span></div>
+          <div class="bv-stats">
+            <div class="bv-stat"><div class="bv-stat-label">Annual holding cost</div><div class="bv-stat-value" id="ihYear" style="color:#34D399">&#8377;0</div></div>
+            <div class="bv-stat"><div class="bv-stat-label">Monthly cost</div><div class="bv-stat-value" id="ihMonth">&#8377;0</div></div>
+            <div class="bv-stat"><div class="bv-stat-label">Cost per &#8377;100 stock</div><div class="bv-stat-value" id="ihPct">&#8377;0</div></div>
+          </div>
+          <div id="ihChart"></div>
+          <div class="bv-note" id="ihNote"></div>
+        </section>
+        <section class="bv-card"><div class="bv-card-h"><h2>Cost component breakdown</h2></div><div class="bv-table-wrap"><table class="bv-table"><thead><tr><th>Cost driver</th><th>Rate</th><th>Annual (&#8377;)</th></tr></thead><tbody id="ihTable"></tbody></table></div></section>
+      </div>
+    </div>
+    
+  </div>
+</div>

@@ -1,0 +1,66 @@
+<!--
+title: Leave (PTO) Accrual &amp; Encashment Calculator
+description: Track earned leave accrual, carry-forward, available balance and indicative encashment value for Bengaluru IT and startup teams.
+kind: tool
+category: tools
+group: business
+featured: false
+-->
+<!-- ==========================================================================
+     BANGALORE VIBE — Leave (PTO) Accrual &amp; Encashment Calculator
+     Specification: Bangalore Vibe Light Precision Design System (design.md)
+     Integration: Standalone WordPress Custom HTML embed (global header/footer omitted)
+     ========================================================================== -->
+<!-- Non-blocking Google Fonts Preload -->
+
+
+
+
+
+
+<div class="bv-tool-scope" id="bv-pto-accrual-calculator">
+  <div class="bv-wrap">
+    <header class="bv-hero">
+      <div class="bv-badge">&#127383; Bengaluru HR &amp; Leave Planning &middot; Privacy-First</div>
+      <h1>Leave (PTO) Accrual &amp; Encashment Calculator</h1>
+      <p>Track earned leave accrual, carry-forward, available balance and indicative encashment value for Bengaluru IT and startup teams.</p>
+    </header>
+    <div class="bv-presets" id="ptoPresets">
+      <button type="button" class="bv-chip is-active" data-p="it">Bengaluru IT Earned Leave</button>
+      <button type="button" class="bv-chip" data-p="startup">Startup Flexi Leave</button>
+      <button type="button" class="bv-chip" data-p="retail">Shift / Retail Team</button>
+    </div>
+    <div class="bv-studio">
+      <section class="bv-card bv-stack">
+        <div class="bv-card-h"><h2>Leave policy</h2><span class="bv-kicker">Accrual &amp; encashment</span></div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="ptoAnnual">Annual leave entitlement (days)</label><input id="ptoAnnual" class="bv-input" type="number" min="0" max="90" value="24"></div>
+          <div class="bv-field"><label for="ptoCarry">Carry-forward cap (days)</label><input id="ptoCarry" class="bv-input" type="number" min="0" max="90" value="30"></div>
+        </div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="ptoUsed">Days already taken</label><input id="ptoUsed" class="bv-input" type="number" min="0" max="180" value="9"></div>
+          <div class="bv-field"><label for="ptoMonths">Months into leave year</label><input id="ptoMonths" class="bv-input" type="number" min="1" max="12" value="7"></div>
+        </div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="ptoCarryIn">Opening carried balance (days)</label><input id="ptoCarryIn" class="bv-input" type="number" min="0" max="90" value="6"></div>
+          <div class="bv-field"><label for="ptoDaily">Daily gross pay (&#8377;)</label><input id="ptoDaily" class="bv-input" type="number" min="0" step="500" value="6000"><small>For indicative leave encashment value</small></div>
+        </div>
+        <div class="bv-note bv-warn">Many Bengaluru IT policies follow ~12 earnable casual/sick days and 15–24 earned leave days per year, but company policy and applicable labour law govern carry-forward and encashment. Confirm with HR.</div>
+      </section>
+      <div class="bv-stack">
+        <section class="bv-panel">
+          <div class="bv-card-h" style="border-color:var(--slate-line)"><h2>Leave balance</h2><span class="bv-kicker" id="ptoTag">On track</span></div>
+          <div class="bv-stats">
+            <div class="bv-stat"><div class="bv-stat-label">Accrued to date</div><div class="bv-stat-value" id="ptoAccrued">0 d</div></div>
+            <div class="bv-stat"><div class="bv-stat-label">Available now</div><div class="bv-stat-value" id="ptoAvail" style="color:#34D399">0 d</div></div>
+            <div class="bv-stat"><div class="bv-stat-label">Encashment value</div><div class="bv-stat-value" id="ptoValue">&#8377;0</div></div>
+          </div>
+          <div id="ptoChart"></div>
+          <div class="bv-note" id="ptoNote"></div>
+        </section>
+        <section class="bv-card"><div class="bv-card-h"><h2>Monthly accrual calendar</h2></div><div class="bv-table-wrap"><table class="bv-table"><thead><tr><th>Month</th><th>Accrued</th><th>Cumulative</th></tr></thead><tbody id="ptoTable"></tbody></table></div></section>
+      </div>
+    </div>
+    
+  </div>
+</div>

@@ -1,0 +1,52 @@
+<!--
+title: 7-Day Habit Tracker
+description: Build steady Bengaluru routines — morning walks, sleep, hydration and metro days — with a simple tappable weekly grid saved in your browser.
+kind: tool
+category: tools
+group: productivity
+featured: false
+-->
+<!-- ==========================================================================
+     BANGALORE VIBE — 7-Day Habit Tracker
+     Specification: Bangalore Vibe Light Precision Design System (design.md)
+     Integration: Standalone WordPress Custom HTML embed (global header/footer omitted)
+     ========================================================================== -->
+<!-- Non-blocking Google Fonts Preload -->
+
+
+
+
+
+
+<div class="bv-tool-scope" id="bv-habit-tracker">
+  <div class="bv-wrap">
+    <header class="bv-hero">
+      <div class="bv-badge">&#128221; Bengaluru Daily Routines &middot; Saves Locally</div>
+      <h1>7-Day Habit Tracker</h1>
+      <p>Build steady Bengaluru routines — morning walks, sleep, hydration and metro days — with a simple tappable weekly grid saved in your browser.</p>
+    </header>
+    <div class="bv-studio">
+      <section class="bv-card bv-stack">
+        <div class="bv-card-h"><h2>Your Bengaluru habits</h2><span class="bv-kicker" id="htPct">0% this week</span></div>
+        <div class="bv-field"><label for="htNew">Add a habit</label><div style="display:flex;gap:.5rem"><input id="htNew" class="bv-input" type="text" placeholder="e.g. 20-min Cubbon Park walk"><button type="button" class="bv-btn bv-btn-primary" id="htAdd" style="flex:0 0 auto">Add</button></div></div>
+        <div class="bv-presets" style="margin:0" id="htPresets">
+          <button type="button" class="bv-chip" data-h="Morning walk before traffic">Morning walk</button>
+          <button type="button" class="bv-chip" data-h="7.5 hours sleep">7.5h sleep</button>
+          <button type="button" class="bv-chip" data-h="2 litres of water">2L water</button>
+          <button type="button" class="bv-chip" data-h="Metro instead of car">Metro day</button>
+        </div>
+        <div class="bv-progress"><i id="htBar" style="width:0%"></i></div>
+        <div class="bv-note">Saved automatically in this browser. Tap a day to mark it done — a gentle 7-day view works better than an intimidating annual grid.</div>
+        <div class="bv-btn-row"><button type="button" class="bv-btn" id="htPrint">Print week</button><button type="button" class="bv-btn" id="htReset">Reset checks</button></div>
+      </section>
+      <div class="bv-stack">
+        <section class="bv-panel">
+          <div class="bv-card-h" style="border-color:var(--slate-line)"><h2>7-day grid</h2><span class="bv-kicker" id="htStreak">0 checks</span></div>
+          <div id="htGrid"></div>
+          <div class="bv-note" id="htNote">Small, repeatable actions beat ambitious resolutions — especially around Bengaluru's monsoon and long workdays.</div>
+        </section>
+      </div>
+    </div>
+    
+  </div>
+</div>
