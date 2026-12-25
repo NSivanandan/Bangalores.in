@@ -40,7 +40,11 @@
     faq:'## Bengaluru BBMP Property Tax FAQ\n\n### How is property tax calculated?\n\nBBMP uses the **annual rental value** of the property, adjusted for zone, age and built-up area.\n\n### Where can I pay?\n\n1. Visit the BBMP eAasthi portal\n2. Enter your assessment number\n3. Pay online and save the receipt\n\n[Learn more](https://bangalores.in/bengaluru-bbmp-property-tax-calculator/)',
     blank:''
   };
-  function render(){ const h=convert(f.src.value); $('#mdCode').textContent=h; $('#mdPreview').innerHTML=h; $('#mdCount').textContent=h.length+' characters'; }
+  // Preview headings are shifted down one level so user markdown never injects a
+  // second top-level heading; exported HTML keeps the original levels.
+  const previewLevels = h => h.replace(/<h([1-5])(\s[^>]*)?>([\s\S]*?)<\/h\1>/g,
+    (_, n, attrs = '', inner) => `<h${+n + 1}${attrs}>${inner}</h${+n + 1}>`);
+  function render(){ const h=convert(f.src.value); $('#mdCode').textContent=h; $('#mdPreview').innerHTML=previewLevels(h); $('#mdCount').textContent=h.length+' characters'; }
   $$('#mdPresets .bv-chip').forEach(b=>b.addEventListener('click',()=>{ f.src.value=samples[b.dataset.p]; $$('#mdPresets .bv-chip').forEach(x=>x.classList.remove('is-active')); b.classList.add('is-active'); render(); }));
   $('#mdCopy').addEventListener('click',()=>{ if(navigator.clipboard) navigator.clipboard.writeText(convert(f.src.value)).then(()=>{ $('#mdCopy').textContent='Copied HTML!'; setTimeout(()=>$('#mdCopy').textContent='Copy HTML',1500); }); });
   $('#mdDownload').addEventListener('click',()=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([convert(f.src.value)],{type:'text/html'})); a.download='content.html'; a.click(); });

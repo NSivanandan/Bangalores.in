@@ -29,7 +29,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E1726'/%3E%3Cpolygon points='16,5 25,11 16,17 7,11' fill='%232DD4BF'/%3E%3Cpolygon points='7,11 16,17 16,27 7,21' fill='%230D9488'/%3E%3Cpolygon points='25,11 16,17 16,27 25,21' fill='%23F97316'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" data-font-preload href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap"></noscript>
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/base.css">
@@ -258,8 +258,7 @@
   <div class="bv-wrap">
     <header class="bv-hero">
       <div class="bv-badge">&#9998; Content Toolkit for Bengaluru Writers &middot; Privacy-First</div>
-      <h1>Markdown to HTML Converter</h1>
-      <p>Draft Bengaluru guides and tool FAQs in Markdown and get clean, safe HTML with live preview — ready for a WordPress Custom HTML block.</p>
+      
     </header>
     <div class="bv-studio">
       <section class="bv-card bv-stack">
@@ -269,7 +268,7 @@
           <button type="button" class="bv-chip" data-p="faq">Tool FAQ</button>
           <button type="button" class="bv-chip" data-p="blank">Clear</button>
         </div>
-        <textarea id="mdIn" class="bv-textarea" rows="14" spellcheck="false" placeholder="Write Markdown here..."># A Weekend in Indiranagar
+        <textarea aria-label="Write Markdown here..." id="mdIn" class="bv-textarea" rows="14" spellcheck="false" placeholder="Write Markdown here..."># A Weekend in Indiranagar
 
 Indiranagar is one of **Bengaluru's** most walkable neighbourhoods, with *filter coffee*, metro access and lively 100 Feet Road.
 
@@ -461,7 +460,11 @@ Indiranagar is one of **Bengaluru's** most walkable neighbourhoods, with *filter
     faq:'## Bengaluru BBMP Property Tax FAQ\n\n### How is property tax calculated?\n\nBBMP uses the **annual rental value** of the property, adjusted for zone, age and built-up area.\n\n### Where can I pay?\n\n1. Visit the BBMP eAasthi portal\n2. Enter your assessment number\n3. Pay online and save the receipt\n\n[Learn more](https://bangalores.in/bengaluru-bbmp-property-tax-calculator/)',
     blank:''
   };
-  function render(){ const h=convert(f.src.value); $('#mdCode').textContent=h; $('#mdPreview').innerHTML=h; $('#mdCount').textContent=h.length+' characters'; }
+  // Preview headings are shifted down one level so user markdown never injects a
+  // second top-level heading; exported HTML keeps the original levels.
+  const previewLevels = h => h.replace(/<h([1-5])(\s[^>]*)?>([\s\S]*?)<\/h\1>/g,
+    (_, n, attrs = '', inner) => `<h${+n + 1}${attrs}>${inner}</h${+n + 1}>`);
+  function render(){ const h=convert(f.src.value); $('#mdCode').textContent=h; $('#mdPreview').innerHTML=previewLevels(h); $('#mdCount').textContent=h.length+' characters'; }
   $$('#mdPresets .bv-chip').forEach(b=>b.addEventListener('click',()=>{ f.src.value=samples[b.dataset.p]; $$('#mdPresets .bv-chip').forEach(x=>x.classList.remove('is-active')); b.classList.add('is-active'); render(); }));
   $('#mdCopy').addEventListener('click',()=>{ if(navigator.clipboard) navigator.clipboard.writeText(convert(f.src.value)).then(()=>{ $('#mdCopy').textContent='Copied HTML!'; setTimeout(()=>$('#mdCopy').textContent='Copy HTML',1500); }); });
   $('#mdDownload').addEventListener('click',()=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([convert(f.src.value)],{type:'text/html'})); a.download='content.html'; a.click(); });

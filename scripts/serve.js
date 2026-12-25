@@ -2,6 +2,7 @@
 /* Zero-dependency static preview server for dist/ (or public/ with --publish). */
 import http from 'node:http';
 import fs from 'node:fs';
+import zlib from 'node:zlib';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -36,17 +37,49 @@ http.createServer((req, res) => {
       }
     }
   }
+  // Honour Cloudflare _headers locally so CSP/security policies can be verified in preview
+  const headersFor = (p) => {
+    const out = { 'Cache-Control': 'no-cache' };
+    const file = path.join(BASE, '_headers');
+    if (!fs.existsSync(file)) return out;
+    let scope = '';
+    for (const line of fs.readFileSync(file, 'utf8').split('\n')) {
+      const t = line.trim();
+      if (!t) continue;
+      if (!t.includes(':')) { scope = t.replace(/\/+$/, ''); continue; }
+      const i = t.indexOf(':');
+      const key = t.slice(0, i).trim(), val = t.slice(i + 1).trim();
+      const matches = scope === '/*'
+        || (scope.endsWith('/*') && p.startsWith(scope.slice(0, -1)))
+        || (scope && p === scope)
+        || (scope && p.startsWith(scope + '/'));
+      if (matches) out[key] = val;
+    }
+    return out;
+  };
   let file = path.join(BASE, urlPath);
   if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
   else if (!fs.existsSync(file) && !path.extname(file)) file = path.join(file, 'index.html');
   if (!fs.existsSync(file) || !fs.statSync(file).isFile()) {
-    res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
-    res.end('<!doctype html><title>404</title><h1>404 — Not found</h1>');
+    const notFound = path.join(BASE, '404.html');
+    if (fs.existsSync(notFound)) {
+      res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8', ...headersFor('/404.html') });
+      fs.createReadStream(notFound).pipe(res);
+    } else {
+      res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
+      res.end('<!doctype html><title>404</title><h1>404 — Not found</h1>');
+    }
     return;
   }
+  const accept = String(req.headers['accept-encoding'] || '');
+  const encoding = /\bbr\b/.test(accept) ? 'br' : /\bgzip\b/.test(accept) ? 'gzip' : '';
+  const raw = fs.readFileSync(file);
+  const body = encoding === 'br' ? zlib.brotliCompressSync(raw)
+    : encoding === 'gzip' ? zlib.gzipSync(raw) : raw;
   res.writeHead(200, {
     'Content-Type': MIME[path.extname(file)] || 'application/octet-stream',
-    'Cache-Control': 'no-cache'
+    ...headersFor(urlPath),
+    ...(encoding ? { 'Content-Encoding': encoding, Vary: 'Accept-Encoding' } : {})
   });
-  fs.createReadStream(file).pipe(res);
+  res.end(body);
 }).listen(PORT, '0.0.0.0', () => console.log(`Serving ${path.relative(ROOT, BASE)}/ at http://0.0.0.0:${PORT}`));

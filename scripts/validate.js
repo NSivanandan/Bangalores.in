@@ -28,6 +28,8 @@ const resolveLocal = (fromRel, raw) => {
 let errors = 0;
 const err = (msg) => { errors++; console.log('FAIL', msg); };
 let linkCount = 0, scriptCount = 0;
+const descriptions = new Map();
+const visibleLen = s => s.replace(/&(?:#\d+|#x[0-9a-f]+|[a-z]+);/gi, 'X').length;
 
 for (const f of files) {
   const rel = path.relative(OUT, f);
@@ -66,8 +68,56 @@ for (const f of files) {
   }
   // Canonical + basic SEO
   if (!/<link rel="canonical"/.test(html)) err(`${rel}: missing canonical`);
-  if (!/<meta name="description"/.test(html)) err(`${rel}: missing description`);
+  const descMatch = html.match(/<meta name="description" content="([^"]*)"/i);
+  if (!descMatch) err(`${rel}: missing description`);
+  else {
+    const d = descMatch[1];
+    if (d.length > 160) err(`${rel}: meta description ${d.length} chars (>160)`);
+    if (descriptions.has(d)) err(`${rel}: duplicate description with ${descriptions.get(d)}`);
+    else descriptions.set(d, rel);
+  }
+  const title = (html.match(/<title>([\s\S]*?)<\/title>/i) || [, ''])[1];
+  const tLen = visibleLen(title);
+  if (tLen < 30 || tLen > 60) err(`${rel}: title visible length ${tLen} outside 30-60`);
+  if (/Bangalore Vibe\s*—\s*Bangalore Vibe/i.test(title)) err(`${rel}: doubled brand suffix in title`);
   if (/<main\b[\s\S]*?<main\b/.test(html)) err(`${rel}: nested <main>`);
+
+  // Heading hierarchy: exactly one H1, no skipped levels
+  const h1s = [...markup.matchAll(/<h1\b/gi)];
+  if (h1s.length !== 1) err(`${rel}: expected 1 <h1>, found ${h1s.length}`);
+  let prevHeading = 0;
+  for (const m of markup.matchAll(/<h([1-6])\b[^>]*>/gi)) {
+    const lvl = +m[1];
+    if (prevHeading && lvl > prevHeading + 1) {
+      err(`${rel}: heading skip h${prevHeading}->h${lvl}`);
+      break;
+    }
+    prevHeading = lvl;
+  }
+
+  // Accessibility: programmatic names for all form controls, no inline handlers
+  const labelledIds = new Set([...markup.matchAll(/<label\b[^>]*\bfor="([^"]+)"/gi)].map(m => m[1]));
+  for (const m of markup.matchAll(/<(input|textarea|select)\b([^>]*)>/gi)) {
+    const [tag, el, attrs] = m;
+    if (el.toLowerCase() === 'input' && /\btype="(?:hidden|submit|button|image|reset)"/i.test(attrs)) continue;
+    if (/\baria-label=|\baria-labelledby=|\btitle=/i.test(attrs)) continue;
+    const id = attrs.match(/\bid="([^"]+)"/i)?.[1];
+    if (id && labelledIds.has(id)) continue;
+    if (/\bid=/i.test(attrs) && !id) err(`${rel}: malformed id on ${tag}`);
+    else if (!id || !labelledIds.has(id)) {
+      // Implicit <label> wrapper is valid; check up to 600 chars of preceding markup.
+      const preceding = markup.slice(Math.max(0, m.index - 600), m.index);
+      const lastLabelOpen = preceding.lastIndexOf('<label');
+      if (lastLabelOpen === -1 || /<\/label>/i.test(preceding.slice(lastLabelOpen))) {
+        // placeholder already accepted above; require aria-label for remaining controls
+        if (!/\baria-label=/i.test(attrs)) err(`${rel}: unlabelled ${tag}${id ? '#' + id : ''}`);
+      }
+    }
+  }
+  for (const m of markup.matchAll(/\son[a-z]+\s*=\s*["']/gi)) {
+    err(`${rel}: inline event handler ${m[0].trim()}`);
+    break;
+  }
 }
 // AdSense / Cloudflare / SEO artifacts
 const sitemap = fs.readFileSync(path.join(OUT, 'sitemap.xml'), 'utf8');
@@ -81,9 +131,12 @@ if (!robots.includes('Sitemap:') || !robots.includes('Allow: /')) err('robots.tx
 const headers = fs.readFileSync(path.join(OUT, '_headers'), 'utf8');
 if (!headers.includes('/assets/*') || !/\/assets\/\*\n\s+Cache-Control: public, max-age=3600, must-revalidate/.test(headers))
   err('_headers missing revalidated /assets/* cache policy');
-for (const h of ['X-Content-Type-Options', 'Referrer-Policy', 'Cache-Control']) {
+for (const h of ['X-Content-Type-Options', 'Referrer-Policy', 'Cache-Control',
+  'Strict-Transport-Security', 'Permissions-Policy', 'X-Frame-Options', 'Content-Security-Policy']) {
   if (!headers.includes(h)) err(`_headers missing ${h}`);
 }
+if (!fs.existsSync(path.join(OUT, '404.html'))) err('missing branded 404.html');
+if (sitemapUrls.some(u => /\/404\.html$/.test(u))) err('404.html must not appear in sitemap.xml');
 if (!fs.existsSync(path.join(OUT, '_redirects'))) err('missing _redirects');
 // AdSense copy compliance: no "ad-free" claims while monetization is planned
 for (const f of files) {

@@ -268,6 +268,69 @@
     }));
   }
 
+  /* Non-blocking font stylesheet activation (replaces inline onload attribute) */
+  const fontPreload = $('link[data-font-preload]');
+  if (fontPreload) {
+    const activateFont = () => {
+      fontPreload.rel = 'stylesheet';
+      fontPreload.removeAttribute('data-font-preload');
+    };
+    fontPreload.addEventListener('load', activateFont, { once: true });
+    const entries = performance.getEntriesByType?.('resource') || [];
+    const alreadyLoaded = fontPreload.sheet || entries
+      .some(r => r.name === fontPreload.href && r.responseEnd > 0);
+    if (alreadyLoaded) activateFont();
+  }
+
+  /* Delegated click binding for legacy embedded tool buttons (no inline onclick) */
+  document.addEventListener('click', (e) => {
+    const el = e.target.closest?.('[data-bv-onclick]');
+    if (!el) return;
+    const expr = (el.getAttribute('data-bv-onclick') || '').trim();
+    const m = expr.match(/^([A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)*)\((this)?\)$/);
+    if (!m) return;
+    const fn = m[1].split('.').reduce((obj, key) => obj?.[key], window);
+    if (typeof fn === 'function') fn.call(el, ...(m[2] ? [el] : []));
+  });
+
+  /* Ensure every control (including dynamically added tool rows) has an
+     accessible name — WCAG 1.3.1 / 3.3.2. */
+  const humanize = s => String(s || '').replace(/([a-z])([A-Z])/g, '$1 $2')
+    .replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim().replace(/^./, c => c.toUpperCase());
+  function nameControl(el) {
+    if (el.hasAttribute('aria-label') || el.hasAttribute('aria-labelledby') || el.title) return;
+    const id = el.id;
+    const safeId = window.CSS?.escape ? CSS.escape(id) : String(id).replace(/["\\]/g, '\\$&');
+    if (id && document.querySelector(`label[for="${safeId}"]`)) return;
+    if (el.closest('label')) return;
+    const placeholder = el.getAttribute('placeholder');
+    if (placeholder) { el.setAttribute('aria-label', placeholder.trim().slice(0, 140)); return; }
+    const group = el.closest('.form-group, .field, .bv-field, .input-group') || el.parentElement;
+    const near = group?.querySelector('label, .field-label, .bv-label');
+    let name = near ? near.textContent.replace(/\s+/g, ' ').trim() : '';
+    if (!name && id) name = humanize(id);
+    if (!name && el.dataset.i != null) name = `${humanize((el.className || '').toString().trim().split(/\s+/).pop())} ${+el.dataset.i + 1}`;
+    if (!name) name = humanize(el.tagName);
+    el.setAttribute('aria-label', name.slice(0, 140));
+  }
+  function nameControls(root = document) {
+    for (const el of root.querySelectorAll('input, textarea, select')) {
+      if (!/^(hidden|submit|button|image|reset)$/.test(el.type || '')) nameControl(el);
+    }
+  }
+  nameControls();
+  document.addEventListener('focusin', e => {
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) nameControl(e.target);
+  });
+  if ('MutationObserver' in window) {
+    let pending = false;
+    new MutationObserver(() => {
+      if (pending) return;
+      pending = true;
+      queueMicrotask(() => { pending = false; nameControls(); });
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+
   /* Active state for page tablists inside content */
   $$('[role="tablist"]').forEach(box => {
     if (box.id === 'bottom-dock' || box.dataset.keys === 'self') return;

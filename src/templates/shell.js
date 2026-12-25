@@ -142,7 +142,7 @@ export function navbar(activeHref, catalog = []) {
     if (n.href === '/') return false;
     if (activeHref.startsWith(n.href)) return true;
     if (n.menu === 'tools' && TOOL_CAT_IDS.has(activeCat)) return true;
-    if (n.menu === 'articles' && (activeHref === '/guides/' || ARTICLE_CAT_IDS.has(activeCat))) return true;
+    if (n.menu === 'articles' && ARTICLE_CAT_IDS.has(activeCat)) return true;
     return false;
   };
   return `<div class="nav-wrap" id="top">
@@ -264,6 +264,7 @@ function dialogs(catalog = []) {
 
 export function documentShell({ page, href, bodyHtml, pageCss = '', pageJs = '', vendor = [], catalog = [] }) {
   const canonical = SITE.canonicalOrigin + href;
+  const metaTitle = esc(page.seoTitle || page.title || SITE.name);
   const title = esc(page.title || SITE.name);
   const desc = esc(page.description || SITE.description);
   return `<!DOCTYPE html>
@@ -273,16 +274,16 @@ export function documentShell({ page, href, bodyHtml, pageCss = '', pageJs = '',
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#F4F6FA">
-  <title>${title}</title>
+  <title>${metaTitle}</title>
   <meta name="description" content="${desc}">
-  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="robots" content="${esc(page.robots || 'index, follow, max-image-preview:large')}">
   <meta name="author" content="${SITE.author}">
   ${SITE.verification.google ? `<meta name="google-site-verification" content="${esc(SITE.verification.google)}">` : ''}
   <link rel="canonical" href="${canonical}">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="${SITE.name}">
   <meta property="og:locale" content="en_IN">
-  <meta property="og:title" content="${title}">
+  <meta property="og:title" content="${metaTitle}">
   <meta property="og:description" content="${desc}">
   <meta property="og:url" content="${canonical}">
   <meta property="og:image" content="${SITE.canonicalOrigin}/assets/img/og-bangalore-vibe.jpg">
@@ -290,14 +291,14 @@ export function documentShell({ page, href, bodyHtml, pageCss = '', pageJs = '',
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Bangalore Vibe — isometric Bengaluru civic and heritage illustration">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="${title}">
+  <meta name="twitter:title" content="${metaTitle}">
   <meta name="twitter:description" content="${desc}">
   <meta name="twitter:image" content="${SITE.canonicalOrigin}/assets/img/og-bangalore-vibe.jpg">
   <meta name="twitter:image:alt" content="Bangalore Vibe — isometric Bengaluru civic and heritage illustration">
   <link rel="icon" type="image/svg+xml" href="${FAVICON}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" data-font-preload href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap"></noscript>
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/base.css">

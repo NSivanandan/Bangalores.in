@@ -40,7 +40,7 @@ export function archiveCard(page, index = 0) {
     </div>
     <div class="a-body"><div>
       <span class="chip${tone === 'copper' ? ' chip--copper' : tone === 'sky' ? ' chip--sky' : ''}">${esc(kindLabel(page))}</span>
-      <h3><a href="${href}" class="stretched">${esc(shortTitle(page.title))}</a></h3>
+      <h2><a href="${href}" class="stretched">${esc(shortTitle(page.title))}</a></h2>
       <p>${esc(page.description)}</p>
     </div>
     <div class="a-foot"><span class="mono">${page.kind === 'tool' ? 'Interactive' : 'Article'}</span><span>${esc(categoryLabel(page.category))}</span></div></div>
@@ -50,6 +50,30 @@ export function archiveCard(page, index = 0) {
 export function shortTitle(title) {
   return title.replace(/\s+[-—–|]\s+Bangalore Vibe\s*$/i, '')
     .replace(/\s+[-—–|]\s+Bangalores\.in\s*$/i, '').trim();
+}
+
+/** Visible (rendered) length, so HTML entities like &amp; count as one character. */
+const visibleLen = s => s.replace(/&(?:#\d+|#x[0-9a-f]+|[a-z]+);/gi, 'X').length;
+
+/** Build an SEO-safe <title>: brand appears exactly once and the rendered
+ *  title stays within ~60 characters by dropping trailing clauses at a natural break. */
+export function seoTitle(base, brand = SITE.name, max = 60) {
+  const title = shortTitle(String(base || '').trim());
+  const suffix = ` — ${brand}`;
+  if (visibleLen(title + suffix) <= max) return title + suffix;
+  const budget = Math.max(24, max - visibleLen(suffix));
+  let cut = title.slice(0, budget + 8); // allow for entity expansion while trimming
+  const sep = Math.max(
+    cut.lastIndexOf(':'), cut.lastIndexOf(' — '), cut.lastIndexOf(' – '),
+    cut.lastIndexOf(' | '), cut.lastIndexOf('('), cut.lastIndexOf(',')
+  );
+  if (sep >= budget * 0.55) cut = title.slice(0, sep);
+  else cut = cut.slice(0, cut.lastIndexOf(' '));
+  cut = cut.replace(/[\s:–—,(|]+$/, '').trim();
+  while (visibleLen(cut + suffix) > max && cut.includes(' ')) {
+    cut = cut.slice(0, cut.lastIndexOf(' ')).replace(/[\s:–—,(|]+$/, '').trim();
+  }
+  return cut + suffix;
 }
 
 export function breadcrumb(items) {

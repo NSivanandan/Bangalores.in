@@ -15,7 +15,7 @@ import { renderHome } from '../src/templates/home.js';
 import { renderCategory } from '../src/templates/category.js';
 import { renderDetail } from '../src/templates/detail.js';
 import { renderAuthor } from '../src/templates/author.js';
-import { shortTitle, categoryLabel } from '../src/templates/cards.js';
+import { shortTitle, seoTitle, categoryLabel } from '../src/templates/cards.js';
 import { SITE } from '../src/config.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -101,9 +101,9 @@ fs.writeFileSync(path.join(OUT, 'assets/js/search-index.js'),
 const toolsDirectoryHtml = renderCategory({ kind: 'tools', categoryId: 'all', catalog });
 
 const pages = [
-  { href: '/', title: SITE.name + ' — Bengaluru Calculators, Guides & City Tools',
+  { href: '/', title: 'Bengaluru Calculators, Guides & City Tools — ' + SITE.name,
     description: SITE.description, kind: 'home', html: renderHome(catalog) },
-  { href: '/tools/', title: 'Bengaluru Calculators & Online Tools Directory — ' + SITE.name,
+  { href: '/tools/', title: 'Bengaluru Calculators & Online Tools — ' + SITE.name,
     description: 'Free browser-based calculators, generators, estimators and quizzes organized by category for Bengaluru residents, startups, creators and professionals.',
     kind: 'collection', html: toolsDirectoryHtml,
     faqs: extractFaqs(toolsDirectoryHtml),
@@ -113,9 +113,6 @@ const pages = [
   { href: '/articles/', title: 'Articles & City Guides — ' + SITE.name,
     description: 'Neighborhood guides, Bengaluru history, heritage sites, food markets and practical city living advice.',
     kind: 'guide', html: renderCategory({ kind: 'articles', categoryId: 'all', catalog }) },
-  { href: '/guides/', title: 'Bengaluru Guides & Heritage Stories — ' + SITE.name,
-    description: 'Neighborhood guides, Bengaluru history, heritage sites, food markets and practical city living advice.',
-    kind: 'guide', html: renderCategory({ kind: 'guides', categoryId: 'all', catalog }) },
   { href: '/archive/', title: 'Full Archive — ' + SITE.name,
     description: 'Browse every Bengaluru calculator, guide and page on Bangalore Vibe in one filterable archive.',
     kind: 'collection', html: renderCategory({ kind: 'archive', categoryId: 'all', catalog }) },
@@ -127,27 +124,68 @@ const pages = [
   }))
 ];
 
+/* Descriptive <title> bases for short index/utility pages (H1 stays unchanged). */
+const SEO_TITLE_BASE = {
+  '/archive/': 'Full Archive of Calculators & Guides',
+  '/archive/category-about/': 'About Bengaluru — Tools & Guides',
+  '/archive/category-history/': 'History of Bengaluru — Tools & Guides',
+  '/archive/category-civic/': 'Civic Bengaluru — Tools & Guides',
+  '/archive/category-culture/': 'Bengaluru Culture — Tools & Guides',
+  '/archive/category-lifestyle/': 'Bengaluru Lifestyle — Tools & Guides',
+  '/archive/category-bills-property/': 'Bills & Property — Bengaluru Tools',
+  '/archive/category-money/': 'Money & Career — Bengaluru Tools',
+  '/archive/category-business/': 'Business & Ops — Bengaluru Tools',
+  '/archive/category-work-creative/': 'Work & Creative — Bengaluru Tools',
+  '/archive/category-health-fun/': 'Health & Fun — Bengaluru Tools',
+  '/about-us/': 'About Us — Bengaluru Tools & City Guides',
+  '/contact-us/': 'Contact Us — Bangalore Vibe Support',
+  '/services/': 'Services — Bengaluru Tools & City Guides'
+};
+
 for (const p of pages) {
   const rel = p.href === '/' ? 'index.html' : p.href.replace(/^\//, '') + 'index.html';
-  emit(rel, documentShell({ page: p, href: p.href, bodyHtml: p.html, catalog }));
+  emit(rel, documentShell({ page: { ...p, seoTitle: seoTitle(SEO_TITLE_BASE[p.href] || p.title) },
+    href: p.href, bodyHtml: p.html, catalog }));
 }
 
 for (const p of catalog) {
   const href = p.isPerson ? SITE.authorCanonical : '/' + p.slug + '/';
   const bodyHtml = p.template === 'author' ? renderAuthor({ page: p, catalog }) : renderDetail({ page: p, catalog });
+  const title = p.title === p.shortTitle ? p.shortTitle + ' — ' + SITE.name : p.title;
   const doc = documentShell({
-    page: { title: p.title + ' — ' + SITE.name, description: p.description, kind: p.kind,
+    page: { title, seoTitle: seoTitle(SEO_TITLE_BASE[href] || p.shortTitle),
+            description: p.description, kind: p.kind,
             faqs: extractFaqs(p.bodyHtml), person: p.isPerson },
     href, bodyHtml, pageCss: p.pageCss, pageJs: p.pageJs, vendor: p.vendor, catalog
   });
   emit(`${p.slug}/index.html`, doc);
 }
 
+/* Branded 404 page (not listed in sitemap) */
+const notFoundBody = `<div class="wrap bv-content-shell" style="padding:3rem 0 4rem">
+  <div class="detail-banner" style="text-align:center; max-width:680px; margin:0 auto;">
+    <span class="chip chip--copper"><span class="status-dot" aria-hidden="true"></span><span>404 · Page not found</span></span>
+    <h1 class="detail-banner__h1">That page moved or doesn’t exist</h1>
+    <p class="detail-banner__desc">Try one of the destinations below, or press <kbd class="kbd">⌘K</kbd> / <kbd class="kbd">Ctrl K</kbd> to search every tool and guide on ${SITE.name}.</p>
+    <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:0.65rem; margin-top:1.25rem;">
+      <a href="/" class="btn btn-primary">Go to home</a>
+      <a href="/tools/" class="btn btn-glass">Browse all tools</a>
+      <a href="/articles/" class="btn btn-glass">Read city guides</a>
+      <a href="/archive/" class="btn btn-glass">Full archive</a>
+    </div>
+  </div>
+</div>`;
+emit('404.html', documentShell({
+  page: { title: 'Page Not Found — ' + SITE.name, description: 'The requested page could not be found on Bangalore Vibe. Browse Bengaluru calculators, city guides or the full archive instead.',
+          robots: 'noindex, follow', kind: 'page' },
+  href: '/404.html', bodyHtml: notFoundBody, catalog
+}));
+
 /* Cloudflare Pages / SEO / monetization artifacts */
 const origin = SITE.canonicalOrigin;
 const today = new Date().toISOString().slice(0, 10);
 const urlSet = new Set([
-  origin + '/', origin + '/tools/', origin + '/articles/', origin + '/guides/', origin + '/archive/',
+  origin + '/', origin + '/tools/', origin + '/articles/', origin + '/archive/',
   ...SITE.categories.filter(c => c.id !== 'all').map(c => `${origin}/archive/category-${c.id}/`),
   ...catalog.map(p => origin + (p.isPerson ? SITE.authorCanonical : '/' + p.slug + '/'))
 ]);
@@ -167,6 +205,7 @@ fs.writeFileSync(path.join(OUT, '_headers'),
   `  X-Frame-Options: SAMEORIGIN\n` +
   `  Permissions-Policy: camera=(), microphone=(), geolocation=()\n` +
   `  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload\n` +
+  `  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://securepubads.g.doubleclick.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net; connect-src 'self' https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net; frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://pagead2.googlesyndication.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests\n` +
   `  Cache-Control: public, max-age=0, must-revalidate\n\n` +
   `/assets/*\n` +
   `  Cache-Control: public, max-age=3600, must-revalidate\n`, 'utf8');
@@ -174,7 +213,8 @@ fs.writeFileSync(path.join(OUT, '_headers'),
 fs.writeFileSync(path.join(OUT, '_redirects'),
   `${SITE.authorAlias} ${SITE.authorCanonical} 301\n` +
   `${SITE.authorAlias.replace(/\/$/, '')} ${SITE.authorCanonical} 301\n` +
-  `${SITE.authorAlias}* ${SITE.authorCanonical} 301\n`, 'utf8');
+  `${SITE.authorAlias}* ${SITE.authorCanonical} 301\n` +
+  `/guides/ /articles/ 301\n`, 'utf8');
 
 if (SITE.ads.publisherId) {
   fs.writeFileSync(path.join(OUT, 'ads.txt'),

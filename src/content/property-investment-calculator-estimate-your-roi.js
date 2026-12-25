@@ -3,7 +3,7 @@
   function SimpleChart(ctx,cfg){this.ctx=ctx;this.cfg=cfg;this.render();}
   SimpleChart.prototype.destroy=function(){this.destroyed=true;};
   SimpleChart.prototype.render=function(){
-    var ctx=this.ctx,c=ctx.canvas,W=c.width=Math.max(640,c.parentElement?c.parentElement.clientWidth:640),H=c.height=300;
+    var ctx=this.ctx,c=ctx.canvas,W=c.width=Math.max(280,Math.min(640,c.parentElement?c.parentElement.clientWidth:640)),H=c.height=300;
     ctx.clearRect(0,0,W,H);
     var pad={l:68,r:24,t:38,b:36},ds=(this.cfg.data&&this.cfg.data.datasets)||[],labels=(this.cfg.data&&this.cfg.data.labels)||[];
     var cols=['#0D9488','#EA580C','#3B82F6','#8B5CF6'],lx=pad.l;

@@ -7,7 +7,7 @@ function addNewItem() {
     <input type="text" placeholder="Description" class="item-desc" value="Creative Direction & Strategic Retainer">
     <input type="number" placeholder="Qty" class="item-qty" min="0" value="1">
     <input type="number" placeholder="Price" class="item-price" min="0" step="0.01" value="25000">
-    <button type="button" class="btn-remove-item" onclick="removeItem(this)" title="Remove">&times;</button>
+    <button type="button" class="btn-remove-item" data-bv-onclick="removeItem(this)" title="Remove">&times;</button>
   `;
   container.appendChild(div);
   attachItemEvents(div);

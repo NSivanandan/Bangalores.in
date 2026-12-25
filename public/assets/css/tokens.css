@@ -29,10 +29,10 @@
         --muted: #4E5F75;
 
         /* Brand Accents */
-        --accent: #0A7E68;
+        --accent: #0A7560;
         --accent-h: #066150;
-        --accent-s: rgba(10, 126, 104, 0.09);
-        --accent-b: rgba(10, 126, 104, 0.22);
+        --accent-s: rgba(10, 117, 96, 0.09);
+        --accent-b: rgba(10, 117, 96, 0.22);
 
         --copper: #C84B1A;
         --copper-s: rgba(200, 75, 26, 0.09);
