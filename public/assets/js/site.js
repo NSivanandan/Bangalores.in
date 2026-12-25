@@ -220,22 +220,28 @@
     applyToolFilter();
   }
 
-  /* Tools catalog: sticky category rail active state */
-  const railLinks = $$('.catalog-rail .rail-link');
-  const catalogPanels = $$('.catalog-panel');
-  if (railLinks.length && catalogPanels.length) {
-    const byId = Object.fromEntries(railLinks.map(a => [a.getAttribute('href').slice(1), a]));
-    const setActive = id => railLinks.forEach(a => a.classList.toggle('is-active', a === byId[id]));
-    setActive(catalogPanels[0].id);
-    railLinks.forEach(a => a.addEventListener('click', () => setActive(a.getAttribute('href').slice(1))));
-    if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver(entries => {
-        const vis = entries.filter(e => e.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
-        if (vis) setActive(vis.target.id);
-      }, { rootMargin: '-120px 0px -55% 0px', threshold: 0 });
-      catalogPanels.forEach(p => io.observe(p));
-    }
+  /* Tools catalog: interactive category filter (all panels remain in the DOM
+     by default so search engines crawl every tool without JS). */
+  const catButtons = $$('[data-tool-cat]');
+  const catPanels = $$('.cat-panel[data-cat]');
+  const catEmpty = $('#tools-filter-empty');
+  if (catButtons.length && catPanels.length) {
+    const applyCat = active => {
+      let shown = 0;
+      catButtons.forEach(b => {
+        const on = b.dataset.toolCat === active;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+      catPanels.forEach(p => {
+        const on = active === 'all' || p.dataset.cat === active;
+        p.hidden = !on;
+        if (on) shown += p.querySelectorAll('.tool-card').length;
+      });
+      if (catEmpty) catEmpty.hidden = shown !== 0;
+    };
+    catButtons.forEach(b => b.addEventListener('click', () => applyCat(b.dataset.toolCat)));
+    applyCat('all');
   }
 
   /* Active state for page tablists inside content */

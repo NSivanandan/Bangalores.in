@@ -107,638 +107,585 @@
     </header>
   </div>
   <main id="main" class="main-area bv-page-main">
-    <div class="wrap">
-    <div class="bv-page-crumb"><nav aria-label="Breadcrumb"><ol class="breadcrumbs"><li><a href="/">Home</a></li><li aria-current="page">Tools</li></ol></nav></div>
-    <div class="split-hero">
-      <div>
-        <span class="chip"><span class="status-dot" aria-hidden="true"></span><span>5 Categories · 58 Live Tools</span></span>
-        <h1 class="hero-h1">Sharp civic tools, built to float.</h1>
-        <p class="hero-sub">Every Bengaluru calculator and live utility, organized into five categories. Instant, private and free on any device.</p>
-        <div class="btn-row">
-          <a href="/bangalore-electricity-bill-calculator/" class="btn btn-primary"><span>Launch Bengaluru Electricity Bill Calculator</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
-          <a href="#tools-by-category" class="btn btn-glass">Browse all 58 tools</a>
-        </div>
-        <div class="hero-stats" aria-label="Tool directory highlights">
-          <div><div class="hs-val">58</div><div class="hs-lbl">Live tools</div></div>
-          <div><div class="hs-val">5</div><div class="hs-lbl">Categories</div></div>
-          <div><div class="hs-val">₹0</div><div class="hs-lbl">Signup needed</div></div>
-        </div>
-      </div>
-      <div class="hero-stage">
-        <div class="hero-back-plate" aria-hidden="true"></div>
-        <div class="float-sat sat-1"><div class="sat-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
-          <div><div class="sat-meta">Gruha Jyoti</div><div>≤ 200 u Free</div></div></div>
-        <div class="float-sat sat-2"><div class="sat-icon sat-icon--copper"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg></div>
-          <div><div class="sat-meta">Civic Engine</div><div class="mono">58 Tools</div></div></div>
-        <div class="float-sat sat-3"><div class="sat-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15 14"></polyline></svg></div>
-          <div><div class="sat-meta">Bengaluru</div><div class="mono" id="hero-ist">IST</div></div></div>
-        <div class="hero-main-card">
-          <div class="hc-top"><span class="mono">BANGALORE VIBE / TOOLS</span><span class="chip chip--slate">2027 Ready</span></div>
-          <h2>Calculated for the way Bengaluru actually lives.</h2>
-          <p>From BESCOM tariff slabs and BBMP Unit Area Value to cost-of-living parity and property ROI — every tool is instant, readable and free.</p>
-          <div class="hc-legend"><span class="hc-swatch"></span><span>Civic utilities</span><span class="hc-swatch hc-swatch--c"></span><span>Money &amp; lifestyle</span></div>
-        </div>
-      </div>
-    </div>
+    <div class="wrap tools-catalog-page">
+    <header class="tools-catalog-head">
+      <h1>All Tools by Category</h1>
+      <p>Free Bengaluru calculators and live utilities. Choose a category or browse every tool below.</p>
+    </header>
 
-    <div class="trust-strip" aria-label="Popular tools">
-      <span class="trust-dot"></span>
-      <a class="trust-link" href="/bangalore-electricity-bill-calculator/">Bengaluru Electricity Bill Calculator</a><span class="trust-dot"></span><a class="trust-link" href="/bengaluru-bbmp-property-tax-calculator/">Bengaluru BBMP Property Tax Calculator</a><span class="trust-dot"></span><a class="trust-link" href="/bangalore-cost-of-living-comparison-calculator/">Bengaluru Cost of Living Calculator</a><span class="trust-dot"></span><a class="trust-link" href="/bangalore-it-job-salary-estimator/">Bengaluru IT Job Salary Estimator</a><span class="trust-dot"></span>
+    <div class="tools-filter-bar" role="group" aria-label="Filter tools by category">
+      <button type="button" class="filter-chip is-active" data-tool-cat="all" aria-pressed="true">All tools</button>
+      <button type="button" class="filter-chip" data-tool-cat="bills-property" aria-pressed="false">Bills &amp; Property</button><button type="button" class="filter-chip" data-tool-cat="money" aria-pressed="false">Money &amp; Career</button><button type="button" class="filter-chip" data-tool-cat="business" aria-pressed="false">Business &amp; Ops</button><button type="button" class="filter-chip" data-tool-cat="work-creative" aria-pressed="false">Work &amp; Creative</button><button type="button" class="filter-chip" data-tool-cat="health-fun" aria-pressed="false">Health &amp; Fun</button>
     </div>
 
     
 
-    <section class="section-gap" aria-labelledby="tools-featured-heading">
-      <div class="section-label">
-        <h2 id="tools-featured-heading" class="section-label__title"><span class="section-label__num">01</span>Featured Tools</h2>
-        <a href="#tools-by-category" class="tile-link">See all 58 →</a>
-      </div>
-      <div class="bento-grid"><article class="bento-tile span-7"><div>
-    <div class="tile-top">
-      <div class="tile-icon "><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 10v10h14V10"></path></svg></div>
-      <span class="chip chip--neutral">Bills &amp; Property</span>
+    <div class="tools-catalog-body">
+      <section class="cat-panel" data-cat="bills-property" aria-labelledby="panel-bills-property">
+          <header class="cat-panel__head">
+            <h2 id="panel-bills-property">Bills &amp; Property</h2>
+            <a href="/archive/category-bills-property/" class="tile-link">Category page →</a>
+          </header>
+          <div class="tools-grid">
+            <article class="tool-card">
+              <a href="/bangalore-electricity-bill-calculator/" class="tool-card__link">
+                <span class="tool-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 10v10h14V10"></path></svg></span>
+                <span class="tool-card__body">
+                  <strong>Bengaluru Electricity Bill Calculator</strong>
+                  <span>Calculate your accurate BESCOM LT-2(a) bill, track your 200-unit Gruha Jyoti free entitlement buffer, and…</span>
+                </span>
+                <span class="tool-card__go" aria-hidden="true">→</span>
+              </a>
+            </article><article class="tool-card">
+              <a href="/bangalore-home-loan-emi-calculator/" class="tool-card__link">
+                <span class="tool-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 10v10h14V10"></path></svg></span>
+                <span class="tool-card__body">
+                  <strong>Bangalore Home Loan EMI Calculator</strong>
+                  <span>Compare EMIs, total interest and year-by-year amortisation for Bengaluru home, vehicle and education…</span>
+                </span>
+                <span class="tool-card__go" aria-hidden="true">→</span>
+              </a>
+            </article><article class="tool-card">
+              <a href="/bengaluru-bbmp-property-tax-calculator/" class="tool-card__link">
+                <span class="tool-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 10v10h14V10"></path></svg></span>
+                <span class="tool-card__body">
+                  <strong>Bengaluru BBMP Property Tax Calculator</strong>
+                  <span>Estimate accurate property tax dues under the Unit Area Value (UAV) Self-Assessment System, calculate 24%…</span>
+                </span>
+                <span class="tool-card__go" aria-hidden="true">→</span>
+              </a>
+            </article><article class="tool-card">
+              <a href="/branded-bill-generator/" class="tool-card__link">
+                <span class="tool-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 10v10h14V10"></path></svg></span>
+                <span class="tool-card__body">
+                  <strong>The Branded Bill Generator</strong>
+                  <span>Create, customize, and export professional PDF invoices instantly in your browser with real-time preview,…</span>
+                </span>
+                <span class="tool-card__go" aria-hidden="true">→</span>
+              </a>
+            </article><article class="tool-card">
+              <a href="/property-investment-calculator-estimate-your-roi/" class="tool-card__link">
+                <span class="tool-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 10v10h14V10"></path></svg></span>
+                <span class="tool-card__body">
+                  <strong>Property Investment Calculator - Estimate Your ROI</strong>
+                  <span>Estimate ROI on a Bengaluru rental property with EMI, appreciation, rent growth, maintenance, and…</span>
+                </span>
+                <span class="tool-card__go" aria-hidden="true">→</span>
+              </a>
+            </article><article class="tool-card">
+              <a href="/rent-vs-buy-calculator/" class="tool-card__link">
+                <span class="tool-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 10v10h14V10"></path></svg></span>
+                <span class="tool-card__body">
+                  <strong>Rent Vs. Buy Calculator</strong>
+                  <span>Compare the long-term cost of renting versus buying a home in Bengaluru, accounting for EMI,…</span>
+                </span>
+                <span class="tool-card__go" aria-hidden="true">→</span>
+              </a>
+            </article>
+          </div>
+        </section><section class="cat-panel" data-cat="money" aria-labelledby="panel-money">
+          <header class="cat-panel__head">
+            <h2 id="panel-money">Money &amp; Career</h2>
+            <a href="/archive/category-money/" class="tile-link">Category page →</a>
+          </header>
+          <div class="tools-grid">
+            <article class="tool-card">
+              <a href="/adsense-revenue-calculator/" class="tool-card__link">
+                <span class="tool-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></span>
+                <span class="tool-card__body">
+                  <strong>AdSense Revenue Calculator (INR)</strong>
+                  <span>Estimate monthly and annual AdSense earnings in rupees for a Bengaluru city blog, using pageviews,…</span>
+                </span>
+                <span class="tool-card__go" aria-hidden="true">→</span>
+              </a>
+            </article><article class="tool-card">
+              <a href="/bangalore-cost-of-living-comparison-calculator/" class="tool-card__link">
+                <span class="tool-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></span>
+                <span class="tool-card__body">
+                  <strong>Bengaluru Cost of Living Calculator</strong>
+                  <span>Compare real monthly budgets across Bengaluru&#39;s tech corridors vs. Mumbai, Delhi-NCR, Hyderabad, Pune,…</span>
+                </span>
+                <span class="tool-card__go" aria-hidden="true">→</span>
+              </a>
+            </article><article class="tool-card">
+              <a href="/bangalore-digital-marketing-cost-calculator/" class="tool-card__link">
+                <span class="tool-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></span>
+                <span class="tool-card__body">
+                  <strong>Bengaluru Digital Marketing Cost Calculator</strong>
+                  <span>Estimate true monthly agency retainer fees, direct Google/Meta ad spend, expected ROI multiples, and…</span>
+                </span>
+                <span class="tool-card__go" aria-hidden="true">→</span>
+              </a>
+            </article><article class="tool-card">
+              <a href="/bangalore-financial-goal-planner/" class="tool-card__link">
+                <span class="tool-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></span>
+                <span class="tool-card__body">
+                  <strong>Bangalore Financial Goal Planner</strong>
+                  <span>Model SIPs, inflation and corpus for a Bengaluru home, child education or financial freedom - aligned…</span>
+                </span>
+                <span class="tool-card__go" aria-hidden="true">→</span>
+              </a>
+            </article><article class="tool-card">
+              <a href="/bangalore-it-job-salary-estimator/" class="tool-card__link">
+                <span class="tool-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></span>
+                <span class="tool-card__body">
+                  <strong>Bengaluru IT Job Salary Estimator</strong>
+                  <span>Benchmark realistic gross CTC packages, ESOP grants, and take-home monthly salaries across Product…</span>
+                </span>
+                <span class="tool-card__go" aria-hidden="true">→</span>
+              </a>
+            </article><article class="tool-card">
+              <a href="/breakeven-calculator/" class="tool-card__link">
+                <span class="tool-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></span>
+                <span class="tool-card__body">
+                  <strong>Breakeven &amp; Margin of Safety Calculator</strong>
+                  <span>Work out how many coffees, seats or orders a Bengaluru business needs to cover rent, payroll and…</span>
+                </span>
+                <span class="tool-card__go" aria-hidden="true">→</span>
+              </a>
+            </article><article class="tool-card">
+              <a href="/employee-ctc-cost-estimator/" class="tool-card__link">
+                <span class="tool-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></span>
+                <span class="tool-card__body">
+                  <strong>Employee CTC &amp; Cost-to-Company Estimator</strong>
+                  <span>Convert an Indian CTC into the real first-year cost for a Bengaluru team, including EPF, gratuity,…</span>
+                </span>
+                <span class="tool-card__go" aria-hidden="true">→</span>
+              </a>
+            </article><article class="tool-card">
+              <a href="/loan-prepayment-calculator/" class="tool-card__link">
+                <span class="tool-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></span>
+                <span class="tool-card__body">
+                  <strong>Loan Prepayment Calculator</strong>
+                  <span>See how an extra monthly payment or a lump-sum prepayment can cut years and lakhs off your Bengaluru home…</span>
+                </span>
+                <span class="tool-card__go" aria-hidden="true">→</span>
+              </a>
+            </article><article class="tool-card">
+              <a href="/personal-finance-dashboard/" class="tool-card__link">
+                <span class="tool-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></span>
+                <span class="tool-card__body">
+                  <strong>Personal Finance Dashboard (INR)</strong>
+                  <span>Get a clear Bengaluru monthly budget snapshot — rent, commute, EMIs, SIPs, surplus and emergency-fund…</span>
+                </span>
+                <span class="tool-card__go" aria-hidden="true">→</span>
+              </a>
+            </article><article class="tool-card">
+              <a href="/smart-investment-calculator/" class="tool-card__link">
+                <span class="tool-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></span>
+                <span class="tool-card__body">
+                  <strong>Smart SIP &amp; Investment Growth Calculator</strong>
+                  <span>Model monthly SIPs and lump-sum investments in rupees, with inflation-adjusted corpus and a year-by-year…</span>
+                </span>
+                <span class="tool-card__go" aria-hidden="true">→</span>
+              </a>
+            </article><article class="tool-card">
+              <a href="/startup-runway-calculator/" class="tool-card__link">
+                <span class="tool-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></span>
+                <span class="tool-card__body">
+                  <strong>Startup Runway &amp; Burn Rate Calculator</strong>
+                  <span>Model cash runway, monthly burn growth and revenue ramp for a Bengaluru startup — from Indiranagar…</span>
+                </span>
+                <span class="tool-card__go" aria-hidden="true">→</span>
+              </a>
+            </article>
+          </div>
+        </section><section class="cat-panel" data-cat="business" aria-labelledby="panel-business">
+          <header class="cat-panel__head">
+            <h2 id="panel-business">Business &amp; Ops</h2>
+            <a href="/archive/category-business/" class="tile-link">Category page →</a>
+          </header>
+          <div class="tools-grid">
+            <article class="tool-card">
+              <a href="/b2b-marketing-budget-calculator/" class="tool-card__link">
+                <span class="tool-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></span>
+                <span class="tool-card__body">
+                  <strong>B2B Marketing Budget Calculator</strong>
+                  <span>Work backwards from your annual revenue target to a monthly marketing budget, lead requirement and…</span>
+                </span>
+                <span class="tool-card__go" aria-hidden="true">→</span>
+              </a>
+            </article><article class="tool-card">
+              <a href="/business-growth-calculator/" class="tool-card__link">
+                <span class="tool-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></span>
+                <span class="tool-card__body">
+                  <strong>Business Growth &amp; Revenue Projection Calculator</strong>
+                  <span>Measure month-on-month and annualised growth, then project monthly revenue under base and conservative…</span>
+                </span>
+                <span class="tool-card__go" aria-hidden="true">→</span>
+              </a>
+            </article><article class="tool-card">
+              <a href="/business-loan-comparison-calculator/" class="tool-card__link">
+                <span class="tool-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></span>
+                <span class="tool-card__body">
+                  <strong>Business Loan Comparison Calculator</strong>
+                  <span>Compare bank, NBFC and fintech business loan offers in rupees — EMI, total interest, processing fees and…</span>
+                </span>
+                <span class="tool-card__go" aria-hidden="true">→</span>
+              </a>
+            </article><article class="tool-card">
+              <a href="/business-loans-eligibility-calculator/" class="tool-card__link">
+                <span class="tool-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></span>
+                <span class="tool-card__body">
+                  <strong>Business Loan Eligibility Estimator</strong>
+                  <span>Check how turnover, profit, DSCR, CIBIL and GST/ITR filings shape the unsecured business loan amount your…</span>
+                </span>
+                <span class="tool-card__go" aria-hidden="true">→</span>
+              </a>
+            </article><article class="tool-card">
+              <a href="/dynamic-pricing-simulator/" class="tool-card__link">
+                <span class="tool-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></span>
+                <span class="tool-card__body">
+                  <strong>Dynamic Pricing &amp; Elasticity Simulator</strong>
+                  <span>See how a 5–25% price change affects demand, units and monthly contribution for a Bengaluru cafe,…</span>
+                </span>
+                <span class="tool-card__go" aria-hidden="true">→</span>
+              </a>
+            </article><article class="tool-card">
+              <a href="/economic-order-quantity-finder/" class="tool-card__link">
+                <span class="tool-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></span>
+                <span class="tool-card__body">
+                  <strong>Economic Order Quantity (EOQ) Finder</strong>
+                  <span>Find the order size that minimises ordering and storage costs for your Bengaluru shop, cafe or clinic —…</span>
+                </span>
+                <span class="tool-card__go" aria-hidden="true">→</span>
+              </a>
+            </article><article class="tool-card">
+              <a href="/equipment-roi-calculator/" class="tool-card__link">
+                <span class="tool-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></span>
+                <span class="tool-card__body">
+                  <strong>Equipment ROI &amp; Payback Calculator</strong>
+                  <span>Check whether a commercial espresso machine, laptop or solar backup earns back its cost — payback months,…</span>
+                </span>
+                <span class="tool-card__go" aria-hidden="true">→</span>
+              </a>
+            </article><article class="tool-card">
+              <a href="/inventory-holding-cost-calculator/" class="tool-card__link">
+                <span class="tool-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></span>
+                <span class="tool-card__body">
+                  <strong>Inventory Holding Cost Calculator</strong>
+                  <span>Uncover the true annual cost of stock sitting on your shelves — storage, capital, shrinkage and insurance…</span>
+                </span>
+                <span class="tool-card__go" aria-hidden="true">→</span>
+              </a>
+            </article><article class="tool-card">
+              <a href="/marketing-roi-analyzer/" class="tool-card__link">
+                <span class="tool-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></span>
+                <span class="tool-card__body">
+                  <strong>Marketing ROI &amp; ROAS Analyzer</strong>
+                  <span>Turn ad spend, leads, conversion and margin into ROI, ROAS, CPL and CAC — built for Bengaluru agencies,…</span>
+                </span>
+                <span class="tool-card__go" aria-hidden="true">→</span>
+              </a>
+            </article><article class="tool-card">
+              <a href="/overtime-cost-predictor/" class="tool-card__link">
+                <span class="tool-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></span>
+                <span class="tool-card__body">
+                  <strong>Overtime Cost Predictor</strong>
+                  <span>Model the budget impact of extra project hours for a Bengaluru team — with hourly rates, multipliers,…</span>
+                </span>
+                <span class="tool-card__go" aria-hidden="true">→</span>
+              </a>
+            </article><article class="tool-card">
+              <a href="/pto-accrual-calculator/" class="tool-card__link">
+                <span class="tool-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></span>
+                <span class="tool-card__body">
+                  <strong>Leave (PTO) Accrual &amp; Encashment Calculator</strong>
+                  <span>Track earned leave accrual, carry-forward, available balance and indicative encashment value for…</span>
+                </span>
+                <span class="tool-card__go" aria-hidden="true">→</span>
+              </a>
+            </article><article class="tool-card">
+              <a href="/working-capital-loan-calculator/" class="tool-card__link">
+                <span class="tool-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></span>
+                <span class="tool-card__body">
+                  <strong>Working Capital &amp; Cash-Credit Gap Calculator</strong>
+                  <span>Find how much working capital your Bengaluru business needs, how much cash already covers it, and what a…</span>
+                </span>
+                <span class="tool-card__go" aria-hidden="true">→</span>
+              </a>
+            </article>
+          </div>
+        </section><section class="cat-panel" data-cat="work-creative" aria-labelledby="panel-work-creative">
+          <header class="cat-panel__head">
+            <h2 id="panel-work-creative">Work &amp; Creative</h2>
+            <a href="/archive/category-work-creative/" class="tile-link">Category page →</a>
+          </header>
+          <div class="tools-grid">
+            <article class="tool-card">
+              <a href="/bangalore-it-resume-builder/" class="tool-card__link">
+                <span class="tool-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18"></path></svg></span>
+                <span class="tool-card__body">
+                  <strong>Bengaluru IT Resume Builder</strong>
+                  <span>Build a clean, single-column ATS-friendly resume for Bengaluru tech roles with live preview, IT skill…</span>
+                </span>
+                <span class="tool-card__go" aria-hidden="true">→</span>
+              </a>
+            </article><article class="tool-card">
+              <a href="/bangalore-meme-generator/" class="tool-card__link">
+                <span class="tool-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18"></path></svg></span>
+                <span class="tool-card__body">
+                  <strong>Bengaluru Meme Generator</strong>
+                  <span>Make shareable Bengaluru memes about traffic, the first rain, Namma Metro and filter coffee — with custom…</span>
+                </span>
+                <span class="tool-card__go" aria-hidden="true">→</span>
+              </a>
+            </article><article class="tool-card">
+              <a href="/branded-upi-qr-generator/" class="tool-card__link">
+                <span class="tool-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18"></path></svg></span>
+                <span class="tool-card__body">
+                  <strong>Branded UPI &amp; Business QR Code Generator</strong>
+                  <span>Create a custom UPI payment QR or branded link QR for your Bengaluru shop, cafe or studio — with your…</span>
+                </span>
+                <span class="tool-card__go" aria-hidden="true">→</span>
+              </a>
+            </article><article class="tool-card">
+              <a href="/email-signature-designer/" class="tool-card__link">
+                <span class="tool-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18"></path></svg></span>
+                <span class="tool-card__body">
+                  <strong>Email Signature Designer</strong>
+                  <span>Create a clean, email-client-safe HTML signature for Bengaluru IT, sales and consulting roles — with your…</span>
+                </span>
+                <span class="tool-card__go" aria-hidden="true">→</span>
+              </a>
+            </article><article class="tool-card">
+              <a href="/faq-schema-generator/" class="tool-card__link">
+                <span class="tool-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18"></path></svg></span>
+                <span class="tool-card__body">
+                  <strong>FAQ Schema Generator (JSON-LD)</strong>
+                  <span>Turn your Bengaluru neighbourhood, property tax or how-to FAQs into valid FAQPage structured data for…</span>
+                </span>
+                <span class="tool-card__go" aria-hidden="true">→</span>
+              </a>
+            </article><article class="tool-card">
+              <a href="/flashcard-master/" class="tool-card__link">
+                <span class="tool-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18"></path></svg></span>
+                <span class="tool-card__body">
+                  <strong>Flashcard Master</strong>
+                  <span>Revise Bengaluru geography, IT interview fundamentals and Indian finance with flip cards, shuffling and…</span>
+                </span>
+                <span class="tool-card__go" aria-hidden="true">→</span>
+              </a>
+            </article><article class="tool-card">
+              <a href="/google-business-profile-checklist/" class="tool-card__link">
+                <span class="tool-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18"></path></svg></span>
+                <span class="tool-card__body">
+                  <strong>Google Business Profile Checklist for Bengaluru</strong>
+                  <span>An interactive, neighbourhood-ready Local SEO checklist to help Bengaluru shops, cafes and services rank…</span>
+                </span>
+                <span class="tool-card__go" aria-hidden="true">→</span>
+              </a>
+            </article><article class="tool-card">
+              <a href="/habit-tracker/" class="tool-card__link">
+                <span class="tool-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18"></path></svg></span>
+                <span class="tool-card__body">
+                  <strong>7-Day Habit Tracker</strong>
+                  <span>Build steady Bengaluru routines — morning walks, sleep, hydration and metro days — with a simple tappable…</span>
+                </span>
+                <span class="tool-card__go" aria-hidden="true">→</span>
+              </a>
+            </article><article class="tool-card">
+              <a href="/instagram-seo-checklist/" class="tool-card__link">
+                <span class="tool-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18"></path></svg></span>
+                <span class="tool-card__body">
+                  <strong>Instagram SEO Checklist for Bengaluru</strong>
+                  <span>Make your Bengaluru cafe, studio or creator profile easier to discover with a local-first caption, geotag…</span>
+                </span>
+                <span class="tool-card__go" aria-hidden="true">→</span>
+              </a>
+            </article><article class="tool-card">
+              <a href="/linkedin-seo-checklist/" class="tool-card__link">
+                <span class="tool-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18"></path></svg></span>
+                <span class="tool-card__body">
+                  <strong>LinkedIn SEO Mastery Checklist</strong>
+                  <span>A 20-point checklist to make your Bengaluru tech profile show up in recruiter searches and build visible…</span>
+                </span>
+                <span class="tool-card__go" aria-hidden="true">→</span>
+              </a>
+            </article><article class="tool-card">
+              <a href="/markdown-to-html-converter/" class="tool-card__link">
+                <span class="tool-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18"></path></svg></span>
+                <span class="tool-card__body">
+                  <strong>Markdown to HTML Converter</strong>
+                  <span>Draft Bengaluru guides and tool FAQs in Markdown and get clean, safe HTML with live preview — ready for a…</span>
+                </span>
+                <span class="tool-card__go" aria-hidden="true">→</span>
+              </a>
+            </article><article class="tool-card">
+              <a href="/pomodoro-timer/" class="tool-card__link">
+                <span class="tool-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18"></path></svg></span>
+                <span class="tool-card__body">
+                  <strong>Pomodoro Focus Timer</strong>
+                  <span>Protect deep-work blocks between Bengaluru meetings and commutes with a clean focus/break timer, round…</span>
+                </span>
+                <span class="tool-card__go" aria-hidden="true">→</span>
+              </a>
+            </article><article class="tool-card">
+              <a href="/sitemap-generator/" class="tool-card__link">
+                <span class="tool-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18"></path></svg></span>
+                <span class="tool-card__body">
+                  <strong>XML Sitemap Generator</strong>
+                  <span>Turn a list of page paths into a clean, ready-to-upload sitemap.xml for your Bengaluru blog, business…</span>
+                </span>
+                <span class="tool-card__go" aria-hidden="true">→</span>
+              </a>
+            </article><article class="tool-card">
+              <a href="/timezone-overlap-finder/" class="tool-card__link">
+                <span class="tool-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18"></path></svg></span>
+                <span class="tool-card__body">
+                  <strong>IST Timezone Overlap Finder</strong>
+                  <span>Find the exact hours when your Bengaluru team and US, UK, EU or APAC clients are both online — with an…</span>
+                </span>
+                <span class="tool-card__go" aria-hidden="true">→</span>
+              </a>
+            </article><article class="tool-card">
+              <a href="/typing-speed-test/" class="tool-card__link">
+                <span class="tool-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18"></path></svg></span>
+                <span class="tool-card__body">
+                  <strong>Typing Speed Test (WPM)</strong>
+                  <span>Measure words-per-minute and accuracy against Bengaluru-themed passages — metro, filter coffee and IT…</span>
+                </span>
+                <span class="tool-card__go" aria-hidden="true">→</span>
+              </a>
+            </article><article class="tool-card">
+              <a href="/vibrant-color-palette-generator/" class="tool-card__link">
+                <span class="tool-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18"></path></svg></span>
+                <span class="tool-card__body">
+                  <strong>Vibrant Color Palette Generator</strong>
+                  <span>Generate harmonious color palettes in analogous, monochromatic, triadic, complementary, and…</span>
+                </span>
+                <span class="tool-card__go" aria-hidden="true">→</span>
+              </a>
+            </article><article class="tool-card">
+              <a href="/visiting-card-maker/" class="tool-card__link">
+                <span class="tool-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18"></path></svg></span>
+                <span class="tool-card__body">
+                  <strong>Visiting Card Maker Pro: Design Your Professional Identity For Free</strong>
+                  <span>Your first impression, perfected. This guide explores a powerful tool designed to help you create a…</span>
+                </span>
+                <span class="tool-card__go" aria-hidden="true">→</span>
+              </a>
+            </article><article class="tool-card">
+              <a href="/youtube-seo-checklist/" class="tool-card__link">
+                <span class="tool-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18"></path></svg></span>
+                <span class="tool-card__body">
+                  <strong>YouTube SEO Checklist for Bengaluru Creators</strong>
+                  <span>A practical, neighbourhood-ready video optimisation checklist for Bengaluru food, travel, tech and…</span>
+                </span>
+                <span class="tool-card__go" aria-hidden="true">→</span>
+              </a>
+            </article>
+          </div>
+        </section><section class="cat-panel" data-cat="health-fun" aria-labelledby="panel-health-fun">
+          <header class="cat-panel__head">
+            <h2 id="panel-health-fun">Health &amp; Fun</h2>
+            <a href="/archive/category-health-fun/" class="tile-link">Category page →</a>
+          </header>
+          <div class="tools-grid">
+            <article class="tool-card">
+              <a href="/ayurvedic-dosha-assessment/" class="tool-card__link">
+                <span class="tool-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path></svg></span>
+                <span class="tool-card__body">
+                  <strong>Ayurvedic Body Type (Dosha) Assessment</strong>
+                  <span>Explore your Vata, Pitta and Kapha tendencies with a 12-question wellness reflection shaped around…</span>
+                </span>
+                <span class="tool-card__go" aria-hidden="true">→</span>
+              </a>
+            </article><article class="tool-card">
+              <a href="/bmi-calculator/" class="tool-card__link">
+                <span class="tool-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path></svg></span>
+                <span class="tool-card__body">
+                  <strong>BMI Calculator (Asian-Indian Cutoffs)</strong>
+                  <span>Calculate BMI with Asian-Indian and WHO reference bands, healthy weight range and distance to target — in…</span>
+                </span>
+                <span class="tool-card__go" aria-hidden="true">→</span>
+              </a>
+            </article><article class="tool-card">
+              <a href="/bmr-tdee-calculator/" class="tool-card__link">
+                <span class="tool-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path></svg></span>
+                <span class="tool-card__body">
+                  <strong>BMR &amp; TDEE Calculator (kcal)</strong>
+                  <span>Estimate your resting metabolic rate, daily calorie burn and goal-based macro targets with Bengaluru…</span>
+                </span>
+                <span class="tool-card__go" aria-hidden="true">→</span>
+              </a>
+            </article><article class="tool-card">
+              <a href="/flames-calculator/" class="tool-card__link">
+                <span class="tool-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path></svg></span>
+                <span class="tool-card__body">
+                  <strong>FLAMES Calculator: Love &amp; Friendship Name Test Online</strong>
+                  <span>Free FLAMES calculator: enter two names to see Friendship, Love, Affection, Marriage, Enemy or Siblings,…</span>
+                </span>
+                <span class="tool-card__go" aria-hidden="true">→</span>
+              </a>
+            </article><article class="tool-card">
+              <a href="/he-loves-me-he-loves-me-not-game/" class="tool-card__link">
+                <span class="tool-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path></svg></span>
+                <span class="tool-card__body">
+                  <strong>He Loves Me, He Loves Me Not Game</strong>
+                  <span>Do you remember the nostalgia of sitting in a garden, picking a flower, and plucking its petals one by…</span>
+                </span>
+                <span class="tool-card__go" aria-hidden="true">→</span>
+              </a>
+            </article><article class="tool-card">
+              <a href="/love-language-quiz/" class="tool-card__link">
+                <span class="tool-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path></svg></span>
+                <span class="tool-card__body">
+                  <strong>Love Language Quiz</strong>
+                  <span>Discover your primary and secondary love languages with self-awareness insights, dialect analysis, and…</span>
+                </span>
+                <span class="tool-card__go" aria-hidden="true">→</span>
+              </a>
+            </article><article class="tool-card">
+              <a href="/name-numerology-calculator/" class="tool-card__link">
+                <span class="tool-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path></svg></span>
+                <span class="tool-card__body">
+                  <strong>Name Numerology Calculator</strong>
+                  <span>Discover the hidden meanings behind your name and understand its influence on your life path,…</span>
+                </span>
+                <span class="tool-card__go" aria-hidden="true">→</span>
+              </a>
+            </article><article class="tool-card">
+              <a href="/running-pace-calculator/" class="tool-card__link">
+                <span class="tool-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path></svg></span>
+                <span class="tool-card__body">
+                  <strong>Running Pace &amp; Race Prediction Calculator</strong>
+                  <span>Calculate your minutes-per-kilometre pace, training zones and predicted 5K to marathon finish times for…</span>
+                </span>
+                <span class="tool-card__go" aria-hidden="true">→</span>
+              </a>
+            </article><article class="tool-card">
+              <a href="/sleep-anxiety-connection-calculator/" class="tool-card__link">
+                <span class="tool-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path></svg></span>
+                <span class="tool-card__body">
+                  <strong>Sleep&amp;ndash;Anxiety Connection Check-in</strong>
+                  <span>See how sleep length, late screens, caffeine and after-hours work feed the bedtime worry loop — with…</span>
+                </span>
+                <span class="tool-card__go" aria-hidden="true">→</span>
+              </a>
+            </article><article class="tool-card">
+              <a href="/stress-level-calculator/" class="tool-card__link">
+                <span class="tool-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path></svg></span>
+                <span class="tool-card__body">
+                  <strong>Stress Level Calculator for Bengaluru</strong>
+                  <span>Reflect on work pressure, finances, sleep and Bengaluru commute time to get a simple stress index and…</span>
+                </span>
+                <span class="tool-card__go" aria-hidden="true">→</span>
+              </a>
+            </article><article class="tool-card">
+              <a href="/sun-exposure-calculator/" class="tool-card__link">
+                <span class="tool-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path></svg></span>
+                <span class="tool-card__body">
+                  <strong>Sun Exposure &amp; Vitamin D Calculator</strong>
+                  <span>Estimate Bengaluru UV index, safe sunburn time and a sensible vitamin-D exposure window by time of day,…</span>
+                </span>
+                <span class="tool-card__go" aria-hidden="true">→</span>
+              </a>
+            </article>
+          </div>
+        </section>
+      <p class="empty-note" id="tools-filter-empty" hidden>No tools in that category.</p>
     </div>
-    <h3 class="tile-heading"><a href="/bangalore-electricity-bill-calculator/" class="stretched" style="color:inherit;">Bengaluru Electricity Bill Calculator</a></h3>
-    <p class="tile-copy">Calculate your accurate BESCOM LT-2(a) bill, track your 200-unit Gruha Jyoti free entitlement buffer, and audit appliance energy usage across Bengaluru.</p>
-  </div><div class="row-end">
-    <span class="mono" style="font-size:0.72rem;color:var(--muted);">MOST USED</span>
-    <a href="/bangalore-electricity-bill-calculator/" class="tile-link">Open tool →</a>
-  </div></article><article class="bento-tile span-5"><div>
-    <div class="tile-top">
-      <div class="tile-icon "><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 10v10h14V10"></path></svg></div>
-      <span class="chip chip--neutral">Bills &amp; Property</span>
-    </div>
-    <h3 class="tile-heading"><a href="/bengaluru-bbmp-property-tax-calculator/" class="stretched" style="color:inherit;">Bengaluru BBMP Property Tax Calculator</a></h3>
-    <p class="tile-copy">Estimate accurate property tax dues under the Unit Area Value (UAV) Self-Assessment System, calculate 24% statutory cesses, check Solid Waste Management.</p>
-  </div><div class="row-end">
-    <span class="mono" style="font-size:0.72rem;color:var(--muted);">LIVE TOOL</span>
-    <a href="/bengaluru-bbmp-property-tax-calculator/" class="tile-link">Open tool →</a>
-  </div></article><article class="bento-tile span-4"><div>
-    <div class="tile-top">
-      <div class="tile-icon tile-icon--sky"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></div>
-      <span class="chip chip--sky">Money &amp; Career</span>
-    </div>
-    <h3 class="tile-heading"><a href="/bangalore-cost-of-living-comparison-calculator/" class="stretched" style="color:inherit;">Bengaluru Cost of Living Calculator</a></h3>
-    <p class="tile-copy">Compare real monthly budgets across Bengaluru&#39;s tech corridors vs. Mumbai, Delhi-NCR, Hyderabad, Pune, Dubai, and global hubs with live purchasing-power.</p>
-  </div><div class="row-end">
-    <span class="mono" style="font-size:0.72rem;color:var(--muted);">LIVE TOOL</span>
-    <a href="/bangalore-cost-of-living-comparison-calculator/" class="tile-link">Open tool →</a>
-  </div></article><article class="bento-tile span-4"><div>
-    <div class="tile-top">
-      <div class="tile-icon tile-icon--sky"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></div>
-      <span class="chip chip--sky">Money &amp; Career</span>
-    </div>
-    <h3 class="tile-heading"><a href="/bangalore-it-job-salary-estimator/" class="stretched" style="color:inherit;">Bengaluru IT Job Salary Estimator</a></h3>
-    <p class="tile-copy">Benchmark realistic gross CTC packages, ESOP grants, and take-home monthly salaries across Product Startups, Global Capability Centers (GCCs), and Tier-1 Big.</p>
-  </div><div class="row-end">
-    <span class="mono" style="font-size:0.72rem;color:var(--muted);">LIVE TOOL</span>
-    <a href="/bangalore-it-job-salary-estimator/" class="tile-link">Open tool →</a>
-  </div></article><article class="bento-tile span-4"><div>
-    <div class="tile-top">
-      <div class="tile-icon "><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 10v10h14V10"></path></svg></div>
-      <span class="chip chip--neutral">Bills &amp; Property</span>
-    </div>
-    <h3 class="tile-heading"><a href="/property-investment-calculator-estimate-your-roi/" class="stretched" style="color:inherit;">Property Investment Calculator - Estimate Your ROI</a></h3>
-    <p class="tile-copy">Estimate ROI on a Bengaluru rental property with EMI, appreciation, rent growth, maintenance, and property tax projections.</p>
-  </div><div class="row-end">
-    <span class="mono" style="font-size:0.72rem;color:var(--muted);">LIVE TOOL</span>
-    <a href="/property-investment-calculator-estimate-your-roi/" class="tile-link">Open tool →</a>
-  </div></article><article class="bento-tile span-4"><div>
-    <div class="tile-top">
-      <div class="tile-icon tile-icon--copper"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18"></path></svg></div>
-      <span class="chip chip--copper">Work &amp; Creative</span>
-    </div>
-    <h3 class="tile-heading"><a href="/visiting-card-maker/" class="stretched" style="color:inherit;">Visiting Card Maker Pro: Design Your Professional Identity For Free</a></h3>
-    <p class="tile-copy">Your first impression, perfected. This guide explores a powerful tool designed to help you create a stunning, professional business card in minutes, with.</p>
-  </div><div class="row-end">
-    <span class="mono" style="font-size:0.72rem;color:var(--muted);">LIVE TOOL</span>
-    <a href="/visiting-card-maker/" class="tile-link">Open tool →</a>
-  </div></article><article class="bento-tile span-4"><div>
-    <div class="tile-top">
-      <div class="tile-icon "><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 10v10h14V10"></path></svg></div>
-      <span class="chip chip--neutral">Bills &amp; Property</span>
-    </div>
-    <h3 class="tile-heading"><a href="/bangalore-home-loan-emi-calculator/" class="stretched" style="color:inherit;">Bangalore Home Loan EMI Calculator</a></h3>
-    <p class="tile-copy">Compare EMIs, total interest and year-by-year amortisation for Bengaluru home, vehicle and education loans — in rupees, with bank-offer comparison.</p>
-  </div><div class="row-end">
-    <span class="mono" style="font-size:0.72rem;color:var(--muted);">LIVE TOOL</span>
-    <a href="/bangalore-home-loan-emi-calculator/" class="tile-link">Open tool →</a>
-  </div></article><article class="bento-tile span-4"><div>
-    <div class="tile-top">
-      <div class="tile-icon tile-icon--sky"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></div>
-      <span class="chip chip--sky">Money &amp; Career</span>
-    </div>
-    <h3 class="tile-heading"><a href="/startup-runway-calculator/" class="stretched" style="color:inherit;">Startup Runway &amp; Burn Rate Calculator</a></h3>
-    <p class="tile-copy">Model cash runway, monthly burn growth and revenue ramp for a Bengaluru startup — from Indiranagar co-working teams to Koramangala SaaS.</p>
-  </div><div class="row-end">
-    <span class="mono" style="font-size:0.72rem;color:var(--muted);">LIVE TOOL</span>
-    <a href="/startup-runway-calculator/" class="tile-link">Open tool →</a>
-  </div></article></div>
-    </section>
-
-    
-
-    <section class="section-gap catalog-section" id="tools-by-category" aria-labelledby="tools-cat-heading">
-      <div class="section-label">
-        <h2 id="tools-cat-heading" class="section-label__title"><span class="section-label__num">02</span>All Tools by Category</h2>
-        <span class="mono">58 tools · 5 categories</span>
-      </div>
-      <div class="catalog-layout">
-        <nav class="catalog-rail" aria-label="Jump to tool category">
-          <a href="#cat-bills-property" class="rail-link" data-rail="bills-property">
-            <span class="mono rail-num">01</span>
-            <span class="rail-label">Bills &amp; Property</span>
-            <span class="mono rail-count">6</span>
-          </a><a href="#cat-money" class="rail-link" data-rail="money">
-            <span class="mono rail-num">02</span>
-            <span class="rail-label">Money &amp; Career</span>
-            <span class="mono rail-count">11</span>
-          </a><a href="#cat-business" class="rail-link" data-rail="business">
-            <span class="mono rail-num">03</span>
-            <span class="rail-label">Business &amp; Ops</span>
-            <span class="mono rail-count">12</span>
-          </a><a href="#cat-work-creative" class="rail-link" data-rail="work-creative">
-            <span class="mono rail-num">04</span>
-            <span class="rail-label">Work &amp; Creative</span>
-            <span class="mono rail-count">18</span>
-          </a><a href="#cat-health-fun" class="rail-link" data-rail="health-fun">
-            <span class="mono rail-num">05</span>
-            <span class="rail-label">Health &amp; Fun</span>
-            <span class="mono rail-count">11</span>
-          </a>
-          <div class="rail-foot mono">FREE · INSTANT · PRIVATE</div>
-        </nav>
-        <div class="catalog-panels">
-          <section class="catalog-panel" id="cat-bills-property" data-cat="bills-property" aria-labelledby="panel-bills-property">
-              <header class="panel-head">
-                <div class="panel-head__top">
-                  <span class="mono panel-idx">01 / 05</span>
-                  <a href="/archive/category-bills-property/" class="tile-link">Category page →</a>
-                </div>
-                <h3 id="panel-bills-property">Bills &amp; Property<span class="mono panel-count">6 tools</span></h3>
-                <p>BESCOM bills, BBMP tax, home loans and property ROI.</p>
-              </header>
-              <div class="panel-grid">
-                <a href="/bangalore-electricity-bill-calculator/" class="tool-tile tool-tile--lead">
-                  <span class="tool-tile__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 10v10h14V10"></path></svg></span>
-                  <span class="tool-tile__body">
-                    <strong>Bengaluru Electricity Bill Calculator</strong>
-                    <span>Calculate your accurate BESCOM LT-2(a) bill, track your 200-unit Gruha Jyoti free entitlement buffer, and audit appliance energy usage across…</span>
-                  </span>
-                  <span class="tool-tile__go" aria-hidden="true">→</span>
-                </a><a href="/bangalore-home-loan-emi-calculator/" class="tool-tile">
-                  <span class="tool-tile__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 10v10h14V10"></path></svg></span>
-                  <span class="tool-tile__body">
-                    <strong>Bangalore Home Loan EMI Calculator</strong>
-                    <span>Compare EMIs, total interest and year-by-year amortisation for Bengaluru home, vehicle and…</span>
-                  </span>
-                  <span class="tool-tile__go" aria-hidden="true">→</span>
-                </a><a href="/bengaluru-bbmp-property-tax-calculator/" class="tool-tile">
-                  <span class="tool-tile__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 10v10h14V10"></path></svg></span>
-                  <span class="tool-tile__body">
-                    <strong>Bengaluru BBMP Property Tax Calculator</strong>
-                    <span>Estimate accurate property tax dues under the Unit Area Value (UAV) Self-Assessment System,…</span>
-                  </span>
-                  <span class="tool-tile__go" aria-hidden="true">→</span>
-                </a><a href="/branded-bill-generator/" class="tool-tile">
-                  <span class="tool-tile__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 10v10h14V10"></path></svg></span>
-                  <span class="tool-tile__body">
-                    <strong>The Branded Bill Generator</strong>
-                    <span>Create, customize, and export professional PDF invoices instantly in your browser with…</span>
-                  </span>
-                  <span class="tool-tile__go" aria-hidden="true">→</span>
-                </a><a href="/property-investment-calculator-estimate-your-roi/" class="tool-tile">
-                  <span class="tool-tile__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 10v10h14V10"></path></svg></span>
-                  <span class="tool-tile__body">
-                    <strong>Property Investment Calculator - Estimate Your ROI</strong>
-                    <span>Estimate ROI on a Bengaluru rental property with EMI, appreciation, rent growth, maintenance,…</span>
-                  </span>
-                  <span class="tool-tile__go" aria-hidden="true">→</span>
-                </a><a href="/rent-vs-buy-calculator/" class="tool-tile">
-                  <span class="tool-tile__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 10v10h14V10"></path></svg></span>
-                  <span class="tool-tile__body">
-                    <strong>Rent Vs. Buy Calculator</strong>
-                    <span>Compare the long-term cost of renting versus buying a home in Bengaluru, accounting for EMI,…</span>
-                  </span>
-                  <span class="tool-tile__go" aria-hidden="true">→</span>
-                </a>
-              </div>
-            </section><section class="catalog-panel" id="cat-money" data-cat="money" aria-labelledby="panel-money">
-              <header class="panel-head">
-                <div class="panel-head__top">
-                  <span class="mono panel-idx">02 / 05</span>
-                  <a href="/archive/category-money/" class="tile-link">Category page →</a>
-                </div>
-                <h3 id="panel-money">Money &amp; Career<span class="mono panel-count">11 tools</span></h3>
-                <p>Salaries, budgets, investments, loans and planning.</p>
-              </header>
-              <div class="panel-grid">
-                <a href="/adsense-revenue-calculator/" class="tool-tile tool-tile--lead">
-                  <span class="tool-tile__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></span>
-                  <span class="tool-tile__body">
-                    <strong>AdSense Revenue Calculator (INR)</strong>
-                    <span>Estimate monthly and annual AdSense earnings in rupees for a Bengaluru city blog, using pageviews, effective Page RPM, fill rate and viewability.</span>
-                  </span>
-                  <span class="tool-tile__go" aria-hidden="true">→</span>
-                </a><a href="/bangalore-cost-of-living-comparison-calculator/" class="tool-tile">
-                  <span class="tool-tile__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></span>
-                  <span class="tool-tile__body">
-                    <strong>Bengaluru Cost of Living Calculator</strong>
-                    <span>Compare real monthly budgets across Bengaluru&#39;s tech corridors vs. Mumbai, Delhi-NCR,…</span>
-                  </span>
-                  <span class="tool-tile__go" aria-hidden="true">→</span>
-                </a><a href="/bangalore-digital-marketing-cost-calculator/" class="tool-tile">
-                  <span class="tool-tile__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></span>
-                  <span class="tool-tile__body">
-                    <strong>Bengaluru Digital Marketing Cost Calculator</strong>
-                    <span>Estimate true monthly agency retainer fees, direct Google/Meta ad spend, expected ROI…</span>
-                  </span>
-                  <span class="tool-tile__go" aria-hidden="true">→</span>
-                </a><a href="/bangalore-financial-goal-planner/" class="tool-tile">
-                  <span class="tool-tile__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></span>
-                  <span class="tool-tile__body">
-                    <strong>Bangalore Financial Goal Planner</strong>
-                    <span>Model SIPs, inflation and corpus for a Bengaluru home, child education or financial freedom -…</span>
-                  </span>
-                  <span class="tool-tile__go" aria-hidden="true">→</span>
-                </a><a href="/bangalore-it-job-salary-estimator/" class="tool-tile">
-                  <span class="tool-tile__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></span>
-                  <span class="tool-tile__body">
-                    <strong>Bengaluru IT Job Salary Estimator</strong>
-                    <span>Benchmark realistic gross CTC packages, ESOP grants, and take-home monthly salaries across…</span>
-                  </span>
-                  <span class="tool-tile__go" aria-hidden="true">→</span>
-                </a><a href="/breakeven-calculator/" class="tool-tile">
-                  <span class="tool-tile__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></span>
-                  <span class="tool-tile__body">
-                    <strong>Breakeven &amp; Margin of Safety Calculator</strong>
-                    <span>Work out how many coffees, seats or orders a Bengaluru business needs to cover rent, payroll…</span>
-                  </span>
-                  <span class="tool-tile__go" aria-hidden="true">→</span>
-                </a><a href="/employee-ctc-cost-estimator/" class="tool-tile">
-                  <span class="tool-tile__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></span>
-                  <span class="tool-tile__body">
-                    <strong>Employee CTC &amp; Cost-to-Company Estimator</strong>
-                    <span>Convert an Indian CTC into the real first-year cost for a Bengaluru team, including EPF,…</span>
-                  </span>
-                  <span class="tool-tile__go" aria-hidden="true">→</span>
-                </a><a href="/loan-prepayment-calculator/" class="tool-tile">
-                  <span class="tool-tile__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></span>
-                  <span class="tool-tile__body">
-                    <strong>Loan Prepayment Calculator</strong>
-                    <span>See how an extra monthly payment or a lump-sum prepayment can cut years and lakhs off your…</span>
-                  </span>
-                  <span class="tool-tile__go" aria-hidden="true">→</span>
-                </a><a href="/personal-finance-dashboard/" class="tool-tile">
-                  <span class="tool-tile__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></span>
-                  <span class="tool-tile__body">
-                    <strong>Personal Finance Dashboard (INR)</strong>
-                    <span>Get a clear Bengaluru monthly budget snapshot — rent, commute, EMIs, SIPs, surplus and…</span>
-                  </span>
-                  <span class="tool-tile__go" aria-hidden="true">→</span>
-                </a><a href="/smart-investment-calculator/" class="tool-tile">
-                  <span class="tool-tile__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></span>
-                  <span class="tool-tile__body">
-                    <strong>Smart SIP &amp; Investment Growth Calculator</strong>
-                    <span>Model monthly SIPs and lump-sum investments in rupees, with inflation-adjusted corpus and a…</span>
-                  </span>
-                  <span class="tool-tile__go" aria-hidden="true">→</span>
-                </a><a href="/startup-runway-calculator/" class="tool-tile">
-                  <span class="tool-tile__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></span>
-                  <span class="tool-tile__body">
-                    <strong>Startup Runway &amp; Burn Rate Calculator</strong>
-                    <span>Model cash runway, monthly burn growth and revenue ramp for a Bengaluru startup — from…</span>
-                  </span>
-                  <span class="tool-tile__go" aria-hidden="true">→</span>
-                </a>
-              </div>
-            </section><section class="catalog-panel" id="cat-business" data-cat="business" aria-labelledby="panel-business">
-              <header class="panel-head">
-                <div class="panel-head__top">
-                  <span class="mono panel-idx">03 / 05</span>
-                  <a href="/archive/category-business/" class="tile-link">Category page →</a>
-                </div>
-                <h3 id="panel-business">Business &amp; Ops<span class="mono panel-count">12 tools</span></h3>
-                <p>Pricing, inventory, marketing ROI, payroll and growth.</p>
-              </header>
-              <div class="panel-grid">
-                <a href="/b2b-marketing-budget-calculator/" class="tool-tile tool-tile--lead">
-                  <span class="tool-tile__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></span>
-                  <span class="tool-tile__body">
-                    <strong>B2B Marketing Budget Calculator</strong>
-                    <span>Work backwards from your annual revenue target to a monthly marketing budget, lead requirement and channel split for a Bengaluru B2B team.</span>
-                  </span>
-                  <span class="tool-tile__go" aria-hidden="true">→</span>
-                </a><a href="/business-growth-calculator/" class="tool-tile">
-                  <span class="tool-tile__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></span>
-                  <span class="tool-tile__body">
-                    <strong>Business Growth &amp; Revenue Projection Calculator</strong>
-                    <span>Measure month-on-month and annualised growth, then project monthly revenue under base and…</span>
-                  </span>
-                  <span class="tool-tile__go" aria-hidden="true">→</span>
-                </a><a href="/business-loan-comparison-calculator/" class="tool-tile">
-                  <span class="tool-tile__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></span>
-                  <span class="tool-tile__body">
-                    <strong>Business Loan Comparison Calculator</strong>
-                    <span>Compare bank, NBFC and fintech business loan offers in rupees — EMI, total interest, processing…</span>
-                  </span>
-                  <span class="tool-tile__go" aria-hidden="true">→</span>
-                </a><a href="/business-loans-eligibility-calculator/" class="tool-tile">
-                  <span class="tool-tile__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></span>
-                  <span class="tool-tile__body">
-                    <strong>Business Loan Eligibility Estimator</strong>
-                    <span>Check how turnover, profit, DSCR, CIBIL and GST/ITR filings shape the unsecured business loan…</span>
-                  </span>
-                  <span class="tool-tile__go" aria-hidden="true">→</span>
-                </a><a href="/dynamic-pricing-simulator/" class="tool-tile">
-                  <span class="tool-tile__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></span>
-                  <span class="tool-tile__body">
-                    <strong>Dynamic Pricing &amp; Elasticity Simulator</strong>
-                    <span>See how a 5–25% price change affects demand, units and monthly contribution for a Bengaluru…</span>
-                  </span>
-                  <span class="tool-tile__go" aria-hidden="true">→</span>
-                </a><a href="/economic-order-quantity-finder/" class="tool-tile">
-                  <span class="tool-tile__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></span>
-                  <span class="tool-tile__body">
-                    <strong>Economic Order Quantity (EOQ) Finder</strong>
-                    <span>Find the order size that minimises ordering and storage costs for your Bengaluru shop, cafe or…</span>
-                  </span>
-                  <span class="tool-tile__go" aria-hidden="true">→</span>
-                </a><a href="/equipment-roi-calculator/" class="tool-tile">
-                  <span class="tool-tile__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></span>
-                  <span class="tool-tile__body">
-                    <strong>Equipment ROI &amp; Payback Calculator</strong>
-                    <span>Check whether a commercial espresso machine, laptop or solar backup earns back its cost —…</span>
-                  </span>
-                  <span class="tool-tile__go" aria-hidden="true">→</span>
-                </a><a href="/inventory-holding-cost-calculator/" class="tool-tile">
-                  <span class="tool-tile__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></span>
-                  <span class="tool-tile__body">
-                    <strong>Inventory Holding Cost Calculator</strong>
-                    <span>Uncover the true annual cost of stock sitting on your shelves — storage, capital, shrinkage and…</span>
-                  </span>
-                  <span class="tool-tile__go" aria-hidden="true">→</span>
-                </a><a href="/marketing-roi-analyzer/" class="tool-tile">
-                  <span class="tool-tile__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></span>
-                  <span class="tool-tile__body">
-                    <strong>Marketing ROI &amp; ROAS Analyzer</strong>
-                    <span>Turn ad spend, leads, conversion and margin into ROI, ROAS, CPL and CAC — built for Bengaluru…</span>
-                  </span>
-                  <span class="tool-tile__go" aria-hidden="true">→</span>
-                </a><a href="/overtime-cost-predictor/" class="tool-tile">
-                  <span class="tool-tile__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></span>
-                  <span class="tool-tile__body">
-                    <strong>Overtime Cost Predictor</strong>
-                    <span>Model the budget impact of extra project hours for a Bengaluru team — with hourly rates,…</span>
-                  </span>
-                  <span class="tool-tile__go" aria-hidden="true">→</span>
-                </a><a href="/pto-accrual-calculator/" class="tool-tile">
-                  <span class="tool-tile__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></span>
-                  <span class="tool-tile__body">
-                    <strong>Leave (PTO) Accrual &amp; Encashment Calculator</strong>
-                    <span>Track earned leave accrual, carry-forward, available balance and indicative encashment value…</span>
-                  </span>
-                  <span class="tool-tile__go" aria-hidden="true">→</span>
-                </a><a href="/working-capital-loan-calculator/" class="tool-tile">
-                  <span class="tool-tile__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></span>
-                  <span class="tool-tile__body">
-                    <strong>Working Capital &amp; Cash-Credit Gap Calculator</strong>
-                    <span>Find how much working capital your Bengaluru business needs, how much cash already covers it,…</span>
-                  </span>
-                  <span class="tool-tile__go" aria-hidden="true">→</span>
-                </a>
-              </div>
-            </section><section class="catalog-panel" id="cat-work-creative" data-cat="work-creative" aria-labelledby="panel-work-creative">
-              <header class="panel-head">
-                <div class="panel-head__top">
-                  <span class="mono panel-idx">04 / 05</span>
-                  <a href="/archive/category-work-creative/" class="tile-link">Category page →</a>
-                </div>
-                <h3 id="panel-work-creative">Work &amp; Creative<span class="mono panel-count">18 tools</span></h3>
-                <p>SEO, timers, flashcards, converters, cards and design.</p>
-              </header>
-              <div class="panel-grid">
-                <a href="/bangalore-it-resume-builder/" class="tool-tile tool-tile--lead">
-                  <span class="tool-tile__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18"></path></svg></span>
-                  <span class="tool-tile__body">
-                    <strong>Bengaluru IT Resume Builder</strong>
-                    <span>Build a clean, single-column ATS-friendly resume for Bengaluru tech roles with live preview, IT skill presets and one-click PDF export.</span>
-                  </span>
-                  <span class="tool-tile__go" aria-hidden="true">→</span>
-                </a><a href="/bangalore-meme-generator/" class="tool-tile">
-                  <span class="tool-tile__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18"></path></svg></span>
-                  <span class="tool-tile__body">
-                    <strong>Bengaluru Meme Generator</strong>
-                    <span>Make shareable Bengaluru memes about traffic, the first rain, Namma Metro and filter coffee —…</span>
-                  </span>
-                  <span class="tool-tile__go" aria-hidden="true">→</span>
-                </a><a href="/branded-upi-qr-generator/" class="tool-tile">
-                  <span class="tool-tile__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18"></path></svg></span>
-                  <span class="tool-tile__body">
-                    <strong>Branded UPI &amp; Business QR Code Generator</strong>
-                    <span>Create a custom UPI payment QR or branded link QR for your Bengaluru shop, cafe or studio —…</span>
-                  </span>
-                  <span class="tool-tile__go" aria-hidden="true">→</span>
-                </a><a href="/email-signature-designer/" class="tool-tile">
-                  <span class="tool-tile__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18"></path></svg></span>
-                  <span class="tool-tile__body">
-                    <strong>Email Signature Designer</strong>
-                    <span>Create a clean, email-client-safe HTML signature for Bengaluru IT, sales and consulting roles —…</span>
-                  </span>
-                  <span class="tool-tile__go" aria-hidden="true">→</span>
-                </a><a href="/faq-schema-generator/" class="tool-tile">
-                  <span class="tool-tile__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18"></path></svg></span>
-                  <span class="tool-tile__body">
-                    <strong>FAQ Schema Generator (JSON-LD)</strong>
-                    <span>Turn your Bengaluru neighbourhood, property tax or how-to FAQs into valid FAQPage structured…</span>
-                  </span>
-                  <span class="tool-tile__go" aria-hidden="true">→</span>
-                </a><a href="/flashcard-master/" class="tool-tile">
-                  <span class="tool-tile__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18"></path></svg></span>
-                  <span class="tool-tile__body">
-                    <strong>Flashcard Master</strong>
-                    <span>Revise Bengaluru geography, IT interview fundamentals and Indian finance with flip cards,…</span>
-                  </span>
-                  <span class="tool-tile__go" aria-hidden="true">→</span>
-                </a><a href="/google-business-profile-checklist/" class="tool-tile">
-                  <span class="tool-tile__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18"></path></svg></span>
-                  <span class="tool-tile__body">
-                    <strong>Google Business Profile Checklist for Bengaluru</strong>
-                    <span>An interactive, neighbourhood-ready Local SEO checklist to help Bengaluru shops, cafes and…</span>
-                  </span>
-                  <span class="tool-tile__go" aria-hidden="true">→</span>
-                </a><a href="/habit-tracker/" class="tool-tile">
-                  <span class="tool-tile__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18"></path></svg></span>
-                  <span class="tool-tile__body">
-                    <strong>7-Day Habit Tracker</strong>
-                    <span>Build steady Bengaluru routines — morning walks, sleep, hydration and metro days — with a…</span>
-                  </span>
-                  <span class="tool-tile__go" aria-hidden="true">→</span>
-                </a><a href="/instagram-seo-checklist/" class="tool-tile">
-                  <span class="tool-tile__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18"></path></svg></span>
-                  <span class="tool-tile__body">
-                    <strong>Instagram SEO Checklist for Bengaluru</strong>
-                    <span>Make your Bengaluru cafe, studio or creator profile easier to discover with a local-first…</span>
-                  </span>
-                  <span class="tool-tile__go" aria-hidden="true">→</span>
-                </a><a href="/linkedin-seo-checklist/" class="tool-tile">
-                  <span class="tool-tile__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18"></path></svg></span>
-                  <span class="tool-tile__body">
-                    <strong>LinkedIn SEO Mastery Checklist</strong>
-                    <span>A 20-point checklist to make your Bengaluru tech profile show up in recruiter searches and…</span>
-                  </span>
-                  <span class="tool-tile__go" aria-hidden="true">→</span>
-                </a><a href="/markdown-to-html-converter/" class="tool-tile">
-                  <span class="tool-tile__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18"></path></svg></span>
-                  <span class="tool-tile__body">
-                    <strong>Markdown to HTML Converter</strong>
-                    <span>Draft Bengaluru guides and tool FAQs in Markdown and get clean, safe HTML with live preview —…</span>
-                  </span>
-                  <span class="tool-tile__go" aria-hidden="true">→</span>
-                </a><a href="/pomodoro-timer/" class="tool-tile">
-                  <span class="tool-tile__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18"></path></svg></span>
-                  <span class="tool-tile__body">
-                    <strong>Pomodoro Focus Timer</strong>
-                    <span>Protect deep-work blocks between Bengaluru meetings and commutes with a clean focus/break…</span>
-                  </span>
-                  <span class="tool-tile__go" aria-hidden="true">→</span>
-                </a><a href="/sitemap-generator/" class="tool-tile">
-                  <span class="tool-tile__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18"></path></svg></span>
-                  <span class="tool-tile__body">
-                    <strong>XML Sitemap Generator</strong>
-                    <span>Turn a list of page paths into a clean, ready-to-upload sitemap.xml for your Bengaluru blog,…</span>
-                  </span>
-                  <span class="tool-tile__go" aria-hidden="true">→</span>
-                </a><a href="/timezone-overlap-finder/" class="tool-tile">
-                  <span class="tool-tile__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18"></path></svg></span>
-                  <span class="tool-tile__body">
-                    <strong>IST Timezone Overlap Finder</strong>
-                    <span>Find the exact hours when your Bengaluru team and US, UK, EU or APAC clients are both online —…</span>
-                  </span>
-                  <span class="tool-tile__go" aria-hidden="true">→</span>
-                </a><a href="/typing-speed-test/" class="tool-tile">
-                  <span class="tool-tile__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18"></path></svg></span>
-                  <span class="tool-tile__body">
-                    <strong>Typing Speed Test (WPM)</strong>
-                    <span>Measure words-per-minute and accuracy against Bengaluru-themed passages — metro, filter coffee…</span>
-                  </span>
-                  <span class="tool-tile__go" aria-hidden="true">→</span>
-                </a><a href="/vibrant-color-palette-generator/" class="tool-tile">
-                  <span class="tool-tile__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18"></path></svg></span>
-                  <span class="tool-tile__body">
-                    <strong>Vibrant Color Palette Generator</strong>
-                    <span>Generate harmonious color palettes in analogous, monochromatic, triadic, complementary, and…</span>
-                  </span>
-                  <span class="tool-tile__go" aria-hidden="true">→</span>
-                </a><a href="/visiting-card-maker/" class="tool-tile">
-                  <span class="tool-tile__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18"></path></svg></span>
-                  <span class="tool-tile__body">
-                    <strong>Visiting Card Maker Pro: Design Your Professional Identity For Free</strong>
-                    <span>Your first impression, perfected. This guide explores a powerful tool designed to help you…</span>
-                  </span>
-                  <span class="tool-tile__go" aria-hidden="true">→</span>
-                </a><a href="/youtube-seo-checklist/" class="tool-tile">
-                  <span class="tool-tile__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18"></path></svg></span>
-                  <span class="tool-tile__body">
-                    <strong>YouTube SEO Checklist for Bengaluru Creators</strong>
-                    <span>A practical, neighbourhood-ready video optimisation checklist for Bengaluru food, travel, tech…</span>
-                  </span>
-                  <span class="tool-tile__go" aria-hidden="true">→</span>
-                </a>
-              </div>
-            </section><section class="catalog-panel" id="cat-health-fun" data-cat="health-fun" aria-labelledby="panel-health-fun">
-              <header class="panel-head">
-                <div class="panel-head__top">
-                  <span class="mono panel-idx">05 / 05</span>
-                  <a href="/archive/category-health-fun/" class="tile-link">Category page →</a>
-                </div>
-                <h3 id="panel-health-fun">Health &amp; Fun<span class="mono panel-count">11 tools</span></h3>
-                <p>BMI, dosha, stress, sleep, quizzes and love games.</p>
-              </header>
-              <div class="panel-grid">
-                <a href="/ayurvedic-dosha-assessment/" class="tool-tile tool-tile--lead">
-                  <span class="tool-tile__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path></svg></span>
-                  <span class="tool-tile__body">
-                    <strong>Ayurvedic Body Type (Dosha) Assessment</strong>
-                    <span>Explore your Vata, Pitta and Kapha tendencies with a 12-question wellness reflection shaped around Bengaluru climate, food and daily rhythms.</span>
-                  </span>
-                  <span class="tool-tile__go" aria-hidden="true">→</span>
-                </a><a href="/bmi-calculator/" class="tool-tile">
-                  <span class="tool-tile__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path></svg></span>
-                  <span class="tool-tile__body">
-                    <strong>BMI Calculator (Asian-Indian Cutoffs)</strong>
-                    <span>Calculate BMI with Asian-Indian and WHO reference bands, healthy weight range and distance to…</span>
-                  </span>
-                  <span class="tool-tile__go" aria-hidden="true">→</span>
-                </a><a href="/bmr-tdee-calculator/" class="tool-tile">
-                  <span class="tool-tile__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path></svg></span>
-                  <span class="tool-tile__body">
-                    <strong>BMR &amp; TDEE Calculator (kcal)</strong>
-                    <span>Estimate your resting metabolic rate, daily calorie burn and goal-based macro targets with…</span>
-                  </span>
-                  <span class="tool-tile__go" aria-hidden="true">→</span>
-                </a><a href="/flames-calculator/" class="tool-tile">
-                  <span class="tool-tile__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path></svg></span>
-                  <span class="tool-tile__body">
-                    <strong>FLAMES Calculator: Love &amp; Friendship Name Test Online</strong>
-                    <span>Free FLAMES calculator: enter two names to see Friendship, Love, Affection, Marriage, Enemy or…</span>
-                  </span>
-                  <span class="tool-tile__go" aria-hidden="true">→</span>
-                </a><a href="/he-loves-me-he-loves-me-not-game/" class="tool-tile">
-                  <span class="tool-tile__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path></svg></span>
-                  <span class="tool-tile__body">
-                    <strong>He Loves Me, He Loves Me Not Game</strong>
-                    <span>Do you remember the nostalgia of sitting in a garden, picking a flower, and plucking its petals…</span>
-                  </span>
-                  <span class="tool-tile__go" aria-hidden="true">→</span>
-                </a><a href="/love-language-quiz/" class="tool-tile">
-                  <span class="tool-tile__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path></svg></span>
-                  <span class="tool-tile__body">
-                    <strong>Love Language Quiz</strong>
-                    <span>Discover your primary and secondary love languages with self-awareness insights, dialect…</span>
-                  </span>
-                  <span class="tool-tile__go" aria-hidden="true">→</span>
-                </a><a href="/name-numerology-calculator/" class="tool-tile">
-                  <span class="tool-tile__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path></svg></span>
-                  <span class="tool-tile__body">
-                    <strong>Name Numerology Calculator</strong>
-                    <span>Discover the hidden meanings behind your name and understand its influence on your life path,…</span>
-                  </span>
-                  <span class="tool-tile__go" aria-hidden="true">→</span>
-                </a><a href="/running-pace-calculator/" class="tool-tile">
-                  <span class="tool-tile__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path></svg></span>
-                  <span class="tool-tile__body">
-                    <strong>Running Pace &amp; Race Prediction Calculator</strong>
-                    <span>Calculate your minutes-per-kilometre pace, training zones and predicted 5K to marathon finish…</span>
-                  </span>
-                  <span class="tool-tile__go" aria-hidden="true">→</span>
-                </a><a href="/sleep-anxiety-connection-calculator/" class="tool-tile">
-                  <span class="tool-tile__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path></svg></span>
-                  <span class="tool-tile__body">
-                    <strong>Sleep&amp;ndash;Anxiety Connection Check-in</strong>
-                    <span>See how sleep length, late screens, caffeine and after-hours work feed the bedtime worry loop —…</span>
-                  </span>
-                  <span class="tool-tile__go" aria-hidden="true">→</span>
-                </a><a href="/stress-level-calculator/" class="tool-tile">
-                  <span class="tool-tile__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path></svg></span>
-                  <span class="tool-tile__body">
-                    <strong>Stress Level Calculator for Bengaluru</strong>
-                    <span>Reflect on work pressure, finances, sleep and Bengaluru commute time to get a simple stress…</span>
-                  </span>
-                  <span class="tool-tile__go" aria-hidden="true">→</span>
-                </a><a href="/sun-exposure-calculator/" class="tool-tile">
-                  <span class="tool-tile__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path></svg></span>
-                  <span class="tool-tile__body">
-                    <strong>Sun Exposure &amp; Vitamin D Calculator</strong>
-                    <span>Estimate Bengaluru UV index, safe sunburn time and a sensible vitamin-D exposure window by time…</span>
-                  </span>
-                  <span class="tool-tile__go" aria-hidden="true">→</span>
-                </a>
-              </div>
-            </section>
-        </div>
-      </div>
-    </section>
   </div>
   </main>
   <footer class="site-footer">
