@@ -592,7 +592,12 @@
       .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.35rem; }
       .footer-links a { font-size: var(--fs-sm); color: var(--muted); min-height: 32px; display: inline-flex; align-items: center; }
       .footer-links a:hover { color: var(--accent); }
-      .footer-socials a { font-size: var(--fs-xs); }
+      .footer-socials { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+      .footer-socials a { display: grid; place-items: center; width: 36px; height: 36px; min-height: 36px;
+        border: 1px solid var(--line); border-radius: 50%; background: var(--bg-surface-2);
+        color: var(--ink-2); transition: border-color 150ms var(--ease), background 150ms var(--ease), color 150ms var(--ease), transform 150ms var(--ease); }
+      .footer-socials a:hover { border-color: var(--accent-b); background: var(--accent-s); color: var(--accent); transform: translateY(-2px); }
+      .footer-socials svg { width: 16px; height: 16px; }
       .footer-bottom { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid var(--line); font-size: var(--fs-xs); color: var(--muted); }
       .footer-bottom a { color: var(--accent); text-decoration: none; font-weight: 600; }
       .footer-bottom a:hover { text-decoration: underline; }
