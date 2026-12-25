@@ -5,27 +5,24 @@ import { archiveCard, shortTitle, isoCover } from './cards.js';
 const GROUP_LABEL = id => (SITE.toolGroups.find(g => g.id === id) || {}).label || 'Tool';
 const BOLT = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path></svg>';
 const ICON_BY_GROUP = {
-  'bills-tax': BOLT,
+  'bills-property': '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 10v10h14V10"></path></svg>',
   money: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>',
-  property: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 10v10h14V10"></path></svg>',
-  creative: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18"></path></svg>',
-  fun: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"></path></svg>',
-  wellness: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="2 12 6 12 9 5 13 19 16 12 22 12"></polyline></svg>',
-  productivity: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15 14"></polyline></svg>',
-  business: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>'
+  business: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>',
+  'work-creative': '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18"></path></svg>',
+  'health-fun': BOLT
 };
-const TONE_BY_GROUP = { 'bills-tax': 'teal', money: 'sky', property: 'slate', creative: 'copper', fun: 'copper', wellness: 'teal', productivity: 'sky', business: 'slate' };
-const ICON_CLASS = { 'bills-tax': '', money: 'tile-icon--sky', property: 'tile-icon--neutral', creative: 'tile-icon--copper', fun: 'tile-icon--copper', wellness: '', productivity: 'tile-icon--sky', business: 'tile-icon--neutral' };
+const TONE_BY_GROUP = { 'bills-property': 'teal', money: 'sky', business: 'slate', 'work-creative': 'copper', 'health-fun': 'copper' };
+const ICON_CLASS = { 'bills-property': '', money: 'tile-icon--sky', business: 'tile-icon--neutral', 'work-creative': 'tile-icon--copper', 'health-fun': 'tile-icon--copper' };
 
 /** Data-driven featured bento: add slugs to SITE.featuredSlugs to promote new tools. */
 function featuredTile(tool, index) {
   const span = index === 0 ? 'span-7' : index === 1 ? 'span-5' : 'span-4';
   const href = '/' + tool.slug + '/';
-  const tone = TONE_BY_GROUP[tool.group] || 'teal';
+  const tone = TONE_BY_GROUP[tool.category] || 'teal';
   return `<article class="bento-tile ${span}"><div>
     <div class="tile-top">
-      <div class="tile-icon ${ICON_CLASS[tool.group] || ''}">${ICON_BY_GROUP[tool.group] || ICON_BY_GROUP['bills-tax']}</div>
-      <span class="chip${tone === 'copper' ? ' chip--copper' : tone === 'sky' ? ' chip--sky' : ' chip--neutral'}">${esc(GROUP_LABEL(tool.group))}</span>
+      <div class="tile-icon ${ICON_CLASS[tool.category] || ''}">${ICON_BY_GROUP[tool.category] || ICON_BY_GROUP['bills-property']}</div>
+      <span class="chip${tone === 'copper' ? ' chip--copper' : tone === 'sky' ? ' chip--sky' : ' chip--neutral'}">${esc(GROUP_LABEL(tool.category))}</span>
     </div>
     <h3 class="tile-heading"><a href="${href}" class="stretched" style="color:inherit;">${esc(shortTitle(tool.title))}</a></h3>
     <p class="tile-copy">${esc(tool.description)}</p>
@@ -37,7 +34,7 @@ function featuredTile(tool, index) {
 
 /** Filterable, searchable catalog — scales automatically as tools are added to src/content/. */
 function toolCatalog(tools) {
-  const groups = SITE.toolGroups.filter(g => g.id === 'all' || tools.some(t => t.group === g.id));
+  const groups = SITE.toolGroups.filter(g => g.id === 'all' || tools.some(t => t.category === g.id));
   return `<section class="section-gap" id="tool-catalog" aria-labelledby="catalog-heading">
     <div class="section-label">
       <h2 id="catalog-heading" class="section-label__title"><span class="section-label__num">02</span>All Tools</h2>
@@ -64,7 +61,7 @@ function toolCatalog(tools) {
         </div>
       </div>
       <div class="archive-grid" id="tool-grid">
-        ${tools.map((p, i) => `<div data-group="${esc(p.group)}" data-search="${esc((p.shortTitle + ' ' + p.description + ' ' + GROUP_LABEL(p.group)).toLowerCase())}">${archiveCard(p, i)}</div>`).join('')}
+        ${tools.map((p, i) => `<div data-group="${esc(p.category)}" data-search="${esc((p.shortTitle + ' ' + p.description + ' ' + GROUP_LABEL(p.category)).toLowerCase())}">${archiveCard(p, i)}</div>`).join('')}
       </div>
       <p class="empty-note" id="tool-empty" hidden>No tools match that filter. Try another group or search term.</p>
     </div>

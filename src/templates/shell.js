@@ -82,18 +82,32 @@ function graphJsonLd(page, href) {
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
 }
 
-function navDropdown(n) {
+function navDropdown(n, catalog) {
   const cats = navCategories(n.menu);
-  const allLabel = n.menu === 'tools' ? 'Browse all tools' : 'Browse all articles';
+  if (n.menu === 'tools') {
+    const tools = catalog.filter(p => p.kind === 'tool');
+    return `<div class="nav-dropdown nav-dropdown--mega" id="nav-drop-tools" role="menu" aria-label="Tool categories and tools">
+      <a href="${n.href}" class="nav-drop-all" role="menuitem">Browse all ${tools.length} tools by category →</a>
+      <div class="mega-grid">
+        ${cats.map(c => {
+          const list = tools.filter(t => t.category === c.id);
+          return `<div class="mega-col">
+            <a href="${categoryHref(c.id)}" class="mega-head" role="menuitem">${esc(c.label)} <span>${list.length}</span></a>
+            <ul>${list.map(t => `<li><a href="/${t.slug}/" role="menuitem" title="${esc(t.shortTitle)}">${esc(t.shortTitle)}</a></li>`).join('')}</ul>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>`;
+  }
   return `<div class="nav-dropdown" id="nav-drop-${esc(n.menu)}" role="menu" aria-label="${esc(n.label)}">
-    <a href="${n.href}" class="nav-drop-all" role="menuitem">${allLabel} →</a>
+    <a href="${n.href}" class="nav-drop-all" role="menuitem">Browse all articles →</a>
     <div class="nav-drop-grid">
       ${cats.map(c => `<a href="${categoryHref(c.id)}" class="nav-drop-link" role="menuitem">${esc(c.label)}</a>`).join('')}
     </div>
   </div>`;
 }
 
-export function navbar(activeHref) {
+export function navbar(activeHref, catalog = []) {
   const catMatch = activeHref.match(/^\/archive\/category-([a-z0-9-]+)\/$/);
   const activeCat = catMatch ? catMatch[1] : '';
   const isActive = n => {
@@ -111,7 +125,7 @@ export function navbar(activeHref) {
         <span class="sliding-pill" id="nav-indicator" aria-hidden="true"></span>
         ${SITE.nav.map(n => `<div class="nav-item">
           <a href="${n.href}" class="nav-pill"${isActive(n) ? ' aria-current="page"' : ''}${n.menu ? ' aria-haspopup="true" aria-expanded="false" aria-controls="nav-drop-' + esc(n.menu) + '"' : ''}>${esc(n.label)}${n.menu ? '<svg class="nav-caret" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>' : ''}</a>
-          ${n.menu ? navDropdown(n) : ''}
+          ${n.menu ? navDropdown(n, catalog) : ''}
         </div>`).join('')}
       </nav>
       <div class="nav-actions">
@@ -176,7 +190,16 @@ function dock(activeHref) {
   </div>`;
 }
 
-const DIALOGS = `<div id="toast" class="toast" role="status" aria-live="polite"></div>
+function dialogs(catalog = []) {
+  const tools = catalog.filter(p => p.kind === 'tool');
+  const toolSections = navCategories('tools').map(c => {
+    const list = tools.filter(t => t.category === c.id);
+    return `<details class="sheet-cat">
+      <summary>${esc(c.label)} <span class="mono">${list.length} tools</span></summary>
+      <ul>${list.map(t => `<li><a href="/${t.slug}/">${esc(t.shortTitle)}</a></li>`).join('')}</ul>
+    </details>`;
+  }).join('');
+  return `<div id="toast" class="toast" role="status" aria-live="polite"></div>
 <dialog id="cmd-dialog" class="cmd-dialog" aria-label="Quick search">
   <form method="dialog">
     <div class="field"><label class="field-label" for="cmd-input">Search tools &amp; guides (Esc to close)</label>
@@ -188,7 +211,10 @@ const DIALOGS = `<div id="toast" class="toast" role="status" aria-live="polite">
 <dialog id="menu-dialog" class="sheet-dialog" aria-label="Navigation menu">
   <div class="row-between"><strong style="font-family:var(--f-display); font-size:1.1rem;">Navigate</strong>
     <button type="button" class="icon-pill" id="close-menu" aria-label="Close menu">✕</button></div>
-  ${SITE.nav.map(n => n.menu ? `<div class="sheet-group">
+  ${SITE.nav.map(n => n.menu === 'tools' ? `<div class="sheet-group">
+    <a href="${n.href}" class="sheet-link"><span>${esc(n.label)}</span><span>→</span></a>
+    <div class="sheet-cats">${toolSections}</div>
+  </div>` : n.menu ? `<div class="sheet-group">
     <a href="${n.href}" class="sheet-link"><span>${esc(n.label)}</span><span>→</span></a>
     <div class="sheet-subgrid" aria-label="${esc(n.label)} list">
       ${navCategories(n.menu).map(c => `<a href="${categoryHref(c.id)}" class="sheet-sub">${esc(c.label)}</a>`).join('')}
@@ -196,8 +222,9 @@ const DIALOGS = `<div id="toast" class="toast" role="status" aria-live="polite">
   </div>` : `<ul class="sheet-nav"><li><a href="${n.href}" class="sheet-link"><span>${esc(n.label)}</span><span>→</span></a></li></ul>`).join('')}
   <ul class="sheet-nav"><li><a href="/archive/" class="sheet-link"><span>Full archive</span><span>→</span></a></li></ul>
 </dialog>`;
+}
 
-export function documentShell({ page, href, bodyHtml, pageCss = '', pageJs = '', vendor = [] }) {
+export function documentShell({ page, href, bodyHtml, pageCss = '', pageJs = '', vendor = [], catalog = [] }) {
   const canonical = SITE.canonicalOrigin + href;
   const title = esc(page.title || SITE.name);
   const desc = esc(page.description || SITE.description);
@@ -248,13 +275,13 @@ ${pageCss ? `<style>\n${pageCss}\n</style>` : ''}
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
-  ${navbar(href)}
+  ${navbar(href, catalog)}
   <main id="main" class="main-area bv-page-main">
     ${bodyHtml}
   </main>
   ${footer(href)}
   ${dock(href)}
-  ${DIALOGS}
+  ${dialogs(catalog)}
   <script src="/assets/js/search-index.js"></script>
   <script src="/assets/js/site.js"></script>
   ${SITE.ads.enabled && SITE.ads.client ? `<script src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${esc(SITE.ads.client)}"

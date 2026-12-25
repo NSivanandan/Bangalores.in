@@ -17,7 +17,7 @@ dist/         safe preview output (`npm run build`)
 
 **Single source of truth:** `src/content/` holds only page-specific markup, scoped CSS (`@layer components`) and app JS. Shared chrome, metadata, canonical/OG/Twitter tags, JSON-LD `@graph`, navigation, footer, dock and dialogs come from `src/templates/`. Nothing in `src/content/` repeats the design system CSS.
 
-**Categories & navigation:** every tool declares `group:` and `category:` matching one of the eight `SITE.toolGroups` ids in `src/config.js`; articles use the remaining `SITE.categories` ids. `/tools/` shows all tool categories, `/articles/` lists articles, and `/archive/category-<id>/` is the canonical category archive. The top menu and bottom dock use `Tool Categories` and `Articles`; the "Related on Bangalore Vibe" section on each detail page suggests same-category items first.
+**Categories & navigation:** all 58 tools are organized into exactly **5 categories** (`bills-property`, `money`, `business`, `work-creative`, `health-fun` — defined in `SITE.toolGroups` in `src/config.js`). Each tool's `category:` matches one of them; the finer `group:` tag maps via `SITE.groupToCategory` during import. The `Tool Categories` menu dropdown lists every tool under its category, as does `/tools/`; the mobile menu uses expandable category lists. `/articles/` lists articles, `/archive/category-<id>/` is the canonical category archive, and "Related on Bangalore Vibe" suggests same-category tools first.
 
 ## Commands
 

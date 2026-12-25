@@ -20,8 +20,8 @@ export function isoCover(tone = 'teal', variant = 0) {
 }
 
 const TONE_BY_CAT = {
-  'bills-tax': 'teal', money: 'sky', property: 'slate', creative: 'copper',
-  fun: 'copper', wellness: 'teal', productivity: 'sky', business: 'slate',
+  'bills-property': 'teal', money: 'sky', business: 'slate',
+  'work-creative': 'copper', 'health-fun': 'teal',
   history: 'copper', civic: 'sky', culture: 'copper', lifestyle: 'slate', about: 'teal'
 };
 const LABEL_BY_CAT = Object.fromEntries(SITE.categories.map(c => [c.id, c.label]));

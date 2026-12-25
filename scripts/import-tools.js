@@ -132,7 +132,9 @@ function importFile(slug, htmlFile, extra = []) {
              .replace(/class="main-area bv-page-main"/g, 'class="imported-tool-root"')
              .trim();
 
-  const fm = `<!--\ntitle: ${title}\ndescription: ${description}\nkind: tool\ncategory: tools\ngroup: ${inferGroup(key, title)}\nfeatured: false${vendor.size ? '\nvendor: ' + [...vendor].join(' ') : ''}\n-->\n`;
+  const group = inferGroup(key, title);
+  const category = SITE.groupToCategory[group] || 'money';
+  const fm = `<!--\ntitle: ${title}\ndescription: ${description}\nkind: tool\ncategory: ${category}\ngroup: ${group}\nfeatured: false${vendor.size ? '\nvendor: ' + [...vendor].join(' ') : ''}\n-->\n`;
   fs.writeFileSync(path.join(OUT, key + '.html'), fm + html + '\n', 'utf8');
 
   const css = styles.map(flattenCss).filter(Boolean).join('\n');

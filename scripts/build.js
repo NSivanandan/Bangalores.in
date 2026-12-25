@@ -123,7 +123,7 @@ const pages = [
 
 for (const p of pages) {
   const rel = p.href === '/' ? 'index.html' : p.href.replace(/^\//, '') + 'index.html';
-  emit(rel, documentShell({ page: p, href: p.href, bodyHtml: p.html }));
+  emit(rel, documentShell({ page: p, href: p.href, bodyHtml: p.html, catalog }));
 }
 
 for (const p of catalog) {
@@ -132,7 +132,7 @@ for (const p of catalog) {
   const doc = documentShell({
     page: { title: p.title + ' — ' + SITE.name, description: p.description, kind: p.kind,
             faqs: extractFaqs(p.bodyHtml), person: p.isPerson },
-    href, bodyHtml, pageCss: p.pageCss, pageJs: p.pageJs, vendor: p.vendor
+    href, bodyHtml, pageCss: p.pageCss, pageJs: p.pageJs, vendor: p.vendor, catalog
   });
   emit(`${p.slug}/index.html`, doc);
 }

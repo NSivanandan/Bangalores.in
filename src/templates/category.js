@@ -51,6 +51,21 @@ export function renderCategory({ kind, categoryId, catalog }) {
   </div>`
       : '';
 
+  const groupedTools = isTools ? `<div class="cat-sections">
+    ${SITE.toolGroups.filter(g => g.id !== 'all').map(g => {
+      const list = items.filter(p => p.category === g.id);
+      return `<section class="cat-section" aria-labelledby="cat-${esc(g.id)}">
+        <div class="section-label">
+          <h2 id="cat-${esc(g.id)}" class="section-label__title"><span class="section-label__num">${list.length}</span>${esc(g.label)}</h2>
+          <a href="${categoryHref(g.id)}" class="tile-link">Browse category →</a>
+        </div>
+        <div class="archive-grid">${list.map((p, i) => archiveCard(p, i)).join('')}</div>
+      </section>`;
+    }).join('')}
+  </div>` : `<div class="archive-grid" style="margin-top:1.5rem;">
+      ${items.map((p, i) => archiveCard(p, i)).join('')}
+    </div>`;
+
   return `<div class="wrap">
     <div class="bv-page-crumb">${breadcrumb([{ label: 'Home', href: '/' }, { label: heading }])}</div>
     <div class="cat-head">
@@ -69,9 +84,7 @@ export function renderCategory({ kind, categoryId, catalog }) {
     ${adSlot('homeTop', { minHeight: 120, label: 'Advertisement' })}
     ${isTools ? categoryTiles(catalog) : ''}
     ${chips}
-    <div class="archive-grid" style="margin-top:1.5rem;">
-      ${items.map((p, i) => archiveCard(p, i)).join('')}
-    </div>
+    ${groupedTools}
     ${items.length === 0 ? '<p class="empty-note">No entries found in this category.</p>' : ''}
   </div>`;
 }

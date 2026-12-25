@@ -2,16 +2,18 @@
  * Single source of truth for site-wide configuration.
  * Edit here to change navigation, dock, contact details, or featured content.
  */
-const TOOL_GROUPS = [
-  { id: 'bills-tax', label: 'Bills & Tax', blurb: 'BESCOM tariffs, BBMP property tax and GST-ready bills.' },
-  { id: 'money', label: 'Money & Career', blurb: 'Salaries, budgets, investments, loans and financial planning.' },
-  { id: 'property', label: 'Property', blurb: 'Home loans, rent vs buy and real-estate ROI.' },
-  { id: 'creative', label: 'Design & Creative', blurb: 'Cards, QR codes, palettes, memes and signatures.' },
-  { id: 'fun', label: 'Fun & Quizzes', blurb: 'Daisy oracle, flames, love languages and numerology.' },
-  { id: 'wellness', label: 'Health & Fitness', blurb: 'BMI, BMR/TDEE, dosha, stress, sleep and running pace.' },
-  { id: 'productivity', label: 'Work & Dev', blurb: 'SEO checklists, timers, flashcards, habits and converters.' },
-  { id: 'business', label: 'Business & Ops', blurb: 'Pricing, inventory, marketing ROI, payroll and growth.' }
+/* Exactly 5 top-level tool categories. Fine-grained `group:` tags from the
+   importer map onto these via GROUP_TO_CATEGORY so every tool has one home. */
+const TOOL_CATEGORIES = [
+  { id: 'bills-property', label: 'Bills & Property', blurb: 'BESCOM bills, BBMP tax, home loans and property ROI.', groups: ['bills-tax', 'property'] },
+  { id: 'money', label: 'Money & Career', blurb: 'Salaries, budgets, investments, loans and planning.', groups: ['money'] },
+  { id: 'business', label: 'Business & Ops', blurb: 'Pricing, inventory, marketing ROI, payroll and growth.', groups: ['business'] },
+  { id: 'work-creative', label: 'Work & Creative', blurb: 'SEO, timers, flashcards, converters, cards and design.', groups: ['productivity', 'creative'] },
+  { id: 'health-fun', label: 'Health & Fun', blurb: 'BMI, dosha, stress, sleep, quizzes and love games.', groups: ['wellness', 'fun'] }
 ];
+const GROUP_TO_CATEGORY = Object.fromEntries(
+  TOOL_CATEGORIES.flatMap(c => c.groups.map(g => [g, c.id]))
+);
 
 const ARTICLE_CATEGORIES = [
   { id: 'history', label: 'History', blurb: 'Heritage sites, palace mysteries and Bengaluru’s past.' },
@@ -98,11 +100,10 @@ export const SITE = {
     { label: 'Articles', href: '/articles/', icon: 'guide' },
     { label: 'About', href: '/about-us/', icon: 'about' }
   ],
-  /* Every tool gets its own `category:` matching a tool group; articles use the
-     article categories below. Category archive pages are built for each id. */
+  /* 5 tool categories + 5 article categories; every category gets an archive page. */
   categories: [
     { id: 'all', label: 'All' },
-    ...TOOL_GROUPS,
+    ...TOOL_CATEGORIES,
     ...ARTICLE_CATEGORIES
   ],
   /* Tools highlighted in the home bento. Add any new tool slug here to promote it. */
@@ -134,10 +135,11 @@ export const SITE = {
     html2canvas: '/assets/vendor/html2canvas.min.js',
     jspdf: '/assets/vendor/jspdf.umd.min.js'
   },
-  /* Tool categories — `group:` and `category:` in src/content/<slug>.html match
-     these ids, so filters, archive pages and related tools stay in sync. */
+  /* The 5 tool categories used by the menu, home filters, /tools/ listing and
+     same-category "Related on Bangalore Vibe" suggestions. */
   toolGroups: [
     { id: 'all', label: 'All tools' },
-    ...TOOL_GROUPS
+    ...TOOL_CATEGORIES
   ],
+  groupToCategory: GROUP_TO_CATEGORY,
 };
