@@ -1,0 +1,61 @@
+<!--
+title: Business Loan Eligibility Estimator
+description: Check how turnover, profit, DSCR, CIBIL and GST/ITR filings shape the unsecured business loan amount your Bengaluru SME may qualify for.
+kind: tool
+category: tools
+group: business
+featured: false
+-->
+<!-- ==========================================================================
+     BANGALORE VIBE — Business Loan Eligibility Estimator
+     Specification: Bangalore Vibe Light Precision Design System (design.md)
+     Integration: Standalone WordPress Custom HTML embed (global header/footer omitted)
+     ========================================================================== -->
+<!-- Non-blocking Google Fonts Preload -->
+
+
+
+
+
+
+<div class="bv-tool-scope" id="bv-business-loans-eligibility-calculator">
+  <div class="bv-wrap">
+    <header class="bv-hero">
+      <div class="bv-badge">&#128188; Bengaluru SME Credit Readiness &middot; Privacy-First</div>
+      <h1>Business Loan Eligibility Estimator</h1>
+      <p>Check how turnover, profit, DSCR, CIBIL and GST/ITR filings shape the unsecured business loan amount your Bengaluru SME may qualify for.</p>
+    </header>
+    <div class="bv-studio">
+      <section class="bv-card bv-stack">
+        <div class="bv-card-h"><h2>Business profile</h2><span class="bv-kicker">Indicative lending check</span></div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="elTurn">Annual turnover (&#8377;)</label><input id="elTurn" class="bv-input" type="number" min="0" step="100000" value="9000000"></div>
+          <div class="bv-field"><label for="elProfit">Annual net profit (&#8377;)</label><input id="elProfit" class="bv-input" type="number" min="0" step="50000" value="1350000"></div>
+        </div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="elExisting">Existing monthly EMIs (&#8377;)</label><input id="elExisting" class="bv-input" type="number" min="0" step="2500" value="25000"></div>
+          <div class="bv-field"><label for="elVintage">Business vintage (years)</label><input id="elVintage" class="bv-input" type="number" min="0" max="30" step="0.5" value="3"></div>
+        </div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="elCibil">Promoter CIBIL score</label><input id="elCibil" class="bv-input" type="number" min="300" max="900" value="745"></div>
+          <div class="bv-field"><label for="elGst">GST-registered &amp; ITR filed?</label><select id="elGst" class="bv-select"><option value="yes" selected>Yes, both</option><option value="gst">GST only</option><option value="itr">ITR only</option><option value="no">Neither yet</option></select></div>
+        </div>
+        <div class="bv-note bv-warn">Lender criteria vary widely and this is not a credit decision or loan offer. Unsecured SME loans in Bengaluru typically look for 2+ years of vintage, CIBIL 700+ and DSCR above 1.5.</div>
+      </section>
+      <div class="bv-stack">
+        <section class="bv-panel">
+          <div class="bv-card-h" style="border-color:var(--slate-line)"><h2>Eligibility snapshot</h2><span class="bv-kicker" id="elTag">Strong</span></div>
+          <div class="bv-stats">
+            <div class="bv-stat"><div class="bv-stat-label">Estimated eligible loan</div><div class="bv-stat-value" id="elAmt" style="color:#34D399">&#8377;0</div></div>
+            <div class="bv-stat"><div class="bv-stat-label">DSCR</div><div class="bv-stat-value" id="elDscr">0.00x</div></div>
+            <div class="bv-stat"><div class="bv-stat-label">Readiness score</div><div class="bv-stat-value" id="elScore">0 / 100</div></div>
+          </div>
+          <div id="elChart"></div>
+          <div class="bv-note" id="elNote"></div>
+        </section>
+        <section class="bv-card"><div class="bv-card-h"><h2>What lenders check</h2></div><ul class="bv-list"><li><span class="bv-dot"></span><span><strong>DSCR &ge; 1.5:</strong> monthly net profit should comfortably cover existing plus new EMIs.</span></li><li><span class="bv-dot"></span><span><strong>CIBIL &ge; 700:</strong> promoter and business credit history weigh heavily for unsecured loans.</span></li><li><span class="bv-dot"></span><span><strong>2+ years of GST &amp; ITR:</strong> clean filings speed up underwriting with Bengaluru branch offices.</span></li></ul></section>
+      </div>
+    </div>
+    
+  </div>
+</div>

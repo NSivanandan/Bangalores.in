@@ -1,0 +1,61 @@
+<!--
+title: Overtime Cost Predictor
+description: Model the budget impact of extra project hours for a Bengaluru team — with hourly rates, multipliers, comp-off scenarios and a break-even table.
+kind: tool
+category: tools
+group: business
+featured: false
+-->
+<!-- ==========================================================================
+     BANGALORE VIBE — Overtime Cost Predictor
+     Specification: Bangalore Vibe Light Precision Design System (design.md)
+     Integration: Standalone WordPress Custom HTML embed (global header/footer omitted)
+     ========================================================================== -->
+<!-- Non-blocking Google Fonts Preload -->
+
+
+
+
+
+
+<div class="bv-tool-scope" id="bv-overtime-cost-predictor">
+  <div class="bv-wrap">
+    <header class="bv-hero">
+      <div class="bv-badge">&#9203; Bengaluru Project &amp; HR Planning &middot; Privacy-First</div>
+      <h1>Overtime Cost Predictor</h1>
+      <p>Model the budget impact of extra project hours for a Bengaluru team — with hourly rates, multipliers, comp-off scenarios and a break-even table.</p>
+    </header>
+    <div class="bv-studio">
+      <section class="bv-card bv-stack">
+        <div class="bv-card-h"><h2>Team &amp; overtime hours</h2><span class="bv-kicker">Project cost modelling</span></div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="otHeads">Team size</label><input id="otHeads" class="bv-input" type="number" min="1" max="500" value="8"></div>
+          <div class="bv-field"><label for="otHours">Overtime hours / person / week</label><input id="otHours" class="bv-input" type="number" min="0" max="60" step="0.5" value="6"></div>
+        </div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="otRate">Hourly base cost (&#8377;)</label><input id="otRate" class="bv-input" type="number" min="100" step="100" value="1250"></div>
+          <div class="bv-field"><label for="otMult">Overtime multiplier</label><select id="otMult" class="bv-select"><option value="1">1.0&times; (comp-off / flexible)</option><option value="1.5" selected>1.5&times; (statutory-style)</option><option value="2">2.0&times; (holiday / urgent)</option></select></div>
+        </div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="otWeeks">Duration (weeks)</label><input id="otWeeks" class="bv-input" type="number" min="1" max="52" value="6"></div>
+          <div class="bv-field"><label for="otBudget">Approved project budget (&#8377;)</label><input id="otBudget" class="bv-input" type="number" min="0" step="10000" value="600000"></div>
+        </div>
+        <div class="bv-note bv-warn">Indicative cost model for project planning, not legal or payroll advice. Overtime eligibility and rates depend on the applicable Indian labour Act, role exemptions and your employment contract — confirm with HR/legal.</div>
+      </section>
+      <div class="bv-stack">
+        <section class="bv-panel">
+          <div class="bv-card-h" style="border-color:var(--slate-line)"><h2>Projected overtime cost</h2><span class="bv-kicker" id="otTag">Within budget</span></div>
+          <div class="bv-stats">
+            <div class="bv-stat"><div class="bv-stat-label">Total OT cost</div><div class="bv-stat-value" id="otTotal" style="color:#34D399">&#8377;0</div></div>
+            <div class="bv-stat"><div class="bv-stat-label">Monthly average</div><div class="bv-stat-value" id="otMonth">&#8377;0</div></div>
+            <div class="bv-stat"><div class="bv-stat-label">Extra hours</div><div class="bv-stat-value" id="otHrs">0 h</div></div>
+          </div>
+          <div id="otChart"></div>
+          <div class="bv-note" id="otNote"></div>
+        </section>
+        <section class="bv-card"><div class="bv-card-h"><h2>Scenario comparison</h2></div><div class="bv-table-wrap"><table class="bv-table"><thead><tr><th>Hours / person / wk</th><th>Total OT cost</th><th>Budget impact</th></tr></thead><tbody id="otTable"></tbody></table></div></section>
+      </div>
+    </div>
+    
+  </div>
+</div>

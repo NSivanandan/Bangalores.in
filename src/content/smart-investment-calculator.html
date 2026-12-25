@@ -1,0 +1,66 @@
+<!--
+title: Smart SIP &amp; Investment Growth Calculator
+description: Model monthly SIPs and lump-sum investments in rupees, with inflation-adjusted corpus and a year-by-year growth chart for Bengaluru earners.
+kind: tool
+category: tools
+group: money
+featured: false
+-->
+<!-- ==========================================================================
+     BANGALORE VIBE — Smart SIP &amp; Investment Growth Calculator
+     Specification: Bangalore Vibe Light Precision Design System (design.md)
+     Integration: Standalone WordPress Custom HTML embed (global header/footer omitted)
+     ========================================================================== -->
+<!-- Non-blocking Google Fonts Preload -->
+
+
+
+
+
+
+<div class="bv-tool-scope" id="bv-smart-investment-calculator">
+  <div class="bv-wrap">
+    <header class="bv-hero">
+      <div class="bv-badge">&#128200; Bengaluru IT Wealth Planning &middot; Privacy-First</div>
+      <h1>Smart SIP &amp; Investment Growth Calculator</h1>
+      <p>Model monthly SIPs and lump-sum investments in rupees, with inflation-adjusted corpus and a year-by-year growth chart for Bengaluru earners.</p>
+    </header>
+    <div class="bv-presets" id="siPresets">
+      <button type="button" class="bv-chip is-active" data-p="sip">Bengaluru IT SIP</button>
+      <button type="button" class="bv-chip" data-p="lump">Annual Bonus Lump Sum</button>
+      <button type="button" class="bv-chip" data-p="goal">House Down Payment Fund</button>
+    </div>
+    <div class="bv-studio">
+      <section class="bv-card bv-stack">
+        <div class="bv-card-h"><h2>Investment plan</h2><span class="bv-kicker">INR compounding</span></div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="siMode">Investment style</label><select id="siMode" class="bv-select"><option value="sip">Monthly SIP</option><option value="lump">One-time lump sum</option></select></div>
+          <div class="bv-field"><label for="siInit">Initial investment (&#8377;)</label><input id="siInit" class="bv-input" type="number" min="0" step="10000" value="50000"></div>
+        </div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="siMonthly">Monthly contribution (&#8377;)</label><input id="siMonthly" class="bv-input" type="number" min="0" step="1000" value="25000"></div>
+          <div class="bv-field"><label for="siRate">Expected annual return (%)</label><input id="siRate" class="bv-input" type="number" min="1" max="30" step="0.25" value="12"><small>Equity SIPs historically ~10–13% over long periods</small></div>
+        </div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="siYears">Time horizon (years)</label><input id="siYears" class="bv-input" type="number" min="1" max="40" value="15"></div>
+          <div class="bv-field"><label for="siInflation">Inflation adjustment (%)</label><input id="siInflation" class="bv-input" type="number" min="0" max="15" step="0.25" value="5.5"><small>Shows value in today's rupees</small></div>
+        </div>
+        <div class="bv-note bv-warn">Projections are illustrative compounding math, not guaranteed returns or investment advice. Mutual fund and equity returns are market-linked; consult a SEBI-registered adviser before investing.</div>
+      </section>
+      <div class="bv-stack">
+        <section class="bv-panel">
+          <div class="bv-card-h" style="border-color:var(--slate-line)"><h2>Projected corpus</h2><span class="bv-kicker" id="siTag">15 years</span></div>
+          <div class="bv-stats">
+            <div class="bv-stat"><div class="bv-stat-label">Total invested</div><div class="bv-stat-value" id="siInvested">&#8377;0</div></div>
+            <div class="bv-stat"><div class="bv-stat-label">Estimated gains</div><div class="bv-stat-value" id="siGain" style="color:#34D399">&#8377;0</div></div>
+            <div class="bv-stat"><div class="bv-stat-label">Real value today</div><div class="bv-stat-value" id="siReal">&#8377;0</div></div>
+          </div>
+          <div id="siChart"></div>
+          <div class="bv-note" id="siNote"></div>
+        </section>
+        <section class="bv-card"><div class="bv-card-h"><h2>Year-by-year growth</h2></div><div class="bv-table-wrap"><table class="bv-table"><thead><tr><th>Year</th><th>Invested</th><th>Corpus</th><th>Gains</th></tr></thead><tbody id="siTable"></tbody></table></div></section>
+      </div>
+    </div>
+    
+  </div>
+</div>

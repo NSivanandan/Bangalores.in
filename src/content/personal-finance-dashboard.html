@@ -1,0 +1,71 @@
+<!--
+title: Personal Finance Dashboard (INR)
+description: Get a clear Bengaluru monthly budget snapshot — rent, commute, EMIs, SIPs, surplus and emergency-fund targets — in one privacy-first view.
+kind: tool
+category: tools
+group: money
+featured: false
+-->
+<!-- ==========================================================================
+     BANGALORE VIBE — Personal Finance Dashboard (INR)
+     Specification: Bangalore Vibe Light Precision Design System (design.md)
+     Integration: Standalone WordPress Custom HTML embed (global header/footer omitted)
+     ========================================================================== -->
+<!-- Non-blocking Google Fonts Preload -->
+
+
+
+
+
+
+<div class="bv-tool-scope" id="bv-personal-finance-dashboard">
+  <div class="bv-wrap">
+    <header class="bv-hero">
+      <div class="bv-badge">&#128176; Bengaluru Monthly Money Map &middot; Privacy-First</div>
+      <h1>Personal Finance Dashboard (INR)</h1>
+      <p>Get a clear Bengaluru monthly budget snapshot — rent, commute, EMIs, SIPs, surplus and emergency-fund targets — in one privacy-first view.</p>
+    </header>
+    <div class="bv-presets" id="pfPresets">
+      <button type="button" class="bv-chip is-active" data-p="mid">Bengaluru IT Mid-Level</button>
+      <button type="button" class="bv-chip" data-p="senior">Senior Engineer / Family</button>
+      <button type="button" class="bv-chip" data-p="fresh">First Job in Bengaluru</button>
+    </div>
+    <div class="bv-studio">
+      <section class="bv-card bv-stack">
+        <div class="bv-card-h"><h2>Monthly cash flow (&#8377;)</h2><span class="bv-kicker">Bengaluru budget</span></div>
+        <div class="bv-field"><label for="pfIncome">Take-home income</label><input id="pfIncome" class="bv-input" type="number" min="10000" step="5000" value="140000"></div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="pfRent">Rent + maintenance</label><input id="pfRent" class="bv-input" type="number" min="0" step="1000" value="35000"><small>Indiranagar / HSR 2BHK indicative</small></div>
+          <div class="bv-field"><label for="pfFood">Food &amp; groceries</label><input id="pfFood" class="bv-input" type="number" min="0" step="500" value="14000"></div>
+        </div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="pfTrans">Commute &amp; fuel</label><input id="pfTrans" class="bv-input" type="number" min="0" step="500" value="6000"></div>
+          <div class="bv-field"><label for="pfBills">Utilities, internet &amp; phone</label><input id="pfBills" class="bv-input" type="number" min="0" step="500" value="5000"></div>
+        </div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="pfEmi">Loan EMIs</label><input id="pfEmi" class="bv-input" type="number" min="0" step="1000" value="18000"></div>
+          <div class="bv-field"><label for="pfLife">Lifestyle, dining &amp; shopping</label><input id="pfLife" class="bv-input" type="number" min="0" step="500" value="16000"></div>
+        </div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="pfSip">SIP / investments</label><input id="pfSip" class="bv-input" type="number" min="0" step="1000" value="25000"></div>
+          <div class="bv-field"><label for="pfEmergency">Emergency fund target (months)</label><input id="pfEmergency" class="bv-input" type="number" min="1" max="24" value="6"></div>
+        </div>
+        <div class="bv-note">Nothing is stored or transmitted. Cross-check electricity with the <a href="/bangalore-electricity-bill-calculator/">Electricity Bill Calculator</a> and housing with <a href="/bangalore-cost-of-living-comparison-calculator/">Cost of Living Comparison</a>.</div>
+      </section>
+      <div class="bv-stack">
+        <section class="bv-panel">
+          <div class="bv-card-h" style="border-color:var(--slate-line)"><h2>Money health snapshot</h2><span class="bv-kicker" id="pfTag">On track</span></div>
+          <div class="bv-stats">
+            <div class="bv-stat"><div class="bv-stat-label">Monthly surplus</div><div class="bv-stat-value" id="pfSurplus">&#8377;0</div></div>
+            <div class="bv-stat"><div class="bv-stat-label">Savings rate</div><div class="bv-stat-value" id="pfRate">0%</div></div>
+            <div class="bv-stat"><div class="bv-stat-label"> Essentials ratio</div><div class="bv-stat-value" id="pfEss">0%</div></div>
+          </div>
+          <div id="pfChart"></div>
+          <div class="bv-note" id="pfNote"></div>
+        </section>
+        <section class="bv-card"><div class="bv-card-h"><h2>Suggested emergency corpus</h2></div><div class="bv-table-wrap"><table class="bv-table"><thead><tr><th>Expense base</th><th>Months</th><th>Corpus needed</th></tr></thead><tbody id="pfTable"></tbody></table></div></section>
+      </div>
+    </div>
+    
+  </div>
+</div>

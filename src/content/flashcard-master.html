@@ -1,0 +1,53 @@
+<!--
+title: Flashcard Master
+description: Revise Bengaluru geography, IT interview fundamentals and Indian finance with flip cards, shuffling and your own custom decks.
+kind: tool
+category: tools
+group: productivity
+featured: false
+-->
+<!-- ==========================================================================
+     BANGALORE VIBE — Flashcard Master
+     Specification: Bangalore Vibe Light Precision Design System (design.md)
+     Integration: Standalone WordPress Custom HTML embed (global header/footer omitted)
+     ========================================================================== -->
+<!-- Non-blocking Google Fonts Preload -->
+
+
+
+
+
+
+<div class="bv-tool-scope" id="bv-flashcard-master">
+  <div class="bv-wrap">
+    <header class="bv-hero">
+      <div class="bv-badge">&#127891; Bengaluru Study &amp; IT Prep &middot; Privacy-First</div>
+      <h1>Flashcard Master</h1>
+      <p>Revise Bengaluru geography, IT interview fundamentals and Indian finance with flip cards, shuffling and your own custom decks.</p>
+    </header>
+    <div class="bv-presets" id="fcDecks">
+      <button type="button" class="bv-chip is-active" data-d="blr">Bengaluru Geography</button>
+      <button type="button" class="bv-chip" data-d="tech">IT Interview Basics</button>
+      <button type="button" class="bv-chip" data-d="gst">Indian GST &amp; Finance</button>
+    </div>
+    <div class="bv-studio">
+      <section class="bv-card bv-stack">
+        <div class="bv-card-h"><h2>Study controls</h2><span class="bv-kicker" id="fcCount">0 cards</span></div>
+        <div class="bv-field"><label for="fcQ">Add your own card &mdash; front (question)</label><input id="fcQ" class="bv-input" type="text" placeholder="e.g. Which metro line serves Indiranagar?"></div>
+        <div class="bv-field"><label for="fcA">Back (answer)</label><input id="fcA" class="bv-input" type="text" placeholder="e.g. Purple Line"></div>
+        <div class="bv-btn-row"><button type="button" class="bv-btn bv-btn-primary" id="fcAdd">Add card</button><button type="button" class="bv-btn" id="fcShuffle">Shuffle deck</button></div>
+        <div class="bv-note">Great for Bengaluru students, IT certification prep and trivia nights. All cards stay in this tab — nothing is saved to a server.</div>
+      </section>
+      <div class="bv-stack">
+        <section class="bv-panel bv-center">
+          <div class="bv-card-h" style="border-color:var(--slate-line);text-align:left"><h2>Flashcard</h2><span class="bv-kicker" id="fcPos">1 / 1</span></div>
+          <div id="fcCard" style="cursor:pointer;background:rgba(255,255,255,.05);border:1px solid var(--slate-line);border-radius:var(--r-md);padding:clamp(1.6rem,4vw,2.6rem);min-height:175px;display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--f-display);font-size:clamp(1.05rem,2.4vw,1.35rem);font-weight:700;line-height:1.4"></div>
+          <div class="bv-btn-row" style="justify-content:center"><button type="button" class="bv-btn" id="fcPrev">Previous</button><button type="button" class="bv-btn bv-btn-primary" id="fcFlip">Flip card</button><button type="button" class="bv-btn" id="fcNext">Next</button></div>
+          <div class="bv-progress" style="margin-top:1rem"><i id="fcBar" style="width:0%"></i></div>
+        </section>
+        <section class="bv-card"><div class="bv-card-h"><h2>Deck list</h2></div><div id="fcList" class="bv-stack" style="gap:.4rem;max-height:220px;overflow:auto"></div></section>
+      </div>
+    </div>
+    
+  </div>
+</div>

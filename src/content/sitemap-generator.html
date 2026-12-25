@@ -1,0 +1,56 @@
+<!--
+title: XML Sitemap Generator
+description: Turn a list of page paths into a clean, ready-to-upload sitemap.xml for your Bengaluru blog, business site or static Cloudflare Pages project.
+kind: tool
+category: tools
+group: productivity
+featured: false
+-->
+<!-- ==========================================================================
+     BANGALORE VIBE — XML Sitemap Generator
+     Specification: Bangalore Vibe Light Precision Design System (design.md)
+     Integration: Standalone WordPress Custom HTML embed (global header/footer omitted)
+     ========================================================================== -->
+<!-- Non-blocking Google Fonts Preload -->
+
+
+
+
+
+
+<div class="bv-tool-scope" id="bv-sitemap-generator">
+  <div class="bv-wrap">
+    <header class="bv-hero">
+      <div class="bv-badge">&#128053; SEO Toolkit for Bengaluru Sites &middot; Privacy-First</div>
+      <h1>XML Sitemap Generator</h1>
+      <p>Turn a list of page paths into a clean, ready-to-upload sitemap.xml for your Bengaluru blog, business site or static Cloudflare Pages project.</p>
+    </header>
+    <div class="bv-studio">
+      <section class="bv-card bv-stack">
+        <div class="bv-card-h"><h2>Pages to include</h2><span class="bv-kicker">XML sitemap.xml</span></div>
+        <div class="bv-grid-2">
+          <div class="bv-field"><label for="smDomain">Site origin</label><input id="smDomain" class="bv-input" type="url" value="https://bangalores.in"></div>
+          <div class="bv-field"><label for="smFreq">Change frequency</label><select id="smFreq" class="bv-select"><option value="weekly" selected>weekly</option><option value="daily">daily</option><option value="monthly">monthly</option><option value="yearly">yearly</option></select></div>
+        </div>
+        <div class="bv-field"><label for="smPriority">Default priority</label><input id="smPriority" class="bv-range" type="range" min="0.1" max="1" step="0.1" value="0.8"><span id="smPriOut" class="bv-mono">0.8</span></div>
+        <div class="bv-field"><label for="smUrls">URL paths or full URLs (one per line)</label><textarea id="smUrls" class="bv-textarea" rows="10" spellcheck="false">/
+/tools/
+/bangalore-electricity-bill-calculator/
+/bangalore-it-job-salary-estimator/
+/bengaluru-bbmp-property-tax-calculator/
+/indiranagar-unpacked/
+/koramangala-discover-bengalurus-premier-lifestyle-destination/</textarea></div>
+        <div class="bv-btn-row"><button type="button" class="bv-btn" id="smSample">Load Bengaluru sample</button><button type="button" class="bv-btn" id="smClear">Clear</button></div>
+        <div class="bv-note">Generates a standards-compliant <span class="bv-mono">sitemap.xml</span> locally. For a full Bangalores.in static site, match the paths to <a href="/tools/">live tools</a> and guides, then submit in Google Search Console.</div>
+      </section>
+      <div class="bv-stack">
+        <section class="bv-panel">
+          <div class="bv-card-h" style="border-color:var(--slate-line)"><h2>Generated XML</h2><span class="bv-kicker" id="smCount">0 URLs</span></div>
+          <pre id="smCode" style="font-family:var(--f-mono);font-size:.74rem;white-space:pre-wrap;word-break:break-all;color:#A7F3D0;max-height:390px;overflow:auto;background:rgba(0,0,0,.25);padding:1rem;border-radius:var(--r-sm)"></pre>
+          <div class="bv-btn-row"><button type="button" class="bv-btn bv-btn-primary" id="smCopy">Copy XML</button><button type="button" class="bv-btn" id="smDownload">Download sitemap.xml</button></div>
+        </section>
+      </div>
+    </div>
+    
+  </div>
+</div>

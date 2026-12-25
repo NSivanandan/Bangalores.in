@@ -104,11 +104,12 @@ export const SITE = {
   /* Ordered rules used by scripts/import-tools.js to assign `group:` to new tools. */
   toolGroupRules: [
     ['bills-tax', /bescom|electricity|property.?tax|bbmp|gst|invoice|branded.?bill|water.?bill|subsidy/i],
-    ['property', /home.?loan|emi|rent.?vs|roi|property.?invest|real.?estate|mortgage/i],
+    ['wellness', /dosha|ayurved|stress|sun.?exposure|vitamin.?d|running.?pace|fitness|health|bmi|bmr|tdee|sleep|anxiety|calorie|nutrition/i],
+    ['productivity', /schema|checklist|timezone|typing.?speed|seo|productivity|dev|markdown|sitemap|pomodoro|flashcard|habit.?tracker|converter/i],
     ['creative', /meme|qr|visiting.?card|business.?card|palette|color|email.?signature|resume|logo|gradient/i],
-    ['wellness', /dosha|ayurved|stress|sun.?exposure|vitamin.?d|running.?pace|fitness|health/i],
-    ['productivity', /schema|checklist|timezone|typing.?speed|seo|productivity|dev/i],
     ['fun', /flames|love|quiz|numerology|daisy|game/i],
+    ['business', /b2b|business|pricing|eoq|economic.?order|equipment.?roi|inventory|holding.?cost|overtime|pto.?accrual|working.?capital|marketing.?roi|business.?growth/i],
+    ['property', /home.?loan|emi|rent.?vs|roi|property.?invest|real.?estate|mortgage/i],
     ['money', /salary|ctc|cost.?of.?living|marketing|adsense|breakeven|runway|loan|financial|budget|invest/i]
   ],
   /* Locally vendored browser libraries for standalone tools. Reference by key in
@@ -127,6 +128,7 @@ export const SITE = {
     { id: 'creative', label: 'Design & Creative' },
     { id: 'fun', label: 'Fun & Quizzes' },
     { id: 'wellness', label: 'Health & Fitness' },
-    { id: 'productivity', label: 'Work & Dev' }
+    { id: 'productivity', label: 'Work & Dev' },
+    { id: 'business', label: 'Business & Ops' }
   ]
 };

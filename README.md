@@ -38,7 +38,7 @@ No npm install is needed; the build, validator and server use only Node built-in
    description: One concise sentence for search and social cards.
    kind: tool|guide|page
    category: tools|history|civic|culture|lifestyle|about
-   group: bills-tax|money|property|creative|fun|wellness|productivity  (required for tools)
+   group: bills-tax|money|property|creative|fun|wellness|productivity|business  (required for tools)
    featured: false
    vendor: qrcode|html2canvas|jspdf   (optional, space-separated)
    -->
