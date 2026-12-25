@@ -109,22 +109,38 @@
   <main id="main" class="main-area bv-page-main">
     <div class="wrap">
     <div class="bv-page-crumb"><nav aria-label="Breadcrumb"><ol class="breadcrumbs"><li><a href="/">Home</a></li><li aria-current="page">Tools</li></ol></nav></div>
-    <div class="cat-head">
-      <div class="archive-bar">
-        <span class="chip"><span class="status-dot" aria-hidden="true"></span><span>58 Tools</span></span>
-        
-      </div>
-      <h1 class="hero-h1" style="font-size:clamp(2rem,5vw,3.1rem); margin:0.85rem 0 0.5rem;">Tools</h1>
-      <p class="hero-sub" style="margin:0; max-width:60ch;">All 58 free Bengaluru calculators and live utilities, organized into 5 categories.</p>
+    <div class="dir-hero">
+    <div class="dir-hero__copy">
+      <span class="chip"><span class="status-dot" aria-hidden="true"></span><span>58 Live Tools</span></span>
+      <h1 class="hero-h1 dir-hero__h1">Every Bengaluru tool, one clean directory.</h1>
+      <p class="dir-hero__sub">Free calculators and live utilities, grouped into five categories so you reach the right answer in seconds — no sign-up, no clutter.</p>
+      <div class="dir-hero__meta mono"><span>05 CATEGORIES</span><span class="dir-sep"></span><span>INSTANT</span><span class="dir-sep"></span><span>PRIVATE</span></div>
     </div>
-    
-    <nav class="cat-jump" aria-label="Jump to tool category">
-    <a href="#cat-bills-property" class="filter-chip">Bills &amp; Property <span class="mono">6</span></a><a href="#cat-money" class="filter-chip">Money &amp; Career <span class="mono">11</span></a><a href="#cat-business" class="filter-chip">Business &amp; Ops <span class="mono">12</span></a><a href="#cat-work-creative" class="filter-chip">Work &amp; Creative <span class="mono">18</span></a><a href="#cat-health-fun" class="filter-chip">Health &amp; Fun <span class="mono">11</span></a>
-  </nav>
+    <aside class="dir-hero__card" aria-label="Jump to a tool category">
+      <div class="dir-hero__card-top mono"><span>DIRECTORY INDEX</span><span>BANGALORE VIBE</span></div>
+      <ul>
+        <li><a href="#cat-bills-property">
+          <span class="mono">01</span><span>Bills &amp; Property</span><span class="mono">6</span>
+        </a></li><li><a href="#cat-money">
+          <span class="mono">02</span><span>Money &amp; Career</span><span class="mono">11</span>
+        </a></li><li><a href="#cat-business">
+          <span class="mono">03</span><span>Business &amp; Ops</span><span class="mono">12</span>
+        </a></li><li><a href="#cat-work-creative">
+          <span class="mono">04</span><span>Work &amp; Creative</span><span class="mono">18</span>
+        </a></li><li><a href="#cat-health-fun">
+          <span class="mono">05</span><span>Health &amp; Fun</span><span class="mono">11</span>
+        </a></li>
+      </ul>
+    </aside>
+  </div>
   <div class="tool-directory">
-    <section class="dir-section" id="cat-bills-property" aria-labelledby="dir-bills-property">
+    <section class="dir-section" id="cat-bills-property" data-cat="bills-property" aria-labelledby="dir-bills-property">
         <div class="dir-head">
-          <h2 id="dir-bills-property">Bills &amp; Property<span class="mono">6 tools</span></h2>
+          <div class="dir-head__title">
+            <span class="dir-index mono">01</span>
+            <h2 id="dir-bills-property">Bills &amp; Property</h2>
+            <span class="dir-count mono">6 tools</span>
+          </div>
           <a href="/archive/category-bills-property/" class="tile-link">Category page →</a>
         </div>
         <p class="dir-blurb">BESCOM bills, BBMP tax, home loans and property ROI.</p>
@@ -155,9 +171,13 @@
             <span class="dir-desc">Compare the long-term cost of renting versus buying a home in Bengaluru, accounting for EMI, appreciation, mai</span>
           </a></li>
         </ul>
-      </section><section class="dir-section" id="cat-money" aria-labelledby="dir-money">
+      </section><section class="dir-section" id="cat-money" data-cat="money" aria-labelledby="dir-money">
         <div class="dir-head">
-          <h2 id="dir-money">Money &amp; Career<span class="mono">11 tools</span></h2>
+          <div class="dir-head__title">
+            <span class="dir-index mono">02</span>
+            <h2 id="dir-money">Money &amp; Career</h2>
+            <span class="dir-count mono">11 tools</span>
+          </div>
           <a href="/archive/category-money/" class="tile-link">Category page →</a>
         </div>
         <p class="dir-blurb">Salaries, budgets, investments, loans and planning.</p>
@@ -208,9 +228,13 @@
             <span class="dir-desc">Model cash runway, monthly burn growth and revenue ramp for a Bengaluru startup — from Indiranagar co-working </span>
           </a></li>
         </ul>
-      </section><section class="dir-section" id="cat-business" aria-labelledby="dir-business">
+      </section><section class="dir-section" id="cat-business" data-cat="business" aria-labelledby="dir-business">
         <div class="dir-head">
-          <h2 id="dir-business">Business &amp; Ops<span class="mono">12 tools</span></h2>
+          <div class="dir-head__title">
+            <span class="dir-index mono">03</span>
+            <h2 id="dir-business">Business &amp; Ops</h2>
+            <span class="dir-count mono">12 tools</span>
+          </div>
           <a href="/archive/category-business/" class="tile-link">Category page →</a>
         </div>
         <p class="dir-blurb">Pricing, inventory, marketing ROI, payroll and growth.</p>
@@ -265,9 +289,13 @@
             <span class="dir-desc">Find how much working capital your Bengaluru business needs, how much cash already covers it, and what a short</span>
           </a></li>
         </ul>
-      </section><section class="dir-section" id="cat-work-creative" aria-labelledby="dir-work-creative">
+      </section><section class="dir-section" id="cat-work-creative" data-cat="work-creative" aria-labelledby="dir-work-creative">
         <div class="dir-head">
-          <h2 id="dir-work-creative">Work &amp; Creative<span class="mono">18 tools</span></h2>
+          <div class="dir-head__title">
+            <span class="dir-index mono">04</span>
+            <h2 id="dir-work-creative">Work &amp; Creative</h2>
+            <span class="dir-count mono">18 tools</span>
+          </div>
           <a href="/archive/category-work-creative/" class="tile-link">Category page →</a>
         </div>
         <p class="dir-blurb">SEO, timers, flashcards, converters, cards and design.</p>
@@ -346,9 +374,13 @@
             <span class="dir-desc">A practical, neighbourhood-ready video optimisation checklist for Bengaluru food, travel, tech and local-busin</span>
           </a></li>
         </ul>
-      </section><section class="dir-section" id="cat-health-fun" aria-labelledby="dir-health-fun">
+      </section><section class="dir-section" id="cat-health-fun" data-cat="health-fun" aria-labelledby="dir-health-fun">
         <div class="dir-head">
-          <h2 id="dir-health-fun">Health &amp; Fun<span class="mono">11 tools</span></h2>
+          <div class="dir-head__title">
+            <span class="dir-index mono">05</span>
+            <h2 id="dir-health-fun">Health &amp; Fun</h2>
+            <span class="dir-count mono">11 tools</span>
+          </div>
           <a href="/archive/category-health-fun/" class="tile-link">Category page →</a>
         </div>
         <p class="dir-blurb">BMI, dosha, stress, sleep, quizzes and love games.</p>
