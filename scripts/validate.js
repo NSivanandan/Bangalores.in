@@ -245,7 +245,7 @@ if (new Set(lastmods).size < 2) err('sitemap.xml lastmod is identical on every U
 for (const d of lastmods) if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || d > new Date().toISOString().slice(0, 10))
   err(`sitemap.xml invalid or future <lastmod>: ${d}`);
 if (!fs.existsSync(path.join(OUT, 'llms.txt'))) err('missing llms.txt (AI answer-engine index)');
-let faqPages = 0, breadcrumbPages = 0;
+let faqPages = 0, breadcrumbPages = 0, articlePages = 0;
 const linkCountByPage = new Map();
 for (const f of files) {
   const rel = path.relative(OUT, f);
@@ -259,8 +259,11 @@ for (const f of files) {
   if (types.includes('FAQPage')) faqPages++;
   if (types.includes('BreadcrumbList')) breadcrumbPages++;
   const article = graph.find(x => x['@type'] === 'Article');
-  if (article && (!article.datePublished || !article.dateModified || !article.image))
-    err(`${rel}: Article schema missing datePublished/dateModified/image`);
+  if (article) {
+    articlePages++;
+    if (!article.datePublished || !article.image || !article.author || !article.publisher)
+      err(`${rel}: Article schema missing datePublished/image/author/publisher`);
+  }
   const crumb = graph.find(x => x['@type'] === 'BreadcrumbList');
   if (crumb && crumb.itemListElement.length < 2) err(`${rel}: incomplete BreadcrumbList`);
   const linked = new Set([...html.matchAll(/href="\/([a-z0-9-]+)\/"/g)].map(m => m[1]));
@@ -268,6 +271,7 @@ for (const f of files) {
 }
 if (faqPages < 30) err(`only ${faqPages} FAQPage pages (expected >= 30: 25 tools + 5 category hubs)`);
 if (breadcrumbPages < 84) err(`only ${breadcrumbPages} BreadcrumbList pages (expected >= 84 detail pages)`);
+if (articlePages < 20) err(`only ${articlePages} Article pages (expected >= 20 city guides)`);
 const homeLd = JSON.parse(fs.readFileSync(path.join(OUT, 'index.html'), 'utf8')
   .match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
 const websiteNode = homeLd['@graph'].find(x => x['@type'] === 'WebSite');

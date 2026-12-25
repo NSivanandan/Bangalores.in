@@ -54,6 +54,7 @@ const navCategories = menu => menu === 'tools'
 function graphJsonLd(page, href) {
   const full = SITE.canonicalOrigin + href;
   const image = SITE.canonicalOrigin + '/assets/img/og-bangalore-vibe.jpg';
+  const today = new Date().toISOString().slice(0, 10);
   const graph = [
     { '@type': 'Organization', '@id': `${SITE.canonicalOrigin}/#organization`, name: SITE.name, url: SITE.canonicalOrigin,
       parentOrganization: { '@type': 'Organization', name: SITE.org, url: 'https://shaynly.com' } },
@@ -95,10 +96,11 @@ function graphJsonLd(page, href) {
         url: `${SITE.canonicalOrigin}/${p.slug}/`
       }))
     });
-  } else if (page.kind === 'guide' && !page.breadcrumbs) {
+  } else if (page.isArticle) {
     graph.push({ '@type': 'Article', '@id': `${full}#article`, headline: page.title,
       description: page.description, image: [image],
-      ...(page.updated ? { datePublished: page.updated, dateModified: page.updated } : {}),
+      datePublished: page.published || page.updated || today,
+      ...(page.updated ? { dateModified: page.updated } : {}),
       author: { '@type': 'Person', name: SITE.author, url: SITE.canonicalOrigin + SITE.authorCanonical },
       publisher: { '@id': `${SITE.canonicalOrigin}/#organization` }, mainEntityOfPage: `${full}#webpage` });
   }

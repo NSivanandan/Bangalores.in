@@ -50,7 +50,11 @@ function gitLastmod() {
       if (/^\d{4}-\d{2}-\d{2}$/.test(t)) date = t;
       else if (t.startsWith('src/content/')) {
         const key = path.basename(t, '.html');
-        if (key && !map[key] && date) map[key] = date;
+        if (key && date) {
+          /* Walking newest -> oldest: first hit is lastmod, last hit is first commit. */
+          if (!map[key]) map[key] = { lastmod: date, firstmod: date };
+          else map[key].firstmod = date;
+        }
       }
     }
   } catch { /* git unavailable — fall back to build date */ }
@@ -79,7 +83,9 @@ function loadCatalog() {
       kind: meta.kind || 'guide', category: meta.category || 'lifestyle', group: meta.group || 'tools',
       featured: meta.featured === 'true', template: meta.template || '', isPerson: meta.person === 'true', bodyHtml,
       vendor: (meta.vendor || '').split(/[,\s]+/).filter(Boolean),
-      updated, sources, lastmod: updated || lastmods[key] || '',
+      updated, sources,
+      lastmod: updated || lastmods[key]?.lastmod || '',
+      published: lastmods[key]?.firstmod || updated || '',
       pageCss: fs.existsSync(path.join(CONTENT, key + '.css')) ? fs.readFileSync(path.join(CONTENT, key + '.css'), 'utf8') : '',
       pageJs: fs.existsSync(path.join(CONTENT, key + '.js')) ? fs.readFileSync(path.join(CONTENT, key + '.js'), 'utf8') : ''
     };
@@ -191,6 +197,7 @@ for (const p of catalog) {
   const doc = documentShell({
     page: { title, seoTitle: seoTitle(SEO_TITLE_BASE[href] || p.shortTitle),
             description: p.description, kind: p.kind, updated: p.updated, sources: p.sources,
+            isArticle: p.kind === 'guide', published: p.published,
             breadcrumbs: p.template === 'author' ? [{ label: 'Home', href: '/' }, { label: 'Author' }] : detailBreadcrumbs(p),
             faqs: [...extractFaqs(p.bodyHtml), ...extractFaqs(bodyHtml)], person: p.isPerson },
     href, bodyHtml, pageCss: p.pageCss, pageJs: p.pageJs, vendor: p.vendor, catalog
