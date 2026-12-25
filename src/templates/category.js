@@ -2,17 +2,32 @@ import { esc, adSlot } from './shell.js';
 import { SITE } from '../config.js';
 import { archiveCard, breadcrumb, categoryLabel, categoryHref } from './cards.js';
 
-function categoryTiles(catalog) {
+/** Compact, scannable directory: 5 categories, every tool listed under its own. */
+function toolDirectory(catalog) {
+  const tools = catalog.filter(p => p.kind === 'tool');
   const groups = SITE.toolGroups.filter(g => g.id !== 'all');
-  return `<div class="cat-tiles" aria-label="Browse tools by category">
+  const countOf = id => tools.filter(p => p.category === id).length;
+
+  return `<nav class="cat-jump" aria-label="Jump to tool category">
+    ${groups.map(g => `<a href="#cat-${esc(g.id)}" class="filter-chip">${esc(g.label)} <span class="mono">${countOf(g.id)}</span></a>`).join('')}
+  </nav>
+  <div class="tool-directory">
     ${groups.map(g => {
-      const count = catalog.filter(p => p.kind === 'tool' && p.category === g.id).length;
-      return `<a class="cat-tile" href="${categoryHref(g.id)}">
-        <span class="mono cat-tile__count">${count} ${count === 1 ? 'tool' : 'tools'}</span>
-        <strong>${esc(g.label)}</strong>
-        <span class="cat-tile__blurb">${esc(g.blurb || '')}</span>
-        <span class="tile-link">Browse category →</span>
-      </a>`;
+      const list = tools.filter(p => p.category === g.id);
+      return `<section class="dir-section" id="cat-${esc(g.id)}" aria-labelledby="dir-${esc(g.id)}">
+        <div class="dir-head">
+          <h2 id="dir-${esc(g.id)}">${esc(g.label)}<span class="mono">${list.length} tools</span></h2>
+          <a href="${categoryHref(g.id)}" class="tile-link">Category page →</a>
+        </div>
+        ${g.blurb ? `<p class="dir-blurb">${esc(g.blurb)}</p>` : ''}
+        <ul class="dir-list">
+          ${list.map(p => `<li><a href="/${p.slug}/">
+            <strong>${esc(p.shortTitle)}</strong>
+            <span class="dir-arrow" aria-hidden="true">→</span>
+            <span class="dir-desc">${esc(p.description.slice(0, 110))}</span>
+          </a></li>`).join('')}
+        </ul>
+      </section>`;
     }).join('')}
   </div>`;
 }
@@ -51,40 +66,26 @@ export function renderCategory({ kind, categoryId, catalog }) {
   </div>`
       : '';
 
-  const groupedTools = isTools ? `<div class="cat-sections">
-    ${SITE.toolGroups.filter(g => g.id !== 'all').map(g => {
-      const list = items.filter(p => p.category === g.id);
-      return `<section class="cat-section" aria-labelledby="cat-${esc(g.id)}">
-        <div class="section-label">
-          <h2 id="cat-${esc(g.id)}" class="section-label__title"><span class="section-label__num">${list.length}</span>${esc(g.label)}</h2>
-          <a href="${categoryHref(g.id)}" class="tile-link">Browse category →</a>
-        </div>
-        <div class="archive-grid">${list.map((p, i) => archiveCard(p, i)).join('')}</div>
-      </section>`;
-    }).join('')}
-  </div>` : `<div class="archive-grid" style="margin-top:1.5rem;">
-      ${items.map((p, i) => archiveCard(p, i)).join('')}
-    </div>`;
-
   return `<div class="wrap">
     <div class="bv-page-crumb">${breadcrumb([{ label: 'Home', href: '/' }, { label: heading }])}</div>
     <div class="cat-head">
       <div class="archive-bar">
-        <span class="chip"><span class="status-dot" aria-hidden="true"></span><span>${items.length} ${items.length === 1 ? 'Entry' : 'Entries'}</span></span>
-        <div class="archive-bar-right">
+        <span class="chip"><span class="status-dot" aria-hidden="true"></span><span>${items.length} ${isTools ? (items.length === 1 ? 'Tool' : 'Tools') : (items.length === 1 ? 'Entry' : 'Entries')}</span></span>
+        ${isTools ? '' : `<div class="archive-bar-right">
           <div class="view-seg" role="group" aria-label="Layout view">
             <button type="button" class="vs-btn" data-archive-view="grid" aria-pressed="true">▦ Grid</button>
             <button type="button" class="vs-btn" data-archive-view="list" aria-pressed="false">☰ List</button>
           </div>
-        </div>
+        </div>`}
       </div>
       <h1 class="hero-h1" style="font-size:clamp(2rem,5vw,3.1rem); margin:0.85rem 0 0.5rem;">${esc(heading)}</h1>
       <p class="hero-sub" style="margin:0; max-width:60ch;">${esc(intro)}</p>
     </div>
     ${adSlot('homeTop', { minHeight: 120, label: 'Advertisement' })}
-    ${isTools ? categoryTiles(catalog) : ''}
-    ${chips}
-    ${groupedTools}
+    ${isTools ? toolDirectory(catalog) : `${chips}
+    <div class="archive-grid" style="margin-top:1.5rem;">
+      ${items.map((p, i) => archiveCard(p, i)).join('')}
+    </div>`}
     ${items.length === 0 ? '<p class="empty-note">No entries found in this category.</p>' : ''}
   </div>`;
 }
