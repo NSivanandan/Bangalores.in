@@ -14,8 +14,27 @@ const ICON_BY_GROUP = {
 const TONE_BY_GROUP = { 'bills-property': 'teal', money: 'sky', business: 'slate', 'work-creative': 'copper', 'health-fun': 'copper' };
 const ICON_CLASS = { 'bills-property': '', money: 'tile-icon--sky', business: 'tile-icon--neutral', 'work-creative': 'tile-icon--copper', 'health-fun': 'tile-icon--copper' };
 
+/** Shared hero isometric stage — reused on the home and Tools pages. */
+export function heroStage(toolCount) {
+  return `<div class="hero-stage">
+        <div class="hero-back-plate" aria-hidden="true"></div>
+        <div class="float-sat sat-1"><div class="sat-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+          <div><div class="sat-meta">Gruha Jyoti</div><div>≤ 200 u Free</div></div></div>
+        <div class="float-sat sat-2"><div class="sat-icon sat-icon--copper"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg></div>
+          <div><div class="sat-meta">Civic Engine</div><div class="mono">${toolCount} Tools</div></div></div>
+        <div class="float-sat sat-3"><div class="sat-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15 14"></polyline></svg></div>
+          <div><div class="sat-meta">Bengaluru</div><div class="mono" id="hero-ist">IST</div></div></div>
+        <div class="hero-main-card">
+          <div class="hc-top"><span class="mono">BANGALORE VIBE / TOOLS</span><span class="chip chip--slate">2027 Ready</span></div>
+          <h2>Calculated for the way Bengaluru actually lives.</h2>
+          <p>From BESCOM tariff slabs and BBMP Unit Area Value to cost-of-living parity and property ROI — every tool is instant, readable and free.</p>
+          <div class="hc-legend"><span class="hc-swatch"></span><span>Civic utilities</span><span class="hc-swatch hc-swatch--c"></span><span>Money &amp; lifestyle</span></div>
+        </div>
+      </div>`;
+}
+
 /** Data-driven featured bento: add slugs to SITE.featuredSlugs to promote new tools. */
-function featuredTile(tool, index) {
+export function featuredTile(tool, index) {
   const span = index === 0 ? 'span-7' : index === 1 ? 'span-5' : 'span-4';
   const href = '/' + tool.slug + '/';
   const tone = TONE_BY_GROUP[tool.category] || 'teal';
@@ -95,21 +114,7 @@ export function renderHome(catalog) {
           <div><div class="hs-val">₹0</div><div class="hs-lbl">Signup needed</div></div>
         </div>
       </div>
-      <div class="hero-stage">
-        <div class="hero-back-plate" aria-hidden="true"></div>
-        <div class="float-sat sat-1"><div class="sat-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
-          <div><div class="sat-meta">Gruha Jyoti</div><div>≤ 200 u Free</div></div></div>
-        <div class="float-sat sat-2"><div class="sat-icon sat-icon--copper"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg></div>
-          <div><div class="sat-meta">Civic Engine</div><div class="mono">${tools.length} Tools</div></div></div>
-        <div class="float-sat sat-3"><div class="sat-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15 14"></polyline></svg></div>
-          <div><div class="sat-meta">Bengaluru</div><div class="mono" id="hero-ist">IST</div></div></div>
-        <div class="hero-main-card">
-          <div class="hc-top"><span class="mono">BANGALORE VIBE / TOOLS</span><span class="chip chip--slate">2027 Ready</span></div>
-          <h2>Calculated for the way Bengaluru actually lives.</h2>
-          <p>From BESCOM tariff slabs and BBMP Unit Area Value to cost-of-living parity and property ROI — every tool is instant, readable and free.</p>
-          <div class="hc-legend"><span class="hc-swatch"></span><span>Civic utilities</span><span class="hc-swatch hc-swatch--c"></span><span>Money &amp; lifestyle</span></div>
-        </div>
-      </div>
+      ${heroStage(tools.length)}
     </div>
 
     <!-- Popular tool quick links -->

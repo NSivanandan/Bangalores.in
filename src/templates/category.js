@@ -1,73 +1,103 @@
 import { esc, adSlot } from './shell.js';
 import { SITE } from '../config.js';
-import { archiveCard, breadcrumb, categoryLabel, categoryHref } from './cards.js';
+import { archiveCard, breadcrumb, categoryLabel, categoryHref, shortTitle } from './cards.js';
+import { heroStage, featuredTile } from './home.js';
 
-/** Premium, scannable directory: dark slate index + 5 numbered category sections. */
-function toolDirectory(catalog) {
+const ARROW = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>';
+
+/** Home-page visual language applied to the Tools directory: split hero,
+ *  featured bento, then all 58 rich tool cards grouped under 5 categories. */
+function toolsHomeStyle(catalog) {
   const tools = catalog.filter(p => p.kind === 'tool');
   const groups = SITE.toolGroups.filter(g => g.id !== 'all');
+  const featured = SITE.featuredSlugs
+    .map(slug => tools.find(p => p.slug === slug))
+    .filter(Boolean)
+    .slice(0, 8);
+  const lead = featured[0] || tools[0];
+  const quickLinks = featured.slice(0, 4);
   const countOf = id => tools.filter(p => p.category === id).length;
 
-  return `<div class="dir-hero">
-    <div class="dir-hero__copy">
-      <span class="chip"><span class="status-dot" aria-hidden="true"></span><span>${tools.length} Live Tools</span></span>
-      <h1 class="hero-h1 dir-hero__h1">Every Bengaluru tool, one clean directory.</h1>
-      <p class="dir-hero__sub">Free calculators and live utilities, grouped into five categories so you reach the right answer in seconds — no sign-up, no clutter.</p>
-      <div class="dir-hero__meta mono"><span>05 CATEGORIES</span><span class="dir-sep"></span><span>INSTANT</span><span class="dir-sep"></span><span>PRIVATE</span></div>
-    </div>
-    <aside class="dir-hero__card" aria-label="Jump to a tool category">
-      <div class="dir-hero__card-top mono"><span>DIRECTORY INDEX</span><span>BANGALORE VIBE</span></div>
-      <ul>
-        ${groups.map((g, i) => `<li><a href="#cat-${esc(g.id)}">
-          <span class="mono">0${i + 1}</span><span>${esc(g.label)}</span><span class="mono">${countOf(g.id)}</span>
-        </a></li>`).join('')}
-      </ul>
-    </aside>
-  </div>
-  <div class="tool-directory">
-    ${groups.map((g, i) => {
-      const list = tools.filter(p => p.category === g.id);
-      return `<section class="dir-section" id="cat-${esc(g.id)}" data-cat="${esc(g.id)}" aria-labelledby="dir-${esc(g.id)}">
-        <div class="dir-head">
-          <div class="dir-head__title">
-            <span class="dir-index mono">0${i + 1}</span>
-            <h2 id="dir-${esc(g.id)}">${esc(g.label)}</h2>
-            <span class="dir-count mono">${list.length} ${list.length === 1 ? 'tool' : 'tools'}</span>
-          </div>
-          <a href="${categoryHref(g.id)}" class="tile-link">Category page →</a>
+  return `<div class="wrap">
+    <div class="bv-page-crumb">${breadcrumb([{ label: 'Home', href: '/' }, { label: 'Tools' }])}</div>
+    <div class="split-hero">
+      <div>
+        <span class="chip"><span class="status-dot" aria-hidden="true"></span><span>${groups.length} Categories · ${tools.length} Live Tools</span></span>
+        <h1 class="hero-h1">${esc(SITE.tagline)}</h1>
+        <p class="hero-sub">Every Bengaluru calculator and live utility, organized into five categories. Instant, private and free on any device.</p>
+        <div class="btn-row">
+          ${lead ? `<a href="/${lead.slug}/" class="btn btn-primary"><span>Launch ${esc(shortTitle(lead.title).replace(/ Calculator.*$/i, ' Calculator'))}</span>${ARROW}</a>` : ''}
+          <a href="#tools-by-category" class="btn btn-glass">Browse all ${tools.length} tools</a>
         </div>
-        ${g.blurb ? `<p class="dir-blurb">${esc(g.blurb)}</p>` : ''}
-        <ul class="dir-list">
-          ${list.map(p => `<li><a href="/${p.slug}/">
-            <strong>${esc(p.shortTitle)}</strong>
-            <span class="dir-arrow" aria-hidden="true">→</span>
-            <span class="dir-desc">${esc(p.description.slice(0, 110))}</span>
-          </a></li>`).join('')}
-        </ul>
-      </section>`;
-    }).join('')}
+        <div class="hero-stats" aria-label="Tool directory highlights">
+          <div><div class="hs-val">${tools.length}</div><div class="hs-lbl">Live tools</div></div>
+          <div><div class="hs-val">${groups.length}</div><div class="hs-lbl">Categories</div></div>
+          <div><div class="hs-val">₹0</div><div class="hs-lbl">Signup needed</div></div>
+        </div>
+      </div>
+      ${heroStage(tools.length)}
+    </div>
+
+    <div class="trust-strip" aria-label="Popular tools">
+      <span class="trust-dot"></span>
+      ${quickLinks.map(p => `<a class="trust-link" href="/${p.slug}/">${esc(shortTitle(p.title))}</a><span class="trust-dot"></span>`).join('')}
+    </div>
+
+    ${adSlot('homeTop', { minHeight: 120, label: 'Advertisement' })}
+
+    <section class="section-gap" aria-labelledby="tools-featured-heading">
+      <div class="section-label">
+        <h2 id="tools-featured-heading" class="section-label__title"><span class="section-label__num">01</span>Featured Tools</h2>
+        <a href="#tools-by-category" class="tile-link">See all ${tools.length} →</a>
+      </div>
+      <div class="bento-grid">${featured.map(featuredTile).join('')}</div>
+    </section>
+
+    ${adSlot('homeMid', { minHeight: 250, label: 'Advertisement' })}
+
+    <section class="section-gap" id="tools-by-category" aria-labelledby="tools-cat-heading">
+      <div class="section-label">
+        <h2 id="tools-cat-heading" class="section-label__title"><span class="section-label__num">02</span>All Tools by Category</h2>
+        <span class="mono">${groups.length} categories</span>
+      </div>
+      <nav class="cat-jump" aria-label="Jump to tool category">
+        ${groups.map(g => `<a href="#cat-${esc(g.id)}" class="filter-chip">${esc(g.label)} <span class="mono">${countOf(g.id)}</span></a>`).join('')}
+      </nav>
+      ${groups.map((g, i) => {
+        const list = tools.filter(p => p.category === g.id);
+        return `<div class="tools-cat-block" id="cat-${esc(g.id)}">
+          <div class="tools-cat-head">
+            <div class="tools-cat-head__title">
+              <span class="mono tools-cat-head__idx">0${i + 1}</span>
+              <h3>${esc(g.label)}</h3>
+              <span class="mono tools-cat-head__count">${list.length} ${list.length === 1 ? 'tool' : 'tools'}</span>
+            </div>
+            <a href="${categoryHref(g.id)}" class="tile-link">Category page →</a>
+          </div>
+          <div class="archive-grid">${list.map((p, j) => archiveCard(p, j)).join('')}</div>
+        </div>`;
+      }).join('')}
+    </section>
   </div>`;
 }
 
 export function renderCategory({ kind, categoryId, catalog }) {
-  const isTools = kind === 'tools';
+  if (kind === 'tools') return toolsHomeStyle(catalog);
+
   const isArticles = kind === 'articles' || kind === 'guides';
   const isArchive = kind === 'archive';
   const valid = new Set(SITE.categories.map(c => c.id));
   const cat = valid.has(categoryId) ? categoryId : 'all';
   let items = catalog;
-  if (isTools) items = catalog.filter(p => p.kind === 'tool');
-  else if (isArticles) items = catalog.filter(p => p.kind === 'guide');
+  if (isArticles) items = catalog.filter(p => p.kind === 'guide');
   else if (cat !== 'all') items = catalog.filter(p => p.category === cat);
 
-  const heading = isTools ? 'Tools' : isArticles ? 'Articles' : cat !== 'all' ? categoryLabel(cat) : 'Full Archive';
-  const intro = isTools
-    ? `All ${items.length} free Bengaluru calculators and live utilities, organized into ${SITE.toolGroups.length - 1} categories.`
-    : isArticles
-      ? 'Neighborhood deep-dives, heritage walks, city history and practical guides to living in Bengaluru.'
-      : cat !== 'all'
-        ? `Browse every tool and article filed under ${categoryLabel(cat)} on ${SITE.name}.`
-        : 'Every calculator, article and page on Bangalore Vibe in one filterable index.';
+  const heading = isArticles ? 'Articles' : cat !== 'all' ? categoryLabel(cat) : 'Full Archive';
+  const intro = isArticles
+    ? 'Neighborhood deep-dives, heritage walks, city history and practical guides to living in Bengaluru.'
+    : cat !== 'all'
+      ? `Browse every tool and article filed under ${categoryLabel(cat)} on ${SITE.name}.`
+      : 'Every calculator, article and page on Bangalore Vibe in one filterable index.';
   const baseHref = '/' + (kind === 'guides' ? 'guides' : kind === 'archive' ? 'archive' : kind) + '/';
 
   const articleCategories = SITE.categories.filter(c => c.id !== 'all' && !SITE.toolGroups.some(g => g.id === c.id));
@@ -83,7 +113,9 @@ export function renderCategory({ kind, categoryId, catalog }) {
   </div>`
       : '';
 
-  const body = isTools ? toolDirectory(catalog) : `<div class="cat-head">
+  return `<div class="wrap">
+    <div class="bv-page-crumb">${breadcrumb([{ label: 'Home', href: '/' }, { label: heading }])}</div>
+    <div class="cat-head">
       <div class="archive-bar">
         <span class="chip"><span class="status-dot" aria-hidden="true"></span><span>${items.length} ${items.length === 1 ? 'Entry' : 'Entries'}</span></span>
         <div class="archive-bar-right">
@@ -100,11 +132,7 @@ export function renderCategory({ kind, categoryId, catalog }) {
     ${chips}
     <div class="archive-grid" style="margin-top:1.5rem;">
       ${items.map((p, i) => archiveCard(p, i)).join('')}
-    </div>`;
-
-  return `<div class="wrap">
-    <div class="bv-page-crumb">${breadcrumb([{ label: 'Home', href: '/' }, { label: heading }])}</div>
-    ${body}
+    </div>
     ${items.length === 0 ? '<p class="empty-note">No entries found in this category.</p>' : ''}
   </div>`;
 }
