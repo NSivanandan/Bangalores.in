@@ -1,9 +1,10 @@
 import { esc, adSlot } from './shell.js';
 import { SITE } from '../config.js';
 import { archiveCard, breadcrumb, categoryLabel, categoryHref, shortTitle } from './cards.js';
-import { heroStage, featuredTile } from './home.js';
+import { heroStage, featuredTile, ICON_BY_GROUP } from './home.js';
 
 const ARROW = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>';
+const clip = (s, n) => s.length <= n ? s : s.slice(0, s.lastIndexOf(' ', n)) + '…';
 
 /** Home-page visual language applied to the Tools directory: split hero,
  *  featured bento, then all 58 rich tool cards grouped under 5 categories. */
@@ -55,28 +56,47 @@ function toolsHomeStyle(catalog) {
 
     ${adSlot('homeMid', { minHeight: 250, label: 'Advertisement' })}
 
-    <section class="section-gap" id="tools-by-category" aria-labelledby="tools-cat-heading">
+    <section class="section-gap catalog-section" id="tools-by-category" aria-labelledby="tools-cat-heading">
       <div class="section-label">
         <h2 id="tools-cat-heading" class="section-label__title"><span class="section-label__num">02</span>All Tools by Category</h2>
-        <span class="mono">${groups.length} categories</span>
+        <span class="mono">${tools.length} tools · ${groups.length} categories</span>
       </div>
-      <nav class="cat-jump" aria-label="Jump to tool category">
-        ${groups.map(g => `<a href="#cat-${esc(g.id)}" class="filter-chip">${esc(g.label)} <span class="mono">${countOf(g.id)}</span></a>`).join('')}
-      </nav>
-      ${groups.map((g, i) => {
-        const list = tools.filter(p => p.category === g.id);
-        return `<div class="tools-cat-block" id="cat-${esc(g.id)}">
-          <div class="tools-cat-head">
-            <div class="tools-cat-head__title">
-              <span class="mono tools-cat-head__idx">0${i + 1}</span>
-              <h3>${esc(g.label)}</h3>
-              <span class="mono tools-cat-head__count">${list.length} ${list.length === 1 ? 'tool' : 'tools'}</span>
-            </div>
-            <a href="${categoryHref(g.id)}" class="tile-link">Category page →</a>
-          </div>
-          <div class="archive-grid">${list.map((p, j) => archiveCard(p, j)).join('')}</div>
-        </div>`;
-      }).join('')}
+      <div class="catalog-layout">
+        <nav class="catalog-rail" aria-label="Jump to tool category">
+          ${groups.map((g, i) => `<a href="#cat-${esc(g.id)}" class="rail-link" data-rail="${esc(g.id)}">
+            <span class="mono rail-num">0${i + 1}</span>
+            <span class="rail-label">${esc(g.label)}</span>
+            <span class="mono rail-count">${countOf(g.id)}</span>
+          </a>`).join('')}
+          <div class="rail-foot mono">FREE · INSTANT · PRIVATE</div>
+        </nav>
+        <div class="catalog-panels">
+          ${groups.map((g, i) => {
+            const list = tools.filter(p => p.category === g.id);
+            const icon = ICON_BY_GROUP[g.id] || ICON_BY_GROUP['bills-property'];
+            return `<section class="catalog-panel" id="cat-${esc(g.id)}" data-cat="${esc(g.id)}" aria-labelledby="panel-${esc(g.id)}">
+              <header class="panel-head">
+                <div class="panel-head__top">
+                  <span class="mono panel-idx">0${i + 1} / 0${groups.length}</span>
+                  <a href="${categoryHref(g.id)}" class="tile-link">Category page →</a>
+                </div>
+                <h3 id="panel-${esc(g.id)}">${esc(g.label)}<span class="mono panel-count">${list.length} ${list.length === 1 ? 'tool' : 'tools'}</span></h3>
+                ${g.blurb ? `<p>${esc(g.blurb)}</p>` : ''}
+              </header>
+              <div class="panel-grid">
+                ${list.map((p, j) => `<a href="/${p.slug}/" class="tool-tile${j === 0 ? ' tool-tile--lead' : ''}">
+                  <span class="tool-tile__icon" aria-hidden="true">${icon}</span>
+                  <span class="tool-tile__body">
+                    <strong>${esc(p.shortTitle)}</strong>
+                    <span>${esc(clip(p.description, j === 0 ? 150 : 95))}</span>
+                  </span>
+                  <span class="tool-tile__go" aria-hidden="true">→</span>
+                </a>`).join('')}
+              </div>
+            </section>`;
+          }).join('')}
+        </div>
+      </div>
     </section>
   </div>`;
 }

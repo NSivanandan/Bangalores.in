@@ -220,6 +220,24 @@
     applyToolFilter();
   }
 
+  /* Tools catalog: sticky category rail active state */
+  const railLinks = $$('.catalog-rail .rail-link');
+  const catalogPanels = $$('.catalog-panel');
+  if (railLinks.length && catalogPanels.length) {
+    const byId = Object.fromEntries(railLinks.map(a => [a.getAttribute('href').slice(1), a]));
+    const setActive = id => railLinks.forEach(a => a.classList.toggle('is-active', a === byId[id]));
+    setActive(catalogPanels[0].id);
+    railLinks.forEach(a => a.addEventListener('click', () => setActive(a.getAttribute('href').slice(1))));
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(entries => {
+        const vis = entries.filter(e => e.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+        if (vis) setActive(vis.target.id);
+      }, { rootMargin: '-120px 0px -55% 0px', threshold: 0 });
+      catalogPanels.forEach(p => io.observe(p));
+    }
+  }
+
   /* Active state for page tablists inside content */
   $$('[role="tablist"]').forEach(box => {
     if (box.id === 'bottom-dock' || box.dataset.keys === 'self') return;
