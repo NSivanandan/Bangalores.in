@@ -1,6 +1,7 @@
 (function(){
   var $=function(id){return document.getElementById(id);};
-  var petals=12, remaining=12, lastLove=true;
+  var PETAL_MIN=13, PETAL_MAX=25;
+  var petals=13, remaining=petals, lastLove=true;
   var TIPS=[
     'A small kindness says more than a grand gesture.',
     'Shared laughter is the quiet glue of lasting connection.',
@@ -28,7 +29,8 @@
   function showTip(i){
     var w=$('daisy-tip-wrapper');if(!w)return;
     $('daisy-tip-text').textContent=TIPS[i%TIPS.length];
-    $('daisy-tip-badge').textContent='Petal '+(12-remaining)+' of '+petals;
+    $('daisy-tip-badge').textContent='Petal '+(petals-remaining)+' of '+petals;
+    w.style.transition='0.4s';
     w.style.opacity='1';
   }
   function showModal(id){var m=$(id);if(m)m.classList.add('open');}
@@ -37,7 +39,7 @@
     if(!btn||btn.classList.contains('plucked'))return;
     btn.classList.add('plucked');
     remaining--;
-    lastLove=(remaining%2===1);
+    lastLove=((petals-remaining)%2===1);
     if($('daisy-inp-sound')&&$('daisy-inp-sound').checked)tone(lastLove);
     setStatus(lastLove?'He loves me':'He loves me not',lastLove?'loves':'loves-not');
     showTip(petals-remaining-1);
@@ -56,6 +58,9 @@
   window.daisyGame={
     reset:function(){
       var anchor=$('flower-anchor');if(!anchor)return;
+      petals=Math.floor(Math.random()*(PETAL_MAX-PETAL_MIN+1))+PETAL_MIN;
+      var wrap=document.querySelector('.flower-wrapper');
+      if(wrap)wrap.style.setProperty('--petal-w',Math.max(15,Math.min(40,Math.round(2*Math.PI*70/petals*.85)))+'px');
       anchor.innerHTML='';remaining=petals;lastLove=true;
       anchor.style.position='absolute';anchor.style.inset='0';anchor.style.transformStyle='preserve-3d';
       for(var i=0;i<petals;i++){
@@ -67,7 +72,11 @@
         anchor.appendChild(b);
       }
       setStatus('Pluck a petal','neutral');
-      var w=$('daisy-tip-wrapper');if(w)w.style.opacity='0';
+      var w=$('daisy-tip-wrapper');
+      if(w){w.style.transition='none';w.style.opacity='0';}
+      var tip=$('daisy-tip-text'),badge=$('daisy-tip-badge');
+      if(tip)tip.textContent='';
+      if(badge)badge.textContent='';
       hideModal('daisy-modal-result');hideModal('daisy-modal-settings');
     }
   };
